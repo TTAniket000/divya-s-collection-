@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="Saree photo coming soon">
+  <rect width="400" height="500" fill="#F1ECE4"/>
+  <g fill="none" stroke="#D9822B" stroke-width="2" opacity="0.55">
+    <path d="M120 150h160v220H120z"/>
+    <path d="M200 150v220M120 220h160M120 290h160"/>
+  </g>
+  <text x="200" y="410" font-family="DM Sans, system-ui, sans-serif" font-size="18" fill="#6F6A63" text-anchor="middle">Photo coming soon</text>
+  <text x="200" y="436" font-family="DM Sans, system-ui, sans-serif" font-size="14" fill="#9A948B" text-anchor="middle">Home Sarees</text>
+</svg>

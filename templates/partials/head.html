@@ -1,0 +1,30 @@
+<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ page_title }}</title>
+	<meta name="description" content="{{ page_desc }}">
+	<meta name="application-name" content="{{ store.name }}">
+	<meta name="apple-mobile-web-app-title" content="{{ store.name }}">
+	<meta name="theme-color" content="#FAFAF8" id="themeColorMeta">
+	<link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg">
+	<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+	<link rel="manifest" href="/static/manifest.webmanifest">
+	<link rel="preload" href="/static/fonts/playfair-display-variable.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="/static/fonts/dm-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
+	<script>
+		/* Theme is applied before the first paint so the page never flashes
+		   the wrong colours. Stored per browser in localStorage. */
+		(function () {
+			try {
+				var saved = localStorage.getItem("dc_theme");
+				if (saved !== "light" && saved !== "dark") {
+					saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+				}
+				document.documentElement.setAttribute("data-theme", saved);
+				document.documentElement.style.colorScheme = saved;
+				document.documentElement.classList.add("js");
+			} catch (err) {
+				document.documentElement.setAttribute("data-theme", "light");
+			}
+		})();
+	</script>
+	<link rel="stylesheet" href="/static/css/style.css">

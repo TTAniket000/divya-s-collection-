@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	{% set page_title = "Your bag & checkout — " ~ store.name %}
+	{% set page_desc = "Review your sarees, apply a coupon, choose UPI or cash on delivery and place your order with " ~ store.name ~ "." %}
+	{% include "partials/head.html" %}
+</head>
+<body class="page-bag">
+	{% set show_search = false %}
+	{% set show_nav = false %}
+	{% include "partials/header.html" %}
+
+	<main class="wrap bag-wrap">
+		<div class="section-head">
+			<h2>Your bag</h2>
+			<span class="muted-small" id="bagCount">0 sarees</span>
+		</div>
+
+		<div id="orderSuccess" class="success-banner" style="display:none;">
+			<h3>Order placed &#127881;</h3>
+			<p>Your order <strong id="orderSuccessCode">&mdash;</strong> is with the shop now. It moves to
+				<em>Awaiting owner approval</em>, and you will get a call on your mobile number to confirm before it ships.</p>
+			<div class="success-actions">
+				<a class="btn btn-primary btn-small" id="orderSuccessTrack" href="/track">Track this order</a>
+				<a class="btn btn-outline btn-small" href="/">Keep shopping</a>
+			</div>
+		</div>
+
+		<div class="bag-layout">
+			<div class="bag-main">
+				<div class="panel">
+					<h3 class="panel-title">Sarees in your bag</h3>
+					<div id="bagItems"></div>
+					<p class="muted-small" id="bagDeliveryEstimate"></p>
+				</div>
+
+				<form id="checkoutForm" class="panel stack-form" onsubmit="HS.placeOrder(event)">
+					<h3 class="panel-title">Delivery details</h3>
+
+					<div class="field-grid">
+						<div class="field">
+							<label for="bagName">Full name *</label>
+							<input id="bagName" name="customer_name" required placeholder="Your full name" autocomplete="name">
+						</div>
+						<div class="field">
+							<label for="bagPhone">Mobile number *</label>
+							<input id="bagPhone" name="phone" required inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel">
+						</div>
+						<div class="field">
+							<label for="bagEmail">Email (optional)</label>
+							<input id="bagEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+						</div>
+						<div class="field">
+							<label for="bagPincode">PIN code *</label>
+							<input id="bagPincode" name="pincode" required inputmode="numeric" maxlength="6" placeholder="6-digit PIN code" autocomplete="postal-code">
+						</div>
+					</div>
+
+					<div class="field">
+						<label for="bagAddress">Complete address *</label>
+						<textarea id="bagAddress" name="address" rows="2" required placeholder="House / flat, street, area, city" autocomplete="street-address"></textarea>
+					</div>
+
+					<div class="address-book">
+						<div class="address-book-head">
+							<strong>Saved addresses</strong>
+							<button type="button" class="btn btn-outline btn-small" data-action="load-addresses" data-phone-input="bagPhone">Load by mobile number</button>
+						</div>
+						<div id="addressCardList" class="address-card-list"></div>
+						<div id="bagAddressForm" class="address-save-row">
+							<label class="sr-only" for="newAddress">New address</label>
+							<input id="newAddress" name="new_address" placeholder="Save a new address for next time">
+							<label class="sr-only" for="newPincode">PIN</label>
+							<input id="newPincode" name="new_pincode" inputmode="numeric" maxlength="6" placeholder="PIN">
+							<button type="button" class="btn btn-outline btn-small" data-action="save-address" data-scope="bag">Save address</button>
+						</div>
+					</div>
+
+					<h3 class="panel-title">Payment method</h3>
+					<label class="sr-only" for="bagPayMethod">Payment method</label>
+					<select id="bagPayMethod" name="payment_method" class="pay-select">
+						<option value="UPI">UPI scan &amp; pay ({{ store.upi_id }})</option>
+						<option value="Card">Credit / debit card</option>
+						<option value="Net Banking">Net banking</option>
+						<option value="COD">Cash on delivery (COD)</option>
+					</select>
+
+					<div id="codNote" class="pay-note" style="display:none;">
+						Pay cash when the saree reaches you. Every COD order is confirmed by phone before it ships.
+					</div>
+
+					<div id="upiPanel" class="pay-panel">
+						<div class="pay-panel-title">Scan with GPay / PhonePe / Paytm</div>
+						<div class="upi-grid">
+							<img id="bagUpiQr" alt="UPI QR code" class="upi-qr">
+							<div>
+								<p class="muted-small">Pay exactly <strong id="payAmountLabel">&#8377;0</strong> to UPI ID
+									<strong id="bagUpiId">{{ store.upi_id }}</strong></p>
+								<a id="bagUpiLink" class="btn btn-outline btn-small" href="upi://pay?pa={{ store.upi_id }}&amp;pn=Divya%27s%20Collection&amp;cu=INR" target="_blank" rel="noopener">Open UPI app on mobile</a>
+								<div class="field" style="margin-top:12px;">
+									<label for="bagUtr">12-digit UTR / transaction ID *</label>
+									<input id="bagUtr" name="upi_ref" inputmode="numeric" maxlength="12" placeholder="e.g. 412345678901">
+								</div>
+								<p class="muted-small">We verify the UTR in the bank app before the order is confirmed.</p>
+							</div>
+						</div>
+					</div>
+
+					<div id="cardPanel" class="pay-panel" style="display:none;">
+						<div class="pay-panel-title">Card / net banking request</div>
+						<p class="muted-small">Submit the order and we will send a secure payment link (or call you) to
+							complete the payment. Your order stays <em>Awaiting owner approval</em> until it is verified &mdash;
+							no card details are stored here.</p>
+					</div>
+
+					<button type="submit" id="placeOrderBtn" class="btn btn-primary btn-block">Place order</button>
+					<p class="muted-small">Every new order is saved as <strong>Awaiting owner approval</strong> and confirmed
+						by the shop before it is packed or shipped.</p>
+				</form>
+			</div>
+
+			<aside class="bag-aside">
+				<div class="panel sticky-panel">
+					<h3 class="panel-title">Order summary</h3>
+					<div class="totals-row"><span>Subtotal</span><strong id="bagSubtotal">&#8377;0</strong></div>
+					<div class="totals-row"><span>Coupon discount</span><strong id="bagDiscount" class="green">-&#8377;0</strong></div>
+					<div class="totals-row"><span>Shipping</span><strong>FREE</strong></div>
+					<div class="coupon-row">
+						<label class="sr-only" for="bagCouponInput">Coupon code</label>
+						<input id="bagCouponInput" placeholder="WELCOME10 / FESTIVE15">
+						<button type="button" class="btn btn-outline" data-action="apply-coupon" data-input="bagCouponInput">Apply</button>
+					</div>
+					<div id="bagCouponNote" class="coupon-note"></div>
+					<hr>
+					<div class="totals-row totals-grand"><span>Total payable</span><strong id="bagTotal">&#8377;0</strong></div>
+					<p class="muted-small">Prices include GST. Free insured shipping across India.</p>
+				</div>
+
+				<div class="panel">
+					<h3 class="panel-title">Need help?</h3>
+					<p class="muted-small">&#128222; Call / WhatsApp <a class="inline-link" href="tel:{{ store.phone }}"><strong>{{ store.phone }}</strong></a></p>
+					<p class="muted-small">&#9993; <a class="inline-link" href="mailto:{{ store.email }}">{{ store.email }}</a></p>
+					<p class="muted-small">&#128179; UPI: <strong>{{ store.upi_id }}</strong></p>
+					<a class="btn btn-whatsapp btn-small btn-block" href="https://wa.me/{{ store.whatsapp }}?text={{ 'Hello Divya%27s Collection, I need help with my order.' }}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+				</div>
+
+				{% if products %}
+				<div class="panel">
+					<h3 class="panel-title">You may also love</h3>
+					{% for p in products %}
+					<a class="mini-product" href="/saree/{{ p.id }}">
+						<img src="{{ p.primary_image }}" alt="{{ p.title }}" loading="lazy">
+						<span>
+							<strong>{{ p.title }}</strong>
+							<em>&#8377;{{ "%.0f"|format(p.price) }}</em>
+						</span>
+					</a>
+					{% endfor %}
+				</div>
+				{% endif %}
+			</aside>
+		</div>
+	</main>
+
+	{% include "partials/drawers.html" %}
+	{% include "partials/footer.html" %}
+
+	<script src="/static/js/app.js"></script>
+</body>
+</html>

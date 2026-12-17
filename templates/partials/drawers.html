@@ -1,0 +1,137 @@
+	<!-- BAG DRAWER (every page) -->
+	<div class="drawer-backdrop" id="cartDrawer" data-action="close-modal" data-modal="cartDrawer">
+		<div class="drawer-panel" data-stop-close role="dialog" aria-modal="true" aria-label="Shopping bag">
+			<div class="drawer-head">
+				<h3>Your shopping bag</h3>
+				<button type="button" class="icon-btn" data-action="close-modal" data-modal="cartDrawer" aria-label="Close bag">&#10005;</button>
+			</div>
+
+			<div id="cartItemsList"></div>
+
+			<div class="coupon-row">
+				<label class="sr-only" for="couponInput">Coupon code</label>
+				<input id="couponInput" placeholder="Coupon (e.g. WELCOME10)">
+				<button type="button" class="btn btn-outline" data-action="apply-coupon" data-input="couponInput">Apply</button>
+			</div>
+			<div id="cartCouponNote" class="coupon-note"></div>
+
+			<div class="totals-box">
+				<div class="totals-row"><span>Subtotal</span><strong id="cartSubtotal">&#8377;0</strong></div>
+				<div class="totals-row"><span>Discount</span><strong id="cartDiscount" class="green">-&#8377;0</strong></div>
+				<div class="totals-row"><span>Shipping</span><strong>FREE</strong></div>
+				<hr>
+				<div class="totals-row totals-grand"><span>Total payable</span><strong id="cartTotal">&#8377;0</strong></div>
+			</div>
+
+			<div class="drawer-cta-row">
+				<a class="btn btn-primary" href="/bag">Go to bag &amp; checkout</a>
+				<button type="button" class="btn btn-outline" data-action="close-modal" data-modal="cartDrawer">Keep shopping</button>
+			</div>
+			<p class="muted-small">Free insured delivery &middot; 7-day returns &middot; COD available</p>
+		</div>
+	</div>
+
+	<!-- FAVOURITES DRAWER -->
+	<div class="drawer-backdrop" id="wishlistDrawer" data-action="close-modal" data-modal="wishlistDrawer">
+		<div class="drawer-panel" data-stop-close role="dialog" aria-modal="true" aria-label="Favourites">
+			<div class="drawer-head">
+				<h3>Your favourites</h3>
+				<button type="button" class="icon-btn" data-action="close-modal" data-modal="wishlistDrawer" aria-label="Close favourites">&#10005;</button>
+			</div>
+			<div id="wishlistItemsList"></div>
+		</div>
+	</div>
+
+	<!-- ACCOUNT, ORDERS & TRACKING DRAWER -->
+	<div class="drawer-backdrop" id="accountDrawer" data-action="close-modal" data-modal="accountDrawer">
+		<div class="drawer-panel" data-stop-close role="dialog" aria-modal="true" aria-label="Account and orders">
+			<div class="drawer-head">
+				<h3>Account, orders &amp; returns</h3>
+				<button type="button" class="icon-btn" data-action="close-modal" data-modal="accountDrawer" aria-label="Close account">&#10005;</button>
+			</div>
+
+			<div id="authFormsBox">
+				<div class="auth-tabs">
+					<button type="button" id="tabLoginBtn" class="btn btn-primary btn-small" data-action="switch-auth" data-tab="login">Log in</button>
+					<button type="button" id="tabSignupBtn" class="btn btn-outline btn-small" data-action="switch-auth" data-tab="signup">Sign up</button>
+				</div>
+
+				<form id="loginForm" class="stack-form" onsubmit="HS.handleCustomerAuth(event, '/api/customer/login')">
+					<input name="phone" required inputmode="numeric" maxlength="10" placeholder="Mobile number" autocomplete="tel">
+					<input name="password" type="password" required placeholder="Password" autocomplete="current-password">
+					<button type="submit" class="btn btn-primary">Log in</button>
+				</form>
+
+				<form id="signupForm" class="stack-form" style="display:none;" onsubmit="HS.handleCustomerAuth(event, '/api/customer/signup')">
+					<input name="name" required placeholder="Your name" autocomplete="name">
+					<input name="phone" required inputmode="numeric" maxlength="10" placeholder="Mobile number" autocomplete="tel">
+					<input name="email" type="email" placeholder="Email (optional)" autocomplete="email">
+					<input name="password" type="password" required placeholder="Create a password" autocomplete="new-password">
+					<textarea name="address" rows="2" placeholder="Delivery address (optional)"></textarea>
+					<input name="pincode" inputmode="numeric" maxlength="6" placeholder="PIN code (optional)">
+					<button type="submit" class="btn btn-primary">Create account</button>
+				</form>
+
+				<button type="button" class="btn btn-outline google-btn" data-action="google-signin">Continue with Google</button>
+			</div>
+
+			<div id="profileBox" style="display:none;">
+				<div class="profile-head">
+					<div>
+						<strong id="profName">Customer</strong>
+						<div id="profContact" class="muted-small"></div>
+						<div id="profAddress" class="muted-small"></div>
+					</div>
+					<button type="button" class="btn btn-outline btn-small" data-action="logout">Log out</button>
+				</div>
+			</div>
+
+			<hr class="soft-rule">
+			<p class="muted-small">Track any order with the mobile number used at checkout &mdash; see exactly where it is, cancel it, or ask for a return.</p>
+			<div class="coupon-row">
+				<label class="sr-only" for="lookupPhone">Mobile number</label>
+				<input id="lookupPhone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10">
+				<button type="button" class="btn btn-primary" data-action="lookup-orders">Track</button>
+			</div>
+			<div id="customerOrdersList"></div>
+			<p class="muted-small"><a class="inline-link" href="/track">Open the full tracking page &rarr;</a></p>
+		</div>
+	</div>
+
+	<!-- FABRIC & SIZE GUIDE -->
+	<div class="drawer-backdrop guide-backdrop" id="fabricGuide" data-action="close-modal" data-modal="fabricGuide">
+		<div class="guide-panel" data-stop-close role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+			<div class="drawer-head">
+				<h3 id="guideTitle">Fabric, fit &amp; care guide</h3>
+				<button type="button" class="icon-btn" data-action="close-modal" data-modal="fabricGuide" aria-label="Close guide">&#10005;</button>
+			</div>
+
+			<h4 class="guide-sub">What the fabrics feel like</h4>
+			<table class="spec-table compact">
+				<tr><td>Kanjeevaram / Banarasi silk</td><td>Firm, lustrous, holds pleats beautifully. Best for weddings and heirlooms.</td></tr>
+				<tr><td>Paithani silk</td><td>Soft mulberry silk with a heavy contrast pallu and peacock motifs.</td></tr>
+				<tr><td>Organza</td><td>Sheer and crisp, very light on the shoulder, ideal for daytime functions.</td></tr>
+				<tr><td>Georgette / chiffon</td><td>Flowy and forgiving, easy to drape for receptions and parties.</td></tr>
+				<tr><td>Handloom cotton &amp; mulmul</td><td>Breathable, softens with every wash, made for daily wear and summer.</td></tr>
+				<tr><td>Linen</td><td>Textured and crisp, keeps its shape, very comfortable in heat.</td></tr>
+			</table>
+
+			<h4 class="guide-sub">Sizes &amp; measurements</h4>
+			<table class="spec-table compact">
+				<tr><td>Saree length</td><td>5.5 m (standard) &mdash; enough for any drape on heights up to 5&prime;10&Prime;.</td></tr>
+				<tr><td>Blouse piece</td><td>0.8 m unstitched, attached unless the listing says otherwise.</td></tr>
+				<tr><td>Blouse sizing</td><td>Measure around the fullest part of the bust. 34&Prime;&ndash;36&Prime; fits the standard 0.8 m piece; above 40&Prime; order 1 m (tell us on WhatsApp).</td></tr>
+				<tr><td>Petticoat</td><td>Match the saree colour, length = your waist-to-floor measurement plus 2 cm.</td></tr>
+				<tr><td>Height</td><td>Under 5&prime;3&Prime;: ask us to pico and fall it shorter before shipping.</td></tr>
+			</table>
+
+			<h4 class="guide-sub">Washing &amp; care</h4>
+			<ul class="guide-list">
+				<li>Silk and zari: dry clean only, and rotate folds every few months.</li>
+				<li>Cotton and linen: cold hand wash separately for the first three washes, dry in shade.</li>
+				<li>Never wring silk; roll it in a towel and dry flat.</li>
+				<li>Store in a cotton or muslin bag, away from direct sunlight and naphthalene.</li>
+			</ul>
+			<p class="muted-small">Still unsure? WhatsApp us on <a class="inline-link" href="https://wa.me/{{ store.whatsapp }}" target="_blank" rel="noopener">{{ store.phone }}</a> and we will help you pick.</p>
+		</div>
+	</div>

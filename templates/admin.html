@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	{% set page_title = "Owner dashboard — " ~ store.name %}
+	{% set page_desc = "Private shop dashboard: orders, sarees, reviews and coupons." %}
+	<meta name="robots" content="noindex, nofollow">
+	{% include "partials/head.html" %}
+</head>
+<body class="page-admin">
+	<header class="site-header admin-header">
+		<div class="wrap bar">
+			<a class="brand" href="/">
+				<span class="brand-mark" aria-hidden="true">D</span>
+				<span class="brand-text">
+					<span class="wordmark">{{ store.name }}</span>
+					<span class="brand-sub">Owner dashboard</span>
+				</span>
+			</a>
+			<div class="header-actions">
+				<button type="button" class="icon-btn theme-toggle" data-action="toggle-theme" aria-label="Switch light / dark mode">
+					<span class="theme-icon theme-icon-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg></span><span class="theme-icon theme-icon-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg></span>
+				</button>
+				<a class="icon-btn" href="/">&larr; <span class="btn-label">View shop</span></a>
+				{% if logged_in %}<a class="btn btn-outline btn-small" href="/admin/logout">Log out</a>{% endif %}
+			</div>
+		</div>
+	</header>
+
+	<main class="wrap admin-main">
+		{% if msg %}<div class="flash flash-ok" role="status">{{ msg }}</div>{% endif %}
+		{% if err %}<div class="flash flash-err" role="alert">{{ err }}</div>{% endif %}
+
+		{% if not logged_in %}
+		<div class="admin-card login-card">
+			<h2>Owner login</h2>
+			<p class="muted-small">Enter the shop PIN to manage sarees &amp; orders.</p>
+			<form action="/admin/login" method="post" class="stack-form">
+				<label class="sr-only" for="adminPin">Shop PIN</label>
+				<input id="adminPin" type="password" name="pin" maxlength="6" required inputmode="numeric"
+					placeholder="Enter shop PIN" class="pin-input" autocomplete="current-password">
+				<button type="submit" class="btn btn-primary">Open dashboard</button>
+			</form>
+			<p class="muted-small"><a class="inline-link" href="/">Back to the shop</a></p>
+		</div>
+
+		{% else %}
+
+		<div class="stat-grid">
+			<div class="stat-box"><div class="stat-label">Total sales revenue</div><div class="stat-num">&#8377;{{ "%.0f"|format(stats.revenue) }}</div></div>
+			<div class="stat-box"><div class="stat-label">Customer orders</div><div class="stat-num">{{ stats.total_orders }}</div></div>
+			<div class="stat-box"><div class="stat-label">Awaiting your approval</div><div class="stat-num">{{ stats.pending_count }}</div></div>
+			<div class="stat-box"><div class="stat-label">Sarees listed</div><div class="stat-num">{{ stats.total_products }}</div></div>
+			<div class="stat-box"><div class="stat-label">Low stock alerts</div><div class="stat-num stat-alert">{{ stats.low_stock_count }}</div></div>
+		</div>
+
+		{% if pending_count %}
+		<div class="flash flash-warn">
+			{{ pending_count }} new order{{ "" if pending_count == 1 else "s" }} waiting for your approval &mdash;
+			approve or reject each one; nothing ships before it is approved.
+		</div>
+		{% endif %}
+
+		{% if low_stock %}
+		<div class="flash flash-warn">
+			Low stock:
+			{% for p in low_stock %}{{ p.title }} ({{ p.stock }} left){% if not loop.last %}, {% endif %}{% endfor %}
+		</div>
+		{% endif %}
+
+		<!-- ORDERS -->
+		<div class="admin-card">
+			<h2>&#128230; Customer orders ({{ orders|length }})</h2>
+			<p class="muted-small">Every new order arrives as <strong>Awaiting owner approval</strong>. Approve it first &mdash;
+				only then can it be packed or shipped. Reject records the reason and puts the sarees back in stock.</p>
+			<div class="table-scroll">
+				<table class="admin-table">
+					<thead>
+						<tr><th>Order</th><th>Customer</th><th>Address &amp; PIN</th><th>Total &amp; payment</th><th>Approval</th><th>Status</th><th>Reject / delete</th></tr>
+					</thead>
+					<tbody>
+						{% for o in orders %}
+						<tr class="{% if o.status == 'Rejected' %}row-muted{% endif %}">
+							<td>
+								<strong>{{ o.order_code }}</strong><br>
+								<small>{{ o.created_at }}</small>
+								{% if o.updated_at %}<br><small>updated {{ o.updated_at }}</small>{% endif %}
+								<details class="order-items">
+									<summary>{{ o["items"]|length }} item(s)</summary>
+									{% for it in o["items"] %}
+									<div class="order-item-line">{{ it.title }} &mdash; {{ it.color }} &times; {{ it.qty }}</div>
+									{% endfor %}
+								</details>
+							</td>
+							<td>{{ o.customer_name }}<br><small>&#128222; {{ o.phone }}</small>
+								{% if o.email %}<br><small>{{ o.email }}</small>{% endif %}</td>
+							<td>{{ o.address }} ({{ o.pincode }})</td>
+							<td>
+								<strong>&#8377;{{ "%.0f"|format(o.total) }}</strong><br>
+								<small>{{ o.payment_method }}{% if o.upi_ref %} &middot; UTR {{ o.upi_ref }}{% endif %}</small>
+							</td>
+							<td>
+								{% if o.is_approved %}
+								<span class="pill-ok">&#10004; {{ o.status }}</span>
+								{% elif o.status == 'Rejected' %}
+								<span class="pill-stop">Rejected</span>
+								{% else %}
+								<form action="/admin/orders/{{ o.id }}/approve" method="post" class="inline-form">
+									<select name="decision" class="mini-select" aria-label="Approval decision">
+										<option value="Approved">Approved</option>
+										<option value="Confirmed">Confirmed</option>
+									</select>
+									<button class="btn btn-primary btn-small">Approve</button>
+								</form>
+								{% endif %}
+							</td>
+							<td>
+								<form action="/admin/orders/{{ o.id }}/status" method="post" class="inline-form">
+									<select name="status" class="mini-select" aria-label="Order status">
+										{% for s in all_statuses %}
+										<option value="{{ s }}" {% if s == o.status %}selected{% endif %}>{{ s }}</option>
+										{% endfor %}
+									</select>
+									<button class="btn btn-outline btn-small">Save</button>
+								</form>
+								{% if not o.is_approved and o.status != 'Rejected' %}
+								<small class="muted-small">Shipped is locked until approved</small>
+								{% endif %}
+								{% if o.rejection_reason %}
+								<div class="reject-note"><strong>Reason:</strong> {{ o.rejection_reason }}</div>
+								{% endif %}
+							</td>
+							<td class="reject-cell">
+								<details class="reject-box">
+									<summary class="btn btn-outline btn-small btn-danger">Reject</summary>
+									<form action="/admin/orders/{{ o.id }}/reject" method="post" class="stack-form tight">
+										<label class="mini-field">Reason
+											<select name="reason" class="mini-select">
+												{% for r in rejection_reasons %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+											</select>
+										</label>
+										<label class="mini-field">Note (shown to you)
+											<input name="custom_reason" placeholder="e.g. crimson silk is sold out">
+										</label>
+										<button class="btn btn-outline btn-small btn-danger">Reject order &amp; restore stock</button>
+									</form>
+								</details>
+								<form action="/admin/orders/{{ o.id }}/delete" method="post"
+									onsubmit="return window.confirm('Delete order {{ o.order_code }} for good? This cannot be undone.');">
+									<input type="hidden" name="confirm_delete" value="DELETE">
+									<button class="btn btn-outline btn-small btn-danger">Delete</button>
+								</form>
+							</td>
+						</tr>
+						{% else %}
+						<tr><td colspan="7" class="muted-small">No orders yet.</td></tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- AI ASSISTED ENTRY -->
+		<div class="admin-card ai-card">
+			<h2>&#129302; Describe the saree &mdash; we fill the form</h2>
+			<p class="muted-small">Type it the way you would say it: <em>&ldquo;red Kanjivaram silk, temple border,
+				&#8377;8,500, MRP 11,000, 3 in stock&rdquo;</em>. Paste several sarees (one per line, or separated by blank
+				lines) to add a whole lot at once. Without a model connected, the reading happens on your own server and
+				nothing leaves this computer; once a model is connected, only the description you type is sent to it.</p>
+
+			<div class="ai-engine">
+				<span class="ai-dot {% if ai_model.configured %}is-live{% endif %}" aria-hidden="true"></span>
+				<span class="ai-engine-text">
+					<strong>{% if ai_model.configured %}Real model configured{% else %}Offline parser{% endif %}</strong>
+					<small>{{ ai_model.label }}{% if ai_model.configured and not ai_model.has_key %} &middot; local server, no key{% endif %}</small>
+				</span>
+				<button type="button" class="btn btn-outline btn-small" data-action="ai-test">Test connection</button>
+				<span id="aiTestResult" class="ai-status" aria-live="polite"></span>
+			</div>
+
+			<details class="ai-setup">
+				<summary>Connect a real model &mdash; one-time setup</summary>
+				<div class="ai-setup-body">
+					<p>Create a file called <code>.env</code> next to <code>main.py</code> with these lines, then restart the shop.
+						Leave them empty and the offline parser keeps working exactly as now.</p>
+					<pre><code>AI_BASE_URL=https://api.openai.com/v1
+AI_API_KEY=sk-...
+AI_MODEL=gpt-4o-mini</code></pre>
+					<p>Any OpenAI-compatible service works: OpenAI, Google Gemini
+						(<code>https://generativelanguage.googleapis.com/v1beta/openai</code> with <code>gemini-2.0-flash</code>),
+						Groq, Together, OpenRouter, or a free local <code>Ollama</code> at
+						<code>http://localhost:11434/v1</code> with model <code>llama3.1</code> and no key at all.
+						A ready template is in <code>.env.example</code>.</p>
+					<p>The key stays on your own computer, and only the description you type is sent.
+						If the model cannot answer, the box quietly falls back to the offline parser and says so.</p>
+				</div>
+			</details>
+
+			<label class="sr-only" for="aiText">Saree description</label>
+			<textarea id="aiText" rows="3" placeholder="red Kanjivaram silk, temple border, ₹8,500, MRP 11,000, 3 in stock"></textarea>
+
+			<div class="ai-actions">
+				<button type="button" class="btn btn-primary" data-action="ai-fill">Fill the form below</button>
+				<button type="button" class="btn btn-outline" data-action="ai-parse-list">Read as a list of sarees</button>
+				<span id="aiStatus" class="ai-status" aria-live="polite"></span>
+			</div>
+
+			<div id="aiPreview" class="ai-preview" hidden></div>
+
+			<form id="bulkForm" action="/admin/products/bulk-add" method="post" hidden>
+				<input type="hidden" name="items" id="bulkItems">
+			</form>
+		</div>
+
+		<!-- ADD SAREE -->
+		<div class="admin-card">
+			<h2>&#10133; Add a new saree</h2>
+			<form id="addProductForm" action="/admin/products/add" method="post" enctype="multipart/form-data">
+				<div class="form-grid">
+					<div class="field"><label for="pTitle">Saree name / title *</label><input id="pTitle" name="title" required placeholder="e.g. Royal Red Banarasi Silk Saree"></div>
+					<div class="field"><label for="pMrp">Original price (MRP &#8377;) *</label><input id="pMrp" name="mrp" type="number" step="1" min="1" required placeholder="e.g. 4999"></div>
+					<div class="field"><label for="pPrice">Your selling price (&#8377;) *</label><input id="pPrice" name="price" type="number" step="1" min="1" required placeholder="e.g. 3499"></div>
+					<div class="field"><label for="pStock">Available stock</label><input id="pStock" name="stock" type="number" min="0" value="5"></div>
+
+					<div class="field">
+						<label for="pFabric">Fabric type</label>
+						<select id="pFabric" name="fabric">
+							<option>Silk</option><option>Cotton</option><option>Organza</option><option>Georgette</option><option>Chiffon</option><option>Linen</option>
+						</select>
+					</div>
+					<div class="field">
+						<label for="pWork">Work type</label>
+						<select id="pWork" name="work_type">
+							<option>Zari</option><option>Embroidery</option><option>Handwork</option><option>Printed</option><option>Plain / Woven</option>
+						</select>
+					</div>
+					<div class="field">
+						<label for="pOccasion">Occasion</label>
+						<select id="pOccasion" name="occasion">
+							<option>Festive</option><option>Wedding</option><option>Party</option><option>Daily Wear</option>
+						</select>
+					</div>
+					<div class="field"><label for="pColor">Main colour</label><input id="pColor" name="color" required placeholder="e.g. Maroon Red"></div>
+					<div class="field"><label for="pVariants">Other colours (comma separated)</label><input id="pVariants" name="variants" placeholder="e.g. Maroon Red, Bottle Green, Gold"></div>
+					<div class="field">
+						<label for="pTags">Highlight tag</label>
+						<select id="pTags" name="tags">
+							<option>New Arrival</option><option>Bestseller</option><option>Trending</option>
+						</select>
+					</div>
+					<div class="field"><label for="pLength">Saree length</label><input id="pLength" name="saree_length" value="5.5m Saree + 0.8m Blouse"></div>
+					<div class="field"><label for="pBlouse">Blouse piece details</label><input id="pBlouse" name="blouse_info" value="Included (Unstitched matching blouse)"></div>
+					<div class="field"><label for="pWash">Wash &amp; care</label><input id="pWash" name="wash_care" value="Dry Clean Only"></div>
+				</div>
+
+				<div class="field" style="margin-top:14px;">
+					<label for="pDesc">Saree description (weave, feel &amp; border)</label>
+					<textarea id="pDesc" name="description" rows="2" placeholder="Soft pure silk saree with rich golden zari pallu..."></textarea>
+				</div>
+
+				<h4 class="form-subhead">&#128248; Photos &amp; video</h4>
+				<div class="form-grid">
+					<div class="field"><label for="fFront">1. Main front photo</label><input id="fFront" type="file" name="front_img" accept="image/*"></div>
+					<div class="field"><label for="fPallu">2. Pallu photo</label><input id="fPallu" type="file" name="pallu_img" accept="image/*"></div>
+					<div class="field"><label for="fBorder">3. Border / close-up</label><input id="fBorder" type="file" name="border_img" accept="image/*"></div>
+					<div class="field"><label for="fBlouse">4. Blouse piece photo</label><input id="fBlouse" type="file" name="blouse_img" accept="image/*"></div>
+					<div class="field"><label for="fExtra">5. Extra photos (multiple)</label><input id="fExtra" type="file" name="extra_imgs" accept="image/*" multiple></div>
+					<div class="field"><label for="fVideo">6. Saree drape video (optional)</label><input id="fVideo" type="file" name="video_file" accept="video/*"></div>
+				</div>
+
+				<button type="submit" class="btn btn-primary" style="margin-top:18px;">Publish saree to store</button>
+			</form>
+		</div>
+
+		<!-- INVENTORY -->
+		<div class="admin-card">
+			<h2>&#128087; Manage sarees, prices &amp; stock</h2>
+			<div class="table-scroll">
+				<table class="admin-table">
+					<thead><tr><th>Photo</th><th>Saree</th><th>Quick edit MRP / price / stock</th><th>Full edit</th><th>Delete</th></tr></thead>
+					<tbody>
+						{% for p in products %}
+						<tr>
+							<td><img class="admin-thumb" src="{{ p.primary_image }}" alt="{{ p.title }}" loading="lazy"></td>
+							<td>
+								<strong>{{ p.title }}</strong><br>
+								<small>{{ p.sku }} &middot; {{ p.fabric or "fabric not set" }} &middot; {{ p.variants|join(", ") }}</small><br>
+								{% if p.stock <= 0 %}<span class="pill-stop">Out of stock</span>
+								{% elif p.stock <= 3 %}<span class="pill-warn">Only {{ p.stock }} left</span>{% endif %}
+							</td>
+							<td>
+								<form action="/admin/products/{{ p.id }}/quick-update" method="post" class="inline-form">
+									<label class="mini-field">MRP &#8377;<input name="mrp" type="number" step="1" min="1" value="{{ p.mrp|int }}"></label>
+									<label class="mini-field">Price &#8377;<input name="price" type="number" step="1" min="1" value="{{ p.price|int }}"></label>
+									<label class="mini-field">Stock<input name="stock" type="number" min="0" value="{{ p.stock }}"></label>
+									<button class="btn btn-primary btn-small">Update</button>
+								</form>
+							</td>
+							<td>
+								<details class="edit-box">
+									<summary class="btn btn-outline btn-small">Edit details</summary>
+									<form action="/admin/products/{{ p.id }}/edit" method="post" enctype="multipart/form-data" class="stack-form tight">
+										<div class="form-grid compact">
+											<div class="field"><label>Title<input name="title" value="{{ p.title }}" required></label></div>
+											<div class="field"><label>MRP &#8377;<input name="mrp" type="number" step="1" min="1" value="{{ p.mrp|int }}" required></label></div>
+											<div class="field"><label>Price &#8377;<input name="price" type="number" step="1" min="1" value="{{ p.price|int }}" required></label></div>
+											<div class="field"><label>Stock<input name="stock" type="number" min="0" value="{{ p.stock }}"></label></div>
+											<div class="field"><label>Fabric
+												<select name="fabric">
+													<option value="" {% if not p.fabric %}selected{% endif %}>Not set</option>
+													{% for f in ["Silk","Cotton","Organza","Georgette","Chiffon","Linen"] %}
+													<option {% if f == p.fabric %}selected{% endif %}>{{ f }}</option>
+													{% endfor %}
+												</select></label></div>
+											<div class="field"><label>Work type
+												<select name="work_type">
+													<option value="" {% if not p.work_type %}selected{% endif %}>Not set</option>
+													{% for w in ["Zari","Embroidery","Handwork","Printed","Plain / Woven"] %}
+													<option {% if w == p.work_type %}selected{% endif %}>{{ w }}</option>
+													{% endfor %}
+												</select></label></div>
+											<div class="field"><label>Occasion
+												<select name="occasion">
+													<option value="" {% if not p.occasion %}selected{% endif %}>Not set</option>
+													{% for oc in ["Festive","Wedding","Party","Daily Wear"] %}
+													<option {% if oc == p.occasion %}selected{% endif %}>{{ oc }}</option>
+													{% endfor %}
+												</select></label></div>
+											<div class="field"><label>Colour<input name="color" value="{{ p.color or '' }}" required></label></div>
+											<div class="field"><label>Other colours<input name="variants" value="{{ p.variants|join(', ') }}"></label></div>
+											<div class="field"><label>Tag
+												<select name="tags">
+													{% for t in ["New Arrival","Bestseller","Trending"] %}
+													<option {% if t == p.tags %}selected{% endif %}>{{ t }}</option>
+													{% endfor %}
+												</select></label></div>
+											<div class="field"><label>Saree length<input name="saree_length" value="{{ p.saree_length }}"></label></div>
+											<div class="field"><label>Blouse<input name="blouse_info" value="{{ p.blouse_info }}"></label></div>
+											<div class="field"><label>Wash &amp; care<input name="wash_care" value="{{ p.wash_care }}"></label></div>
+										</div>
+										<div class="field"><label>Description<textarea name="description" rows="2">{{ p.description }}</textarea></label></div>
+
+										{% if p.media %}
+										<div class="media-editor">
+											<span class="mini-label">Current photos &amp; video (tick to remove)</span>
+											<div class="media-list">
+												{% for m in p.media %}
+												<label class="media-chip">
+													<input type="checkbox" name="remove_media" value="{{ m.id }}">
+													{% if m.media_type == 'video' %}
+													<span class="media-chip-video">&#9654; video</span>
+													{% else %}
+													<img src="{{ m.url }}" alt="{{ m.label }}">
+													{% endif %}
+												</label>
+												{% endfor %}
+											</div>
+										</div>
+										{% endif %}
+
+										<div class="form-grid compact">
+											<div class="field"><label>Add a front photo<input type="file" name="front_img" accept="image/*"></label></div>
+											<div class="field"><label>Add extra photos<input type="file" name="extra_imgs" accept="image/*" multiple></label></div>
+											<div class="field"><label>Add a video<input type="file" name="video_file" accept="video/*"></label></div>
+										</div>
+										<button class="btn btn-primary btn-small">Save changes</button>
+									</form>
+								</details>
+							</td>
+							<td>
+								<form action="/admin/products/{{ p.id }}/delete" method="post" onsubmit="return window.confirm('Delete this saree and its photos? This cannot be undone.');">
+									<button class="btn btn-outline btn-small btn-danger">Delete</button>
+								</form>
+							</td>
+						</tr>
+						{% else %}
+						<tr><td colspan="5" class="muted-small">No sarees yet &mdash; add your first one above.</td></tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- REVIEWS + COUPONS -->
+		<div class="admin-two-col">
+			<div class="admin-card">
+				<h3>&#11088; Customer review moderation</h3>
+				{% for r in reviews %}
+				<div class="review-mod">
+					<div>
+						<strong>{{ r.customer_name }}</strong> ({{ r.rating }}&#9733;) on <em>{{ r.product_title }}</em>
+						{% if r.reported %}<span class="reported-tag">[REPORTED]</span>{% endif %}
+						{% if not r.approved %}<span class="hidden-tag">[HIDDEN]</span>{% endif %}
+					</div>
+					<p class="muted-small">{{ r.comment }}</p>
+					<form action="/admin/reviews/{{ r.id }}/moderate" method="post" class="inline-form">
+						<button name="action" value="approve" class="btn btn-outline btn-small">Approve</button>
+						<button name="action" value="hide" class="btn btn-outline btn-small">Hide</button>
+						<button name="action" value="delete" class="btn btn-outline btn-small btn-danger">Delete</button>
+					</form>
+				</div>
+				{% else %}
+				<p class="muted-small">No reviews yet.</p>
+				{% endfor %}
+			</div>
+
+			<div class="admin-card">
+				<h3>&#127915; Create discount coupon</h3>
+				<form action="/admin/coupons/add" method="post" class="stack-form">
+					<label class="sr-only" for="cCode">Coupon code</label>
+					<input id="cCode" name="code" required placeholder="Coupon code (e.g. DIWALI20)">
+					<label class="sr-only" for="cPct">Discount percent</label>
+					<input id="cPct" name="discount_pct" type="number" min="1" max="90" required placeholder="Discount % (e.g. 20)">
+					<label class="sr-only" for="cMax">Maximum discount</label>
+					<input id="cMax" name="max_discount" type="number" min="1" required placeholder="Max discount &#8377; (e.g. 1500)">
+					<button type="submit" class="btn btn-primary">Save coupon</button>
+				</form>
+				<div class="coupon-list">
+					<strong>Active coupons</strong>
+					{% for c in coupons %}<div>&bull; <code>{{ c.code }}</code>: {{ c.discount_pct }}% off (up to &#8377;{{ c.max_discount|int }})</div>{% endfor %}
+				</div>
+			</div>
+		</div>
+
+		{% endif %}
+	</main>
+
+	<script src="/static/js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	{% set page_title = "Page not found — " ~ store.name %}
+	{% set page_desc = "This page has moved on. Browse the saree collection instead." %}
+	{% include "partials/head.html" %}
+</head>
+<body class="page-404">
+	{% set show_search = false %}
+	{% set show_nav = false %}
+	{% include "partials/header.html" %}
+
+	<main class="wrap notfound">
+		<div class="notfound-ornament" aria-hidden="true">&#10047;</div>
+		<h1>That page has moved on</h1>
+		<p class="muted-small">We could not find <strong>{{ path }}</strong>. The saree may have been sold, or the link mistyped.</p>
+		<div class="notfound-actions">
+			<a class="btn btn-primary" href="/">Browse the collection</a>
+			<a class="btn btn-outline" href="/track">Track an order</a>
+		</div>
+		<p class="muted-small notfound-help">Need help? Call / WhatsApp
+			<a class="inline-link" href="tel:{{ store.phone }}"><strong>{{ store.phone }}</strong></a></p>
+	</main>
+
+	{% include "partials/drawers.html" %}
+	{% include "partials/footer.html" %}
+	<script src="/static/js/app.js"></script>
+</body>
+</html>
+

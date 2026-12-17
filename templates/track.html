@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	{% set page_title = "Track your order — " ~ store.name %}
+	{% set page_desc = "Follow your saree order from approval to delivery with your order number or the mobile number used at checkout." %}
+	{% include "partials/head.html" %}
+</head>
+<body class="page-track">
+	{% set show_search = false %}
+	{% set show_nav = false %}
+	{% include "partials/header.html" %}
+
+	<main class="wrap track-wrap">
+		<div class="section-head">
+			<h2>Track your order</h2>
+			<span class="muted-small">Order number (like DC-4F2A19) or the 10-digit mobile used at checkout</span>
+		</div>
+
+		<form class="panel track-form" action="/track" method="get">
+			<label class="sr-only" for="trackQuery">Order number or mobile number</label>
+			<input id="trackQuery" name="q" value="{{ query }}" placeholder="DC-4F2A19 or 9876543210" autocomplete="off">
+			<button type="submit" class="btn btn-primary">Track</button>
+		</form>
+
+		{% if searched and not orders %}
+		<div class="empty-state">
+			<p>No order found for <strong>{{ query }}</strong>. Check the number, or call us on {{ store.phone }} and we will find it for you.</p>
+			<a class="btn btn-outline" href="/">Back to the shop</a>
+		</div>
+		{% endif %}
+
+		{% for o in orders %}
+		<article class="track-card">
+			<div class="track-head">
+				<div>
+					<strong>{{ o.order_code }}</strong>
+					<div class="muted-small">Placed {{ o.created_at }} &middot; {{ o["items"]|length }} item(s) &middot; {{ o.payment_method }}</div>
+				</div>
+				<div class="track-total">&#8377;{{ "%.0f"|format(o.total) }}</div>
+			</div>
+
+			<ol class="timeline">
+				{% for step in o.timeline %}
+				<li class="timeline-step is-{{ step.state }}">
+					<span class="timeline-dot" aria-hidden="true"></span>
+					<span class="timeline-label">{{ step.label }}</span>
+					{% if step.detail %}<span class="timeline-detail">{{ step.detail }}</span>{% endif %}
+				</li>
+				{% endfor %}
+			</ol>
+
+			<div class="track-items">
+				{% for it in o["items"] %}
+				<div class="track-item">
+					<img src="{{ it.image or '/static/img/placeholder.svg' }}" alt="{{ it.title }}">
+					<span><strong>{{ it.title }}</strong><br><small>{{ it.color }} &times; {{ it.qty }}</small></span>
+				</div>
+				{% endfor %}
+			</div>
+
+			<p class="muted-small">Delivering to {{ o.address }} ({{ o.pincode }}) &middot;
+				{% if o.status == 'Rejected' %}{{ o.rejection_reason }}{% else %}Questions? WhatsApp {{ store.phone }}{% endif %}</p>
+		</article>
+		{% else %}
+			{% if not searched %}
+			<p class="muted-small">Tip: your order number is shown on the confirmation right after checkout, and in the Account drawer on any page.</p>
+			{% endif %}
+		{% endfor %}
+	</main>
+
+	{% include "partials/drawers.html" %}
+	{% include "partials/footer.html" %}
+
+	<script src="/static/js/app.js"></script>
+</body>
+</html>

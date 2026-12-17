@@ -1,0 +1,39 @@
+	<footer class="site-footer">
+		<div class="wrap footer-grid">
+			<div class="footer-brand">
+				<div class="footer-wordmark">{{ store.name }}</div>
+				<p>{{ store.tagline }} &mdash; authentic handwoven and designer sarees, curated one saree at a time and sent direct from the loom to your wardrobe.</p>
+				<p class="footer-signature">Since 2024 &middot; Yavatmal, Maharashtra</p>
+			</div>
+			<div>
+				<h4>Customer support</h4>
+				<p><span class="footer-key">Call / WhatsApp</span>
+					<a href="tel:{{ store.phone }}">{{ store.phone }}</a> &middot;
+					<a href="https://wa.me/{{ store.whatsapp }}" target="_blank" rel="noopener">chat</a></p>
+				<p><span class="footer-key">Email</span>
+					<a href="mailto:{{ store.email }}">{{ store.email }}</a></p>
+				<p><span class="footer-key">Official UPI</span>
+					<strong>{{ store.upi_id }}</strong></p>
+				<p>Mon&ndash;Sat, 10 AM &ndash; 8 PM IST</p>
+			</div>
+			<div>
+				<h4>Shop &amp; help</h4>
+				<a href="/">All sarees</a>
+				<a href="/bag">Your bag</a>
+				<a href="/track">Track your order</a>
+				<a data-action="open-guide" href="#fabricGuide" class="js-guide-link">Fabric &amp; size guide</a>
+				<a href="#testimonials">Customer reviews</a>
+			</div>
+			<div>
+				<h4>About the shop</h4>
+				<p class="footer-about">Every saree is checked by hand before it is packed: no stains, no pulled threads, correct fall and pico.</p>
+				<p>7-day easy return &amp; exchange<br>Free insured shipping<br>Cash on delivery available</p>
+			</div>
+		</div>
+
+		<div class="wrap footer-bottom">
+			<span>&copy; {{ year }} {{ store.name }}. All rights reserved.</span>
+			<span class="footer-note">Prices include GST &middot; Made in India</span>
+			<a class="admin-entry" href="/admin" rel="nofollow" title="Store owner area">Owner login</a>
+		</div>
+	</footer>

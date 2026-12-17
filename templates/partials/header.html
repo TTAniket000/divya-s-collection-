@@ -1,0 +1,59 @@
+<div class="promo-strip">
+		<div class="wrap promo-inner">
+			<span class="promo-text">Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express shipping across India</span>
+			<a class="promo-call" href="tel:{{ store.phone }}">Need help? {{ store.phone }}</a>
+		</div>
+	</div>
+
+	<header class="site-header">
+		<div class="wrap bar">
+			<a class="brand" href="/" aria-label="{{ store.name }} home">
+				<span class="brand-mark" aria-hidden="true">D</span>
+				<span class="brand-text">
+					<span class="wordmark">{{ store.name }}</span>
+					<span class="brand-sub">{{ store.tagline }}</span>
+				</span>
+			</a>
+
+			{% if show_search %}
+			<div class="search-box">
+				<span class="search-icon" aria-hidden="true">&#128269;</span>
+				<label class="sr-only" for="searchInput">Search sarees</label>
+				<input id="searchInput" type="search" autocomplete="off" placeholder="Search Silk, Paithani, Wedding, Red...">
+				<div id="acDropdown" class="autocomplete-dropdown" role="listbox"></div>
+			</div>
+			{% endif %}
+
+			<div class="header-actions">
+				{% if not show_search %}<a class="icon-btn back-link" href="/">&larr; <span class="btn-label">Continue shopping</span></a>{% endif %}
+				<button type="button" class="icon-btn theme-toggle" data-action="toggle-theme"
+					aria-label="Switch between light and dark mode" title="Light / dark mode">
+					<span class="theme-icon theme-icon-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg></span><span class="theme-icon theme-icon-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg></span>
+				</button>
+				<button type="button" class="icon-btn" data-action="open-modal" data-modal="accountDrawer" aria-label="Account, orders and tracking">
+					&#128100; <span class="btn-label">Orders</span>
+				</button>
+				<button type="button" class="icon-btn" data-action="open-modal" data-modal="wishlistDrawer" aria-label="Favourites">
+					&#9825; <span class="badge badge-empty" data-wish-count>0</span>
+				</button>
+				<button type="button" class="icon-btn" data-action="open-modal" data-modal="cartDrawer" aria-label="Shopping bag">
+					&#128717;&#65039; <span class="btn-label">Bag</span> <span class="badge badge-empty" data-cart-count>0</span>
+				</button>
+			</div>
+		</div>
+
+		{% if show_nav %}
+		<div class="wrap nav-scroll">
+			<ul class="nav-list">
+				<li><a class="active" data-action="filter" data-filter="fabric" data-value="">All Sarees</a></li>
+				<li><a data-action="filter" data-filter="fabric" data-value="Silk">Pure Silk</a></li>
+				<li><a data-action="filter" data-filter="fabric" data-value="Cotton">Handloom Cotton</a></li>
+				<li><a data-action="filter" data-filter="fabric" data-value="Organza">Organza &amp; Georgette</a></li>
+				<li><a data-action="filter" data-filter="occasion" data-value="Wedding">Bridal &amp; Wedding</a></li>
+				<li><a data-action="filter" data-filter="occasion" data-value="Festive">Festive Wear</a></li>
+				<li class="push"><a href="#testimonials">Reviews</a></li>
+				<li><a href="/track">Track order</a></li>
+			</ul>
+		</div>
+		{% endif %}
+	</header>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	{% set page_title = product.title ~ " — " ~ store.name %}
+	{% set page_desc = (product.description or product.title)[:150] %}
+	{% include "partials/head.html" %}
+</head>
+<body class="page-product" data-product-id="{{ product.id }}">
+	{% set show_search = false %}
+	{% set show_nav = false %}
+	{% include "partials/header.html" %}
+
+	<main class="wrap">
+		<nav class="breadcrumb" aria-label="Breadcrumb">
+			<a href="/">Home</a> <span>/</span>
+			{% if product.fabric %}
+			<a href="/?fabric={{ product.fabric }}">{{ product.fabric }}</a> <span>/</span>
+			{% endif %}
+			<span>{{ product.title }}</span>
+		</nav>
+
+		<div class="pdp-grid">
+			<!-- Left: multi-angle gallery + video -->
+			<div class="pdp-gallery">
+				<div class="gallery-main" id="mainMediaBox" data-zoom>
+					<img id="activeGalleryImg" src="{{ product.primary_image }}" alt="{{ product.title }}">
+				</div>
+				<div class="thumb-strip">
+					{% for m in product.media %}
+						{% if m.media_type == 'image' %}
+						<button type="button" class="thumb-btn {% if loop.first %}active{% endif %}"
+							data-action="switch-media" data-type="image" data-url="{{ m.url }}" title="{{ m.label }}">
+							<img src="{{ m.url }}" alt="{{ m.label }}">
+						</button>
+						{% else %}
+						<button type="button" class="thumb-btn thumb-video"
+							data-action="switch-media" data-type="video" data-url="{{ m.url }}" title="{{ m.label }}">&#9654; Video</button>
+						{% endif %}
+					{% endfor %}
+				</div>
+				<p class="muted-small gallery-hint">Hover the photo to zoom &middot; tap a thumbnail to change the angle</p>
+			</div>
+
+			<!-- Right: details, variants, delivery, buy -->
+			<div class="pdp-info">
+				<div class="pdp-eyebrow">SKU {{ product.sku }} &middot; {{ product.tags }}</div>
+				<h1 class="pdp-title">{{ product.title }}</h1>
+
+				<div class="pdp-rating-row">
+					<span class="rating-pill">{{ product.rating }} &#9733;</span>
+					<a href="#reviews" class="muted-small">{{ product.review_count }} verified reviews</a>
+					{% if stock_note %}
+					<span class="stock-flag stock-flag-inline">{{ stock_note }}</span>
+					{% endif %}
+					<span class="stock-pill {% if product.stock > 0 %}in-stock{% else %}out-stock{% endif %}">
+						{% if product.stock > 0 %}&#9679; In stock{% else %}&#9679; Sold out{% endif %}
+					</span>
+				</div>
+
+				<div class="price-row pdp-price-row">
+					<span class="pdp-price">&#8377;{{ "%.0f"|format(product.price) }}</span>
+					<span class="price-mrp">MRP &#8377;{{ "%.0f"|format(product.mrp) }}</span>
+					<span class="price-off">({{ product.discount_pct }}% OFF)</span>
+				</div>
+				<p class="pdp-tax-note">Inclusive of all taxes &middot; Free insured delivery</p>
+
+				<p class="pdp-desc">{{ product.description }}</p>
+
+				<!-- Colour variants -->
+				<div class="variant-block">
+					<div class="variant-label">Colour: <strong id="selectedColorLabel">{{ product.color or (product.variants[0] if product.variants else 'As shown') }}</strong></div>
+					<div class="pill-row" style="margin-bottom:0;">
+						{% for v in product.variants %}
+						<button type="button" class="pill {% if v == product.color %}active{% endif %}"
+							data-action="select-variant" data-value="{{ v }}"
+							data-variant-pill aria-pressed="{% if v == product.color %}true{% else %}false{% endif %}">{{ v }}</button>
+						{% endfor %}
+					</div>
+				</div>
+
+				<!-- Actions -->
+				<div class="pdp-actions">
+					<button type="button" class="btn btn-primary btn-lg" data-action="add-to-cart" data-open="drawer"
+						data-id="{{ product.id }}" data-title="{{ product.title|e }}" data-price="{{ product.price }}"
+						data-image="{{ product.primary_image }}" data-color="{{ (product.color or '')|e }}"
+						data-color-source="selectedColorLabel" {% if product.stock <= 0 %}disabled{% endif %}>
+						&#128717;&#65039; {% if product.stock > 0 %}Add to bag{% else %}Sold out{% endif %}</button>
+					<button type="button" class="btn btn-outline btn-lg" data-action="add-to-cart" data-redirect="bag"
+						data-id="{{ product.id }}" data-title="{{ product.title|e }}" data-price="{{ product.price }}"
+						data-image="{{ product.primary_image }}" data-color="{{ (product.color or '')|e }}"
+						data-color-source="selectedColorLabel" {% if product.stock <= 0 %}disabled{% endif %}>Buy now</button>
+					<button type="button" class="btn btn-outline btn-icon" data-action="toggle-wish"
+						data-wish-id="{{ product.id }}" data-id="{{ product.id }}" data-title="{{ product.title|e }}"
+						data-price="{{ product.price }}" data-image="{{ product.primary_image }}"
+						aria-label="Add to favourites">&#9825;</button>
+					<button type="button" class="btn btn-outline btn-share" data-action="share-whatsapp"
+						data-id="{{ product.id }}" data-title="{{ product.title|e }}" data-price="{{ product.price }}">&#8599; Share</button>
+				</div>
+
+				<a class="btn btn-whatsapp btn-block enquiry-btn" href="{{ whatsapp_link }}" target="_blank" rel="noopener">
+					&#128172; Ask about this saree on WhatsApp
+				</a>
+
+				<!-- Delivery estimator -->
+				<div class="pin-box">
+					<div class="pin-title">&#128666; Check delivery date &amp; COD</div>
+					<div class="coupon-row">
+						<label class="sr-only" for="pinInput">PIN code</label>
+						<input id="pinInput" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit PIN code">
+						<button type="button" class="btn btn-outline" data-action="check-pin">Check</button>
+					</div>
+					<div id="pinResult" class="pin-result" aria-live="polite"></div>
+				</div>
+
+				<button type="button" class="guide-link" data-action="open-guide">
+					Fabric, fit &amp; care guide &rarr;
+				</button>
+
+				<table class="spec-table">
+					<tr><td>Fabric</td><td><strong>{{ product.fabric or "Not set yet" }}</strong></td></tr>
+					<tr><td>Work type</td><td>{{ product.work_type or "Not set yet" }}</td></tr>
+					<tr><td>Occasion</td><td>{{ product.occasion or "Not set yet" }}</td></tr>
+					<tr><td>Saree length</td><td>{{ product.saree_length }}</td></tr>
+					<tr><td>Blouse piece</td><td>{{ product.blouse_info }}</td></tr>
+					<tr><td>Wash &amp; care</td><td>{{ product.wash_care }}</td></tr>
+					<tr><td>Return policy</td><td>7-day easy return &amp; exchange &middot; Support {{ store.phone }}</td></tr>
+				</table>
+			</div>
+		</div>
+
+		<!-- Reviews -->
+		<section id="reviews" class="reviews-section">
+			<h2>Customer ratings &amp; reviews ({{ total_reviews }})</h2>
+
+			<div class="reviews-top">
+				<div class="panel">
+					<div class="rating-big">{{ product.rating }} &#9733;</div>
+					<div class="muted-small" style="margin-bottom:14px;">Based on {{ total_reviews }} verified customer reviews</div>
+					{% for star in [5,4,3,2,1] %}
+					<div class="rating-bar-row">
+						<span>{{ star }} &#9733;</span>
+						<div class="rating-bar"><div class="rating-bar-fill" style="width:{{ (breakdown[star] / (total_reviews or 1) * 100)|round }}%;"></div></div>
+						<span>{{ breakdown[star] }}</span>
+					</div>
+					{% endfor %}
+				</div>
+
+				<form class="panel stack-form" action="/api/products/{{ product.id }}/reviews" method="post" enctype="multipart/form-data">
+					<h3 class="panel-title">Write a review &amp; share your saree photo</h3>
+					<label class="sr-only" for="reviewName">Your name</label>
+					<input id="reviewName" name="customer_name" required placeholder="Your name">
+					<label class="sr-only" for="reviewRating">Rating</label>
+					<select id="reviewRating" name="rating">
+						<option value="5">&#9733;&#9733;&#9733;&#9733;&#9733; (5 - Loved it!)</option>
+						<option value="4">&#9733;&#9733;&#9733;&#9733;&#9734; (4 - Very good)</option>
+						<option value="3">&#9733;&#9733;&#9733;&#9734;&#9734; (3 - Good)</option>
+						<option value="2">&#9733;&#9733;&#9734;&#9734;&#9734; (2 - Fair)</option>
+						<option value="1">&#9733;&#9734;&#9734;&#9734;&#9734; (1 - Poor)</option>
+					</select>
+					<label class="sr-only" for="reviewComment">Comment</label>
+					<textarea id="reviewComment" name="comment" required rows="3" placeholder="How was the fabric, colour and fall of the saree?"></textarea>
+					<label class="file-label">Upload saree photo (optional): <input type="file" name="photo" accept="image/*"></label>
+					<button type="submit" class="btn btn-primary">Submit review</button>
+				</form>
+			</div>
+
+			<div class="review-list">
+				{% for r in reviews %}
+				<div class="review-card reveal">
+					<div class="review-head">
+						<div>
+							<strong>{{ r.customer_name }}</strong>
+							<span class="verified">&#10004; Verified purchase</span>
+						</div>
+						<span class="muted-small">{{ r.created_at }}</span>
+					</div>
+					<div class="review-stars">{% for _ in range(r.rating) %}&#9733;{% endfor %}</div>
+					<p class="review-text">{{ r.comment }}</p>
+					{% if r.photo_url %}
+					<img class="review-photo" src="{{ r.photo_url }}" alt="Customer photo">
+					{% endif %}
+					<div class="review-actions">
+						<button type="button" class="btn btn-outline btn-small" data-action="helpful" data-review="{{ r.id }}">&#128077; Helpful ({{ r.helpful_count }})</button>
+						<button type="button" class="btn btn-outline btn-small" data-action="report-review" data-review="{{ r.id }}">&#9873; Report</button>
+					</div>
+				</div>
+				{% else %}
+				<p class="muted-small">No reviews yet &mdash; be the first to review this saree.</p>
+				{% endfor %}
+			</div>
+		</section>
+
+		<!-- Recommendations -->
+		{% if recommended %}
+		<section class="similar-section" id="youMayAlsoLike">
+			<div class="section-head">
+				<h2>You may also like</h2>
+				<span class="muted-small">Picked from our catalogue by fabric, occasion &amp; price</span>
+			</div>
+			<div class="product-grid">
+				{% for p in recommended %}
+				<article class="saree-card reveal">
+					<a href="/saree/{{ p.id }}" class="saree-thumb">
+						<span class="tag-badge">{{ p.tags.split(',')[0] }}</span>
+						{% if p.stock and p.stock <= 3 %}<span class="stock-flag">Only {{ p.stock }} left</span>{% endif %}
+						<img src="{{ p.primary_image }}" alt="{{ p.title }}" loading="lazy">
+					</a>
+					<button type="button" class="wish-float" data-action="toggle-wish" data-wish-id="{{ p.id }}"
+						data-id="{{ p.id }}" data-title="{{ p.title|e }}" data-price="{{ p.price }}"
+						data-image="{{ p.primary_image }}" aria-label="Add to favourites">&#9825;</button>
+					<div class="saree-body">
+						<div class="saree-meta">{{ p.fabric }} &middot; {{ p.occasion }} &middot; &#9733; {{ p.rating }}</div>
+						<a href="/saree/{{ p.id }}" class="saree-title">{{ p.title }}</a>
+						<div class="price-row">
+							<span class="price-now">&#8377;{{ "%.0f"|format(p.price) }}</span>
+							<span class="price-mrp">&#8377;{{ "%.0f"|format(p.mrp) }}</span>
+							<span class="price-off">{{ p.discount_pct }}% OFF</span>
+						</div>
+						<div class="card-actions">
+							<button type="button" class="btn btn-primary" data-action="add-to-cart" data-open="drawer"
+								data-id="{{ p.id }}" data-title="{{ p.title|e }}" data-price="{{ p.price }}"
+								data-image="{{ p.primary_image }}" data-color="{{ p.color|e }}">Add to bag</button>
+							<a class="btn btn-outline" href="/saree/{{ p.id }}">View</a>
+						</div>
+					</div>
+				</article>
+				{% endfor %}
+			</div>
+		</section>
+		{% endif %}
+
+		<!-- Recently viewed -->
+		<section id="recentlyViewedSection" class="rail-section" hidden>
+			<div class="section-head">
+				<h2>Recently viewed</h2>
+				<button type="button" class="link-quiet" data-action="clear-recent">Clear</button>
+			</div>
+			<div class="rail" id="recentlyViewedRail"></div>
+		</section>
+	</main>
+
+	{% include "partials/drawers.html" %}
+	{% include "partials/footer.html" %}
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Product",
+		"name": {{ product.title|tojson }},
+		"description": {{ (product.description or product.title)|tojson }},
+		"sku": {{ product.sku|tojson }},
+		"image": {{ product.primary_image|tojson }},
+		"brand": { "@type": "Brand", "name": {{ store.name|tojson }} },
+		"offers": {
+			"@type": "Offer",
+			"price": {{ "%.0f"|format(product.price)|tojson }},
+			"priceCurrency": "INR",
+			"availability": "{{ 'https://schema.org/InStock' if product.stock > 0 else 'https://schema.org/OutOfStock' }}"
+		}
+	}
+	</script>
+	<script src="/static/js/app.js"></script>
+</body>
+</html>
+

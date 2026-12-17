@@ -1,0 +1,43 @@
+# Secrets (your OpenAI key lives here — never commit it)
+.env
+env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Database (your shop data stays local)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backups/
+*.bak
+*.backup
+
+# Uploaded product photos (seed images are kept)
+static/uploads/*
+!static/uploads/seed-*
+
+# Logs and local junk
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.zip
+*.tar.gz

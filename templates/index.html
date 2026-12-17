@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	{% set page_title = store.name ~ " — " ~ store.tagline %}
+	{% set page_desc = "Handpicked Kanjivaram, Banarasi, Paithani, organza and handloom cotton sarees with free insured delivery and cash on delivery across India." %}
+	{% include "partials/head.html" %}
+</head>
+<body class="page-home">
+	{% set show_search = true %}
+	{% set show_nav = true %}
+	{% include "partials/header.html" %}
+
+	{% macro saree_card(p, order) %}
+	<article class="saree-card reveal"
+		data-search="{{ (p.title ~ ' ' ~ (p.fabric or '') ~ ' ' ~ (p.color or '') ~ ' ' ~ (p.occasion or '') ~ ' ' ~ (p.work_type or '') ~ ' ' ~ (p.description or ''))|lower|e }}"
+		data-price="{{ p.price|int }}"
+		data-rating="{{ p.rating }}"
+		data-fabric="{{ p.fabric or '' }}"
+		data-occasion="{{ p.occasion or '' }}"
+		data-work="{{ p.work_type or '' }}"
+		data-discount="{{ p.discount_pct or 0 }}"
+		data-order="{{ order }}">
+		<a href="/saree/{{ p.id }}" class="saree-thumb">
+			<span class="tag-badge">{{ (p.tags or 'New Arrival').split(',')[0] }}</span>
+			{% if p.stock and p.stock <= 3 %}<span class="stock-flag">Only {{ p.stock }} left</span>{% endif %}
+			<img src="{{ p.primary_image }}" alt="{{ p.title }}" loading="lazy">
+		</a>
+		<button type="button" class="wish-float" data-action="toggle-wish" data-wish-id="{{ p.id }}"
+			data-id="{{ p.id }}" data-title="{{ p.title|e }}" data-price="{{ p.price }}"
+			data-image="{{ p.primary_image }}" aria-label="Add to favourites">&#9825;</button>
+		<div class="saree-body">
+			{% set meta = [p.fabric, p.occasion, p.work_type]|select|join(' · ') %}
+			<div class="saree-meta">{% if meta %}{{ meta }} &middot; {% endif %}&#9733; {{ p.rating }}</div>
+			<a href="/saree/{{ p.id }}" class="saree-title">{{ p.title }}</a>
+			<div class="price-row">
+				<span class="price-now">&#8377;{{ "%.0f"|format(p.price) }}</span>
+				<span class="price-mrp">&#8377;{{ "%.0f"|format(p.mrp) }}</span>
+				<span class="price-off">{{ p.discount_pct }}% OFF</span>
+			</div>
+			<div class="card-actions">
+				<button type="button" class="btn btn-primary" data-action="add-to-cart" data-open="drawer"
+					data-id="{{ p.id }}" data-title="{{ p.title|e }}" data-price="{{ p.price }}"
+					data-image="{{ p.primary_image }}" data-color="{{ p.color|e }}" {% if (p.stock or 0) <= 0 %}disabled{% endif %}>
+					{% if (p.stock or 0) > 0 %}Add to bag{% else %}Sold out{% endif %}</button>
+				<a class="btn btn-outline" href="/saree/{{ p.id }}">View</a>
+			</div>
+		</div>
+	</article>
+	{% endmacro %}
+
+	<main class="wrap">
+		<!-- Hero -->
+		{% if banners %}
+		<section class="hero-slider" aria-label="Featured collections">
+			<div class="hero-track" id="heroTrack">
+				{% for b in banners %}
+				<div class="hero-slide">
+					<img src="{{ b.image_url or '/static/img/placeholder.svg' }}" alt="{{ b.title }}" {% if not loop.first %}loading="lazy"{% endif %}>
+					<div class="hero-caption">
+						<span class="hero-kicker">Divya's Collection</span>
+						<h1>{{ b.title }}</h1>
+						<p>{{ b.subtitle }}</p>
+						<div class="pdp-actions">
+							{% if b.link_filter and b.link_filter in fabrics %}
+							<button type="button" class="btn btn-primary" data-action="filter" data-filter="fabric" data-value="{{ b.link_filter }}">Shop this edit</button>
+							{% else %}
+							<a class="btn btn-primary" href="#catalogSection">Shop the collection</a>
+							{% endif %}
+							<a class="btn btn-outline" href="/track">Track an order</a>
+						</div>
+					</div>
+				</div>
+				{% endfor %}
+			</div>
+			<div class="hero-dots" id="heroDots"></div>
+		</section>
+		{% endif %}
+
+		<!-- Trust strip -->
+		<section class="trust-strip" aria-label="Why shop with us">
+			<div class="trust-item"><span class="trust-ico" aria-hidden="true">&#128666;</span><span>Free insured delivery<small>Across India, 2&ndash;6 days</small></span></div>
+			<div class="trust-item"><span class="trust-ico" aria-hidden="true">&#128176;</span><span>Cash on delivery<small>Every order confirmed by phone</small></span></div>
+			<div class="trust-item"><span class="trust-ico" aria-hidden="true">&#128257;</span><span>7-day returns<small>Easy exchange on unsold sarees</small></span></div>
+			<div class="trust-item"><span class="trust-ico" aria-hidden="true">&#128172;</span><span>Real saree videos<small>Photos &amp; drape clips for every piece</small></span></div>
+		</section>
+
+		<!-- Shop by fabric -->
+		{% if fabrics %}
+		<div class="section-head">
+			<h2>Shop by fabric</h2>
+			<button type="button" class="link-quiet" data-action="filter" data-filter="fabric" data-value="">Show everything</button>
+		</div>
+		<div class="pill-row">
+			<button type="button" class="pill" data-action="filter" data-filter="fabric" data-value="">All sarees</button>
+			{% for f in fabrics %}
+			<button type="button" class="pill" data-action="filter" data-filter="fabric" data-value="{{ f }}">{{ f }}</button>
+			{% endfor %}
+		</div>
+		{% endif %}
+
+		<!-- Catalogue -->
+		<section id="catalogSection">
+			<div class="section-head">
+				<h2>The collection</h2>
+				<span class="muted-small" id="catalogCount">{{ products|length }} {{ "saree" if products|length == 1 else "sarees" }}</span>
+			</div>
+
+			<div class="filter-bar">
+				<label class="sr-only" for="fFabric">Fabric</label>
+				<select id="fFabric">
+					<option value="">All fabrics</option>
+					{% for f in fabrics %}<option value="{{ f }}">{{ f }}</option>{% endfor %}
+				</select>
+
+				<label class="sr-only" for="fOccasion">Occasion</label>
+				<select id="fOccasion">
+					<option value="">All occasions</option>
+					{% for o in occasions %}<option value="{{ o }}">{{ o }}</option>{% endfor %}
+				</select>
+
+				<label class="sr-only" for="fWork">Work type</label>
+				<select id="fWork">
+					<option value="">All work</option>
+					{% for w in works %}<option value="{{ w }}">{{ w }}</option>{% endfor %}
+				</select>
+
+				<label class="sr-only" for="fPrice">Price</label>
+				<select id="fPrice">
+					<option value="1000000">Any price</option>
+					<option value="3000">Under &#8377;3,000</option>
+					<option value="5000">Under &#8377;5,000</option>
+					<option value="8000">Under &#8377;8,000</option>
+					<option value="12000">Under &#8377;12,000</option>
+					<option value="20000">Under &#8377;20,000</option>
+				</select>
+
+				<label class="sr-only" for="fRating">Rating</label>
+				<select id="fRating">
+					<option value="">Any rating</option>
+					<option value="4.5">4.5&#9733; &amp; above</option>
+					<option value="4">4&#9733; &amp; above</option>
+				</select>
+
+				<label class="sr-only" for="fSort">Sort</label>
+				<select id="fSort">
+					<option value="newest">Newest first</option>
+					<option value="price_asc">Price: low to high</option>
+					<option value="price_desc">Price: high to low</option>
+					<option value="discount">Biggest discount</option>
+				</select>
+
+				<button type="button" class="btn btn-outline btn-small" id="resetFilters">Reset</button>
+			</div>
+
+			<div class="product-grid" id="catalogGrid">
+				{% for p in products %}{{ saree_card(p, loop.index) }}{% endfor %}
+			</div>
+
+			<div class="empty-state" id="catalogEmpty" style="display:none;">
+				<p>No sarees match those filters.</p>
+				<a class="btn btn-outline" href="/">Show the whole collection</a>
+			</div>
+		</section>
+
+		<!-- Bestsellers -->
+		{% if bestsellers %}
+		<section class="rail-section">
+			<div class="section-head">
+				<h2>Bestsellers</h2>
+				<span class="muted-small">The sarees our customers keep coming back for</span>
+			</div>
+			<div class="product-grid">
+				{% for p in bestsellers %}{{ saree_card(p, loop.index) }}{% endfor %}
+			</div>
+		</section>
+		{% endif %}
+
+		<!-- New arrivals -->
+		{% if new_arrivals %}
+		<section class="rail-section">
+			<div class="section-head">
+				<h2>New arrivals</h2>
+				<a class="link-quiet" href="#catalogSection">See all {{ products|length }} sarees</a>
+			</div>
+			<div class="rail">
+				{% for p in new_arrivals %}
+				<a class="rail-card" href="/saree/{{ p.id }}">
+					<span class="rail-thumb"><img src="{{ p.primary_image }}" alt="{{ p.title }}" loading="lazy"></span>
+					<span class="rail-title">{{ p.title }}</span>
+					<span class="rail-price">&#8377;{{ "%.0f"|format(p.price) }} <em>{{ p.discount_pct }}% off</em></span>
+				</a>
+				{% endfor %}
+			</div>
+		</section>
+		{% endif %}
+
+		<!-- What customers say -->
+		{% if testimonials %}
+		<section class="rail-section">
+			<div class="section-head">
+				<h2>What our customers say</h2>
+				<span class="muted-small">Reviews from verified orders</span>
+			</div>
+			<div class="testimonial-grid">
+				{% for t in testimonials %}
+				<article class="testimonial-card reveal">
+					<div class="testimonial-stars">{% for _ in range(t.rating or 5) %}&#9733;{% endfor %}</div>
+					<p class="testimonial-text">{{ t.comment }}</p>
+					<div class="testimonial-meta">{{ t.customer_name }} &middot; {{ t.product_title }}</div>
+				</article>
+				{% endfor %}
+			</div>
+		</section>
+		{% endif %}
+
+		<!-- Recently viewed -->
+		<section id="recentlyViewedSection" class="rail-section" hidden>
+			<div class="section-head">
+				<h2>Recently viewed</h2>
+				<button type="button" class="link-quiet" data-action="clear-recent">Clear</button>
+			</div>
+			<div class="rail" id="recentlyViewedRail"></div>
+		</section>
+
+		<!-- Help strip -->
+		<section class="panel" style="margin-top:36px;">
+			<h3 class="panel-title">Not sure which saree to pick?</h3>
+			<p class="muted-small">Tell us the occasion, budget and colour on WhatsApp and we will send photos, videos and a
+				video call from the shop. Call <a class="inline-link" href="tel:{{ store.phone }}"><strong>{{ store.phone }}</strong></a>
+				or mail <a class="inline-link" href="mailto:{{ store.email }}">{{ store.email }}</a>.</p>
+			<a class="btn btn-whatsapp btn-small" href="https://wa.me/{{ store.whatsapp }}?text=Hello%20Divya%27s%20Collection%2C%20please%20help%20me%20pick%20a%20saree." target="_blank" rel="noopener">Chat on WhatsApp</a>
+		</section>
+	</main>
+
+	{% include "partials/drawers.html" %}
+	{% include "partials/footer.html" %}
+
+	<script>
+	/* Links like /?fabric=Silk (breadcrumb, footer, ads) preselect a filter.
+	   app.js reads these selects when it boots, so setting the value is enough. */
+	(function () {
+		var wanted = { fabric: "fFabric", occasion: "fOccasion", work: "fWork" };
+		var params = new URLSearchParams(window.location.search);
+		Object.keys(wanted).forEach(function (key) {
+			var value = params.get(key);
+			var select = document.getElementById(wanted[key]);
+			if (!value || !select) return;
+			var known = Array.prototype.some.call(select.options, function (option) {
+				return option.value === value;
+			});
+			if (known) select.value = value;
+		});
+	})();
+	</script>
+	<script src="/static/js/app.js"></script>
+</body>
+</html>
+
