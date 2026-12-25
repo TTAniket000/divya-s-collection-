@@ -379,6 +379,16 @@ def seed_data(conn):
          "New Arrival", now,
          [("Front View", "/static/uploads/seed-cotton.jpg"),
           ("Close-up Print", "/static/uploads/seed-paithani.jpg")]),
+
+        ("DC-105", "SC NX - S Raj Laxmi Yellow-Green & Earthy Brown Floral Brocade Saree",
+         "All-over woven botanical jaal pattern in warm chartreuse-olive, gold, and earthy brown tones. Richly patterned zari border with delicate beaded edge trim and corner tassels.",
+         1900, 999, 47, "Silk", "5.5m Saree + 0.8m Blouse", "Included (Unstitched Emerald-Green Geometric-Embroidered Blouse)", "Chartreuse Yellow-Green",
+         json.dumps(["Yellow-Green", "Earth Brown", "Emerald Green"]), "Zari", "Festive", "Dry Clean Only", 4,
+         "New Arrival,Bestseller", now,
+         [("Front View", "https://lh3.googleusercontent.com/gg/AATV_T68OL7kmJSW5mfkQj1onRca8c1K8_xBPDv81v1wiHg7Viga8hkLfw_S7FRHPpROdK8dHTHZFB3n8cfh_p3utQ5oLX_JqXnPx-gVfOME1r_LCXGZWP6HL7MZ1gbwfuftk-Vu4PF9P9W49h7ad7umfvt9vwPhuT2i-jZfBcL7C8q6cFc9XacqQ6JoMEw95qMp38H5ESH6DdS-O-KRap-fML6zSso0rBnJg-H_Z7y4mrd49U5GaKeRlAmkV0b9fIk_4HrgIUlZhEcbqfIa1lqbk7VgFx5_fK24jzc"),
+          ("Pallu & Border", "https://lh3.googleusercontent.com/gg/AATV_T6czMh1-sdnrvpeIZ4b_4hc8tAsKEQVSUI0YMXEl6RLM1IphCOpRCcT1ae0njaNp1I9YrD75Y4myxiCcHhNdMNHzqZHSsS_PRDuPoDSvDy2dOxP-gURWQeDXrS-Rst9RoSOUj9ClnY_RXI0kXzhecrLnYEIYyEJ4AH84PHoBX0tDUr0IjlTpk1SzZYhqtskW9QMqCMYy8ZJjpnuYZLTaUyEYNgbuHkr5jEDqtkoAu89MByUQssNKIJ9r0b-aly-wco6xS3vRzpz2QYEpHvnEasUj3-Rsedex1Q"),
+          ("Weave Detail", "https://lh3.googleusercontent.com/gg/AATV_T6VynUZXAQBgAS1-tOCNtlEyhWe0F28AIDPbKDbkIMen6qJapHpBYjj3wzVs7_ArnMQIjPHdda1hl36FGpnZc_7Enn1lOq4maXC8utfsTp9yLOD07F93OwGxPwCfaXt-aDjLbuyUparPy7SwZV_VOEWnwMks9V3NPeKQYgzrwtpNFbAdNWtw91Mz0tvPSICvXmgiq4yomU5o1SW1Sef0roVgPLdXmbmTcU5K-zvbG9r41OE-t0XS8uTMOAwvTismVExWjqkV5DU3X8v12SZOXM0chzZvZ9Nxe0"),
+          ("Close-up", "https://lh3.googleusercontent.com/gg/AATV_T5F1verq0vmKqeGCAZCkPzQ--lAyUw6XKKzCZEnRlSVy0obAE9Uyv_MHZdBzdofyeON9Tx0cMceYw5ZC8-CIXpM0YMNqBzm1CvguxGH9u7MiQ3a1Npuaq9Zen-uCtFSX5LHtmk0H-Ilb7tgX94WF4jJsnbqhADWJByewW-KoSRMC04crhrkZzVOPcNRb2eKZ4h735mNynRhltyeOsUdG7kuZ4d3XgA4hJV_c3oCAnaiZa7fDyYOS7SQkQu5X5zh5GlFju90wNG-E_pF24w_KY1cYK8Yy7Ob3LI")]),
     ]
 
     for s in sample_sarees:
