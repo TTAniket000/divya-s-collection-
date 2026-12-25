@@ -4,6 +4,39 @@
 	{% set page_title = product.title ~ " — " ~ store.name %}
 	{% set page_desc = (product.description or product.title)[:150] %}
 	{% include "partials/head.html" %}
+	<!-- Product Rich Snippets (Schema.org JSON-LD for Google SEO) -->
+	<script type="application/ld+json">
+	{
+	  "@context": "https://schema.org/",
+	  "@type": "Product",
+	  "name": "{{ product.title|e }}",
+	  "image": [
+	    {% for img in product.images %}
+	    "{{ img }}"{% if not loop.last %},{% endif %}
+	    {% endfor %}
+	  ],
+	  "description": "{{ (product.description or '')|e }}",
+	  "sku": "{{ product.sku }}",
+	  "brand": {
+	    "@type": "Brand",
+	    "name": "{{ store.name }}"
+	  },
+	  "offers": {
+	    "@type": "Offer",
+	    "url": "https://divya-s-collection.onrender.com/saree/{{ product.id }}",
+	    "priceCurrency": "INR",
+	    "price": "{{ product.price }}",
+	    "priceValidUntil": "2027-12-31",
+	    "itemCondition": "https://schema.org/NewCondition",
+	    "availability": "{% if product.stock > 0 %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+	  },
+	  "aggregateRating": {
+	    "@type": "AggregateRating",
+	    "ratingValue": "{{ product.rating }}",
+	    "reviewCount": "{{ product.review_count }}"
+	  }
+	}
+	</script>
 </head>
 <body class="page-product" data-product-id="{{ product.id }}">
 	{% set show_search = false %}
