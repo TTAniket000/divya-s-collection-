@@ -231,9 +231,14 @@ def _load_env_files() -> None:
 def settings() -> Dict[str, Any]:
     """Current connection settings (never exposes the key)."""
     _load_env_files()
+    # Explicitly check os.environ for every call to ensure we don't rely on cached or stale state
     base_url = (os.environ.get("AI_BASE_URL") or os.environ.get("OPENAI_BASE_URL") or "").strip()
     api_key = (os.environ.get("AI_API_KEY") or os.environ.get("OPENAI_API_KEY") or "").strip()
     model = (os.environ.get("AI_MODEL") or os.environ.get("OPENAI_MODEL") or "").strip()
+
+    # Debug print - this will show up in your Render Logs!
+    print(f"DEBUG AI SETTINGS: base_url={base_url}, model={model}, has_key={bool(api_key)}")
+
     try:
         timeout = float(os.environ.get("AI_TIMEOUT") or 25)
     except ValueError:
