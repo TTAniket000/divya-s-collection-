@@ -11,31 +11,25 @@ Pages : /            storefront (catalog, search, filters, drawers, themes)
         /admin       owner dashboard (PIN protected, AI assisted product entry)
 """
 
-import base64
-import hashlib
-import io
-import json
-import os
-import re
-import uuid
-from contextlib import asynccontextmanager
-from datetime import datetime, timedelta
-from typing import List, Optional
-from urllib.parse import quote
+def _upload_to_cloudinary(data: bytes, filename: str) -> Optional[str]:
+    """Upload image to Cloudinary and return URL.
 
-import qrcode
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
-from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
-from starlette.middleware.sessions import SessionMiddleware
-
-import ai_model
-from database import get_db, init_db
-
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-UPLOAD_DIR = os.path.join(BASE_DIR, "static", "uploads")
-os.makedirs(UPLOAD_DIR, exist_ok=True)
+    Returns None if upload fails (fallback to local storage).
+    """
+    try:
+        # Create a Cloudinary upload request
+        upload_result = cloudinary.uploader.upload(
+            data,
+            public_id=os.path.splitext(filename)[0],
+            folder="divyas-collection/sarees",
+            overwrite=True,
+            resource_type="image"
+        )
+        return upload_result["secure_url"]
+    except Exception as e:
+        # Log error if you have logging set up
+        print(f"Cloudinary upload failed: {e}")
+        return Noneos.makedirs(UPLOAD_DIR, exist_ok=True)
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
 VIDEO_EXT = {".mp4", ".webm", ".mov", ".m4v"}
@@ -119,7 +113,10 @@ def hash_pw(pw: str) -> str:
 
 
 def save_upload(file: UploadFile, allowed: set, label: str = "file") -> str:
-    """Persist an upload to static/uploads and return its public URL."""
+    """Upload to Cloudinary and return permanent URL, or fallback to local if Cloudinary fails.
+
+    This makes all uploads permanent and accessible even if Render restarts.
+    """
     filename = file.filename or ""
     ext = os.path.splitext(filename)[1].lower()
     if ext not in allowed:
@@ -127,10 +124,20 @@ def save_upload(file: UploadFile, allowed: set, label: str = "file") -> str:
     data = file.file.read()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=400, detail=f"{label} is larger than 25 MB")
+
+    # Try Cloudinary first (permanent storage)
+    cloudinary_url = _upload_to_cloudinary(data, filename)
+    if cloudinary_url:
+        return cloudinary_url
+
+    # Fallback to local if Cloudinary fails (still works locally)
     stored = f"{uuid.uuid4().hex}{ext}"
-    with open(os.path.join(UPLOAD_DIR, stored), "wb") as fh:
-        fh.write(data)
-    return f"/static/uploads/{stored}"
+    try:
+        with open(os.path.join(UPLOAD_DIR, stored), "wb") as fh:
+            fh.write(data)
+        return f"/static/uploads/{stored}"
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to save image")
 
 
 def enrich_products(conn, rows):
