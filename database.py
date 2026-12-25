@@ -26,6 +26,34 @@ Everything is additive: no column is ever dropped and no row is rewritten
 except the legacy photo URLs and the HS- SKUs described below.
 """
 
+"""
+Divya's Collection - SQLite layer.
+
+The schema below is the SAME as the database that already ships with the shop
+(sarees_shop.db), plus a full repair pass for copies of the database that come
+from an older version of the code.
+
+Why that repair pass exists: an older sarees_shop.db was created before the
+shop gained variants, work type, occasion, discounts, review moderation,
+coupon on/off, UPI references and a customers password. ``init_db()`` inserts
+the starter coupons with an ``active`` column, so on such a database the app
+died on startup with
+
+    sqlite3.OperationalError: table coupons has no column named active
+
+and every page was down, because ``init_db()`` runs before the server takes
+its first request. The columns are therefore added, idempotently, before
+anything is inserted or read.
+
+Also fixed here: the database file used to be resolved from the shell's
+current directory, so starting uvicorn from anywhere other than the project
+folder silently created a second, empty shop (no products, no orders, empty
+admin). It now always lives next to this file, like static/ and templates/ do.
+
+Everything is additive: no column is ever dropped and no row is rewritten
+except the legacy photo URLs and the HS- SKUs described below.
+"""
+
 import os
 import sqlite3
 from datetime import datetime
