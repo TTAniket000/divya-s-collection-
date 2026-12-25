@@ -379,7 +379,6 @@ def _call(text: str, expect_list: bool) -> Any:
             {"role": "system", "content": _prompt(expect_list)},
             {"role": "user", "content": text[:4000]},
         ],
-        "response_format": {"type": "json_object"},
     }
     data = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(
