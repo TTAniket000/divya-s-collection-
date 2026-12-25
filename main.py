@@ -196,23 +196,46 @@ def save_upload(file: UploadFile, allowed: set, label: str = "file") -> str:
 
 
 def enrich_products(conn, rows):
+    """Optimized product enrichment to avoid N+1 queries."""
+    if not rows:
+        return []
+    product_ids = [r["id"] for r in rows]
+
+    # 1. Fetch all media for all products in one query
+    media_map = {}
+    media_rows = conn.execute(
+        f"SELECT * FROM product_media WHERE product_id IN ({','.join(['?']*len(product_ids))}) ORDER BY id",
+        product_ids
+    ).fetchall()
+    for m in media_rows:
+        pid = m["product_id"]
+        if pid not in media_map:
+            media_map[pid] = []
+        media_map[pid].append(dict(m))
+
+    # 2. Fetch review counts and averages for all products in one query
+    review_map = {}
+    review_rows = conn.execute(
+        f"SELECT product_id, COUNT(*) AS cnt, AVG(rating) AS avg_r "
+        f"FROM reviews WHERE product_id IN ({','.join(['?']*len(product_ids))}) AND approved = 1 "
+        f"GROUP BY product_id",
+        product_ids
+    ).fetchall()
+    for rev in review_rows:
+        review_map[rev["product_id"]] = {"cnt": rev["cnt"], "avg": rev["avg_r"]}
+
     products = []
     for r in rows:
         p = dict(r)
-        media = conn.execute(
-            "SELECT * FROM product_media WHERE product_id = ? ORDER BY id", (p["id"],)
-        ).fetchall()
-        p["media"] = [dict(m) for m in media]
+        p["media"] = media_map.get(p["id"], [])
         p["images"] = [m["url"] for m in p["media"] if m["media_type"] == "image"]
         p["video"] = next((m["url"] for m in p["media"] if m["media_type"] == "video"), None)
         p["primary_image"] = p["images"][0] if p["images"] else "/static/img/placeholder.svg"
-        rev = conn.execute(
-            "SELECT COUNT(*) AS cnt, COALESCE(AVG(rating), 0) AS avg_r "
-            "FROM reviews WHERE product_id = ? AND approved = 1",
-            (p["id"],),
-        ).fetchone()
+
+        rev = review_map.get(p["id"], {"cnt": 0, "avg": 4.8})
         p["review_count"] = rev["cnt"]
-        p["rating"] = round(rev["avg_r"], 1) if rev["cnt"] else 4.8
+        p["rating"] = round(rev["avg"], 1) if rev["cnt"] else 4.8
+
         try:
             p["variants"] = json.loads(p["variants_json"] or "[]")
         except (TypeError, ValueError):
