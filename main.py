@@ -25,7 +25,7 @@ from urllib.parse import quote
 
 import qrcode
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
@@ -250,6 +250,18 @@ def restore_order_stock(conn, order) -> None:
 # ==========================================================================
 #  STOREFRONT PAGES
 # ==========================================================================
+
+
+# --------------------------------------------------------------------------
+# Public & Utility routes
+# --------------------------------------------------------------------------
+@app.get("/google9af40ea5049d913d.html", include_in_schema=False)
+async def google_verification():
+    """Serve the Google Search Console verification HTML file at site root."""
+    filepath = os.path.join(BASE_DIR, "google9af40ea5049d913d.html")
+    if os.path.exists(filepath):
+        return FileResponse(filepath, media_type="text/html")
+    raise HTTPException(status_code=404, detail="Verification file not found")
 
 
 @app.get("/", response_class=HTMLResponse)
