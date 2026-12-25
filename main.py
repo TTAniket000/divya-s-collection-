@@ -155,23 +155,43 @@ def verify_pw(pw: str, hashed: str) -> bool:
         return False
 
 
-def save_upload(file: UploadFile, allowed: set, label: str = "file") -> str:
-    """Upload exclusively to Cloudinary and return permanent URL.
+from PIL import Image
 
-    This makes all uploads permanent and accessible even if Render restarts.
-    """
+def _convert_to_webp(data: bytes, original_ext: str) -> tuple[bytes, str]:
+    """Convert image bytes to WebP format for performance."""
+    try:
+        img = Image.open(io.BytesIO(data))
+        output = io.BytesIO()
+        img.save(output, format="WEBP", quality=85)
+        return output.getvalue(), ".webp"
+    except Exception:
+        return data, original_ext
+
+def save_upload(file: UploadFile, allowed: set, label: str = "file") -> str:
+    """Upload exclusively to Cloudinary and return permanent URL."""
     filename = file.filename or ""
     ext = os.path.splitext(filename)[1].lower()
     if ext not in allowed:
         raise HTTPException(status_code=400, detail=f"Unsupported {label} type: {ext or 'unknown'}")
+
     data = file.file.read()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=400, detail=f"{label} is larger than 25 MB")
 
+    # Convert to WebP
+    webp_data, webp_ext = _convert_to_webp(data, ext)
+
     # Upload to Cloudinary (permanent storage)
-    cloudinary_url = _upload_to_cloudinary(data, filename)
+    # Cloudinary upload function returns dict on success
+    try:
+        # We use a unique public_id to avoid overwrites
+        cloudinary_url = _upload_to_cloudinary(webp_data, os.path.splitext(filename)[0] + webp_ext)
+    except Exception as e:
+        print(f"DEBUG: Cloudinary upload crashed: {e}")
+        raise HTTPException(status_code=500, detail=f"Cloudinary upload crashed: {str(e)}")
+
     if not cloudinary_url:
-        raise HTTPException(status_code=500, detail="Failed to upload image to Cloudinary")
+        raise HTTPException(status_code=500, detail="Failed to upload image to Cloudinary: Check your API credentials on Render")
     return cloudinary_url
 
 
