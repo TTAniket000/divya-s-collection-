@@ -113,7 +113,7 @@ def hash_pw(pw: str) -> str:
 
 
 def save_upload(file: UploadFile, allowed: set, label: str = "file") -> str:
-    """Upload to Cloudinary and return permanent URL, or fallback to local if Cloudinary fails.
+    """Upload exclusively to Cloudinary and return permanent URL.
 
     This makes all uploads permanent and accessible even if Render restarts.
     """
@@ -125,19 +125,11 @@ def save_upload(file: UploadFile, allowed: set, label: str = "file") -> str:
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=400, detail=f"{label} is larger than 25 MB")
 
-    # Try Cloudinary first (permanent storage)
+    # Upload to Cloudinary (permanent storage)
     cloudinary_url = _upload_to_cloudinary(data, filename)
-    if cloudinary_url:
-        return cloudinary_url
-
-    # Fallback to local if Cloudinary fails (still works locally)
-    stored = f"{uuid.uuid4().hex}{ext}"
-    try:
-        with open(os.path.join(UPLOAD_DIR, stored), "wb") as fh:
-            fh.write(data)
-        return f"/static/uploads/{stored}"
-    except Exception:
-        raise HTTPException(status_code=500, detail="Failed to save image")
+    if not cloudinary_url:
+        raise HTTPException(status_code=500, detail="Failed to upload image to Cloudinary")
+    return cloudinary_url
 
 
 def enrich_products(conn, rows):
