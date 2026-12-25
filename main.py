@@ -11,25 +11,41 @@ Pages : /            storefront (catalog, search, filters, drawers, themes)
         /admin       owner dashboard (PIN protected, AI assisted product entry)
 """
 
-def _upload_to_cloudinary(data: bytes, filename: str) -> Optional[str]:
-    """Upload image to Cloudinary and return URL.
+import base64
+import hashlib
+import io
+import json
+import os
+import re
+import uuid
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta
+from typing import List, Optional
+from urllib.parse import quote
 
-    Returns None if upload fails (fallback to local storage).
-    """
-    try:
-        # Create a Cloudinary upload request
-        upload_result = cloudinary.uploader.upload(
-            data,
-            public_id=os.path.splitext(filename)[0],
-            folder="divyas-collection/sarees",
-            overwrite=True,
-            resource_type="image"
-        )
-        return upload_result["secure_url"]
-    except Exception as e:
-        # Log error if you have logging set up
-        print(f"Cloudinary upload failed: {e}")
-        return Noneos.makedirs(UPLOAD_DIR, exist_ok=True)
+import cloudinary
+import cloudinary.uploader
+import qrcode
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from starlette.middleware.sessions import SessionMiddleware
+
+import ai_model
+from database import get_db, init_db
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_DIR = os.path.join(BASE_DIR, "static", "uploads")
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+# Cloudinary configuration (overridable via Render environment variables)
+cloudinary.config(
+    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME", "mjdhtx24"),
+    api_key=os.getenv("CLOUDINARY_API_KEY", ""),
+    api_secret=os.getenv("CLOUDINARY_API_SECRET", ""),
+    secure=True,
+)
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
 VIDEO_EXT = {".mp4", ".webm", ".mov", ".m4v"}
@@ -47,6 +63,22 @@ app.add_middleware(SessionMiddleware, secret_key="divyas-collection-super-secret
 
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
+
+
+def _upload_to_cloudinary(data: bytes, filename: str) -> Optional[str]:
+    """Upload image to Cloudinary and return its permanent URL (None on failure)."""
+    try:
+        upload_result = cloudinary.uploader.upload(
+            data,
+            public_id=uuid.uuid4().hex,
+            folder="divyas-collection/sarees",
+            overwrite=True,
+            resource_type="image",
+        )
+        return upload_result["secure_url"]
+    except Exception as e:
+        print(f"Cloudinary upload failed: {e}")
+        return None
 
 
 def render(request: Request, name: str, context: Optional[dict] = None, status_code: int = 200):
