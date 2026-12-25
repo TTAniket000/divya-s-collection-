@@ -301,27 +301,28 @@ def homepage(request: Request):
 @app.get("/saree/{product_id}", response_class=HTMLResponse)
 def product_detail(request: Request, product_id: int):
     conn = get_db()
-    row = conn.execute("SELECT * FROM products WHERE id = ?", (product_id,)).fetchone()
-    if not row:
+    try:
+        row = conn.execute("SELECT * FROM products WHERE id = ?", (product_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Saree not found")
+
+        product = enrich_products(conn, [row])[0]
+        reviews = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM reviews WHERE product_id = ? AND approved = 1 ORDER BY id DESC",
+                (product_id,),
+            ).fetchall()
+        ]
+
+        breakdown = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0}
+        for r in reviews:
+            breakdown[r["rating"]] = breakdown.get(r["rating"], 0) + 1
+
+        recommended = recommendations_for(conn, product, limit=8)
+        similar = recommended[:4]
+    finally:
         conn.close()
-        raise HTTPException(status_code=404, detail="Saree not found")
-
-    product = enrich_products(conn, [row])[0]
-    reviews = [
-        dict(r)
-        for r in conn.execute(
-            "SELECT * FROM reviews WHERE product_id = ? AND approved = 1 ORDER BY id DESC",
-            (product_id,),
-        ).fetchall()
-    ]
-
-    breakdown = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0}
-    for r in reviews:
-        breakdown[r["rating"]] = breakdown.get(r["rating"], 0) + 1
-
-    recommended = recommendations_for(conn, product, limit=8)
-    similar = recommended[:4]
-    conn.close()
 
     return render(
         request,
@@ -349,8 +350,10 @@ def product_detail(request: Request, product_id: int):
 @app.get("/bag", response_class=HTMLResponse)
 def bag_page(request: Request):
     conn = get_db()
-    products = enrich_products(conn, conn.execute("SELECT * FROM products ORDER BY id DESC").fetchall())
-    conn.close()
+    try:
+        products = enrich_products(conn, conn.execute("SELECT * FROM products ORDER BY id DESC").fetchall())
+    finally:
+        conn.close()
     return render(request, "bag.html", store_context(request, products=products[:4]))
 
 
