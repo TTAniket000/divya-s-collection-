@@ -589,7 +589,7 @@
       searchTimer = window.setTimeout(function () {
         runAutocomplete(term);
         filterCatalog();
-      }, 250);
+      }, 500);
     });
     input.addEventListener("keydown", function (event) {
       if (event.key === "Enter") {

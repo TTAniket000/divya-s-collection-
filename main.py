@@ -23,6 +23,7 @@ from datetime import datetime, timedelta
 from typing import List, Optional
 from urllib.parse import quote
 
+from passlib.context import CryptContext
 import cloudinary
 import cloudinary.uploader
 import qrcode
@@ -139,9 +140,19 @@ REJECTION_REASONS = [
 # Helpers
 # --------------------------------------------------------------------------
 
+pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
+
 
 def hash_pw(pw: str) -> str:
-    return hashlib.sha256(pw.encode("utf-8")).hexdigest()
+    return pwd_context.hash(pw)
+
+
+def verify_pw(pw: str, hashed: str) -> bool:
+    """Verify a plain password against a hash (supports Argon2id)."""
+    try:
+        return pwd_context.verify(pw, hashed)
+    except Exception:
+        return False
 
 
 def save_upload(file: UploadFile, allowed: set, label: str = "file") -> str:
@@ -554,11 +565,10 @@ def customer_signup(
 def customer_login(request: Request, phone: str = Form(...), password: str = Form(...)):
     phone = re.sub(r"\D", "", phone)
     conn = get_db()
-    user = conn.execute(
-        "SELECT * FROM customers WHERE phone = ? AND password = ?", (phone, hash_pw(password))
-    ).fetchone()
+    user = conn.execute("SELECT * FROM customers WHERE phone = ?", (phone,)).fetchone()
     conn.close()
-    if not user:
+
+    if not user or not verify_pw(password, user["password"]):
         return JSONResponse({"success": False, "message": "Invalid mobile number or password."}, status_code=401)
     data = {
         "id": user["id"],
