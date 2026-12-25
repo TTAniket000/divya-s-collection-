@@ -69,6 +69,7 @@ templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 def _upload_to_cloudinary(data: bytes, filename: str) -> Optional[str]:
     """Upload image to Cloudinary and return its permanent URL (None on failure)."""
     try:
+        print(f"DEBUG: Attempting Cloudinary upload for file: {filename}, size: {len(data)} bytes")
         upload_result = cloudinary.uploader.upload(
             data,
             public_id=uuid.uuid4().hex,
@@ -76,9 +77,11 @@ def _upload_to_cloudinary(data: bytes, filename: str) -> Optional[str]:
             overwrite=True,
             resource_type="image",
         )
-        return upload_result["secure_url"]
+        url = upload_result.get("secure_url")
+        print(f"DEBUG: Cloudinary upload success! URL: {url}")
+        return url
     except Exception as e:
-        print(f"Cloudinary upload failed: {e}")
+        print(f"ERROR: Cloudinary upload failed completely: {e}")
         return None
 
 
