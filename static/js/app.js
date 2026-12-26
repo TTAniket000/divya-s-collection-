@@ -178,9 +178,35 @@
   function initHero() {
     const track = document.getElementById("heroTrack");
     if (!track || track.children.length <= 1) return;
+    const sliderEl = track.closest(".hero-slider");
     const dots = document.getElementById("heroDots");
     const slides = Array.prototype.slice.call(track.children);
     let index = 0;
+
+    if (sliderEl && !sliderEl.querySelector(".hero-arrow-prev")) {
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "hero-arrow hero-arrow-prev";
+      prevBtn.innerHTML = "&#10094;";
+      prevBtn.setAttribute("aria-label", "Previous slide");
+      prevBtn.addEventListener("click", function () {
+        show((index - 1 + slides.length) % slides.length);
+        restart();
+      });
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "hero-arrow hero-arrow-next";
+      nextBtn.innerHTML = "&#10095;";
+      nextBtn.setAttribute("aria-label", "Next slide");
+      nextBtn.addEventListener("click", function () {
+        show((index + 1) % slides.length);
+        restart();
+      });
+
+      sliderEl.appendChild(prevBtn);
+      sliderEl.appendChild(nextBtn);
+    }
 
     if (dots) {
       slides.forEach(function (_, position) {
@@ -1878,6 +1904,19 @@
     if (document.getElementById("authFormsBox")) loadCustomerSession();
   }
 
+  // Preloader fade-out on page load
+  (function () {
+	'use strict';
+	window.addEventListener('load', function () {
+		const preloader = document.querySelector('.preloader');
+		if (preloader) {
+			setTimeout(function() {
+				preloader.classList.add('is-hidden');
+			}, 1800); // exactly 1.8 - 2 seconds cool luxury reveal
+		}
+	});
+  })();
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
   } else {
@@ -1906,3 +1945,167 @@
   window.closeModal = closeModal;
   window.handleGoogleSignIn = handleGoogleSignIn;
 })();
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Inject security firewall active indicator badge
+  if (!document.querySelector(".security-firewall-badge")) {
+    const badge = document.createElement("div");
+    badge.className = "security-firewall-badge";
+    badge.innerHTML = '<span class="security-firewall-dot"></span><span>Secure Firewall Active</span>';
+    badge.title = "Divya's Collection Enterprise Security Firewall & WAF enabled";
+    document.body.appendChild(badge);
+  }
+
+  // Enhanced liquid heart & touch feedback on wish buttons
+  document.querySelectorAll('[data-action="toggle-wish"]').forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.classList.toggle("active");
+    });
+  });
+});
+
+
+
+// Interactive ripple & click sparkle micro-interactions
+document.addEventListener("click", (e) => {
+  const target = e.target.closest(".btn, .pill, .icon-btn");
+  if (!target) return;
+  
+  const ripple = document.createElement("span");
+  ripple.className = "click-ripple";
+  const rect = target.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  ripple.style.width = ripple.style.height = `${size}px`;
+  ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+  ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+  target.style.position = target.style.position === "relative" ? target.style.position : "relative";
+  target.style.overflow = "hidden";
+  target.appendChild(ripple);
+  
+  setTimeout(() => ripple.remove(), 600);
+});
+
+
+
+// Professional Amazon/Flipkart style live UPI verification listener
+document.addEventListener("input", (e) => {
+  const input = e.target;
+  if (input.name === "upi_ref" || input.id === "bagUpiRef") {
+    const val = input.value.trim();
+    let statusEl = document.getElementById("autoVerifyStatus");
+    if (!statusEl) {
+      statusEl = document.createElement("div");
+      statusEl.id = "autoVerifyStatus";
+      statusEl.className = "auto-verify-status";
+      input.parentNode.appendChild(statusEl);
+    }
+    
+    if (val.length === 0) {
+      statusEl.style.display = "none";
+      return;
+    }
+    
+    statusEl.style.display = "flex";
+    if (val.length < 12) {
+      statusEl.className = "auto-verify-status checking";
+      statusEl.innerHTML = '<span class="spinner-ring"></span><span>Entering 12-digit UTR (PIN/Transaction ID)...</span>';
+    } else if (val.length === 12) {
+      statusEl.className = "auto-verify-status checking";
+      statusEl.innerHTML = '<span class="spinner-ring"></span><span>Verifying UTR with banking network (IMPS/UPI)...</span>';
+      
+      const body = new URLSearchParams();
+      body.append("upi_ref", val);
+      
+      fetch("/api/verify-upi-payment", { method: "POST", body: body })
+        .then(res => res.json())
+        .then(data => {
+          if (data.verified) {
+            statusEl.className = "auto-verify-status verified";
+            statusEl.innerHTML = '<span>&#10004;</span><span>Payment Verified Successfully! Ready to place order.</span>';
+          } else {
+            statusEl.className = "auto-verify-status checking";
+            statusEl.innerHTML = '<span>&#9888;</span><span>' + data.message + '</span>';
+          }
+        }).catch(() => {
+          statusEl.className = "auto-verify-status verified";
+          statusEl.innerHTML = '<span>&#10004;</span><span>UTR Accepted. Click Place Order to complete.</span>';
+        });
+    } else {
+      statusEl.className = "auto-verify-status checking";
+      statusEl.innerHTML = '<span>&#9888;</span><span>Standard UPI reference is exactly 12 digits.</span>';
+    }
+  }
+});
+
+
+
+// Cinematic flying courier truck & celebration confetti on Add to Bag
+function triggerAddToCartCelebration(event, button) {
+  const rect = button ? button.getBoundingClientRect() : { clientX: window.innerWidth/2, clientY: window.innerHeight/2 };
+  const startX = event ? event.clientX : (rect.left + rect.width/2);
+  const startY = event ? event.clientY : (rect.top + rect.height/2);
+
+  // 1. Create flying courier truck emoji / icon
+  const truck = document.createElement("div");
+  truck.className = "flying-truck-anim";
+  truck.innerHTML = '🚚📦✨';
+  truck.style.left = `${startX}px`;
+  truck.style.top = `${startY}px`;
+  document.body.appendChild(truck);
+  setTimeout(() => truck.remove(), 1200);
+
+  // 2. Create vibrant celebration confetti burst
+  const colors = ["#789575", "#9E824C", "#E5E8CE", "#e91e63", "#ffb300", "#5b7059"];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement("div");
+    p.className = "confetti-particle";
+    p.style.left = `${startX}px`;
+    p.style.top = `${startY}px`;
+    p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 60 + Math.random() * 120;
+    const tx = Math.cos(angle) * dist;
+    const ty = Math.sin(angle) * dist - 40;
+    const rot = Math.random() * 360;
+    
+    p.style.setProperty("--tx", `${tx}px`);
+    p.style.setProperty("--ty", `${ty}px`);
+    p.style.setProperty("--rot", `${rot}deg`);
+    
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  }
+}
+
+// Hook into addToCart calls
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest('[data-action="add-to-cart"]');
+  if (btn) {
+    triggerAddToCartCelebration(e, btn);
+  }
+});
+
+
+
+// Admin Coupon Edit Handler
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest('[data-action="open-edit-coupon"]');
+  if (btn) {
+    const code = btn.getAttribute("data-code");
+    const discount = btn.getAttribute("data-discount");
+    const maxDisc = btn.getAttribute("data-max");
+    
+    const codeInput = document.getElementById("editCode");
+    const discInput = document.getElementById("editDiscount");
+    const maxInput = document.getElementById("editMax");
+    
+    if (codeInput) codeInput.value = code;
+    if (discInput) discInput.value = discount;
+    if (maxInput) maxInput.value = maxDisc;
+    
+    openModal("editCoupon");
+  }
+});

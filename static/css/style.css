@@ -33,6 +33,7 @@
 	font-style: normal;
 	font-display: swap;
 }
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:wght@300;400;600;700&display=swap');
 
 /* ---------------------------- 2. Design tokens -------------------------- */
 :root {
@@ -158,7 +159,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .promo-call:hover { opacity: 1; }
 
 .site-header {
-	position: sticky; top: 0; z-index: 60;
+	position: sticky; top: 0; z-index: 99998;
 	background: var(--header-bg);
 	backdrop-filter: saturate(140%) blur(12px);
 	border-bottom: 1px solid var(--line);
@@ -311,7 +312,7 @@ html[data-theme="dark"] .theme-icon-sun { display: inline-flex; }
 	text-align: center;
 }
 .btn:hover:not(:disabled) { transform: translateY(-1px); }
-.btn:active:not(:disabled) { transform: translateY(0) scale(0.99); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(180, 84, 31, 0.22); }
 .btn-primary:hover:not(:disabled) { background: var(--accent-dark); }
@@ -399,16 +400,17 @@ html[data-theme="dark"] .btn-primary { color: #21160F; }
 
 /* --------------------- 8. Drawers & guide panel ------------------------- */
 .drawer-backdrop {
-	position: fixed; inset: 0; background: rgba(18, 14, 11, 0.5); z-index: 100;
-	display: none; justify-content: flex-end;
+	position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(18, 14, 11, 0.5); z-index: 999999;
+	display: none; justify-content: flex-end; align-items: stretch;
 	backdrop-filter: blur(2px);
 }
 .drawer-backdrop.open { display: flex; animation: fade-in 0.18s ease-out; }
 .drawer-panel {
 	width: 100%; max-width: 460px; background: var(--surface);
-	height: 100%; overflow-y: auto; padding: 22px;
+	height: 100vh; overflow-y: auto; padding: 22px;
 	display: flex; flex-direction: column; gap: 14px;
 	animation: slide-in 0.26s var(--ease);
+	box-shadow: -4px 0 24px rgba(0,0,0,0.25);
 }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .drawer-head h3 { margin: 0; font-size: 1.1rem; font-family: "Playfair Display", Georgia, serif; }
@@ -843,6 +845,23 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 	.track-head { font-size: 0.9rem; }
 }
 
+/* ------------------------- Opening preloader -------------------------- */
+.preloader {
+	position: fixed; inset: 0; z-index: 9999;
+	background: var(--bg); display: flex; align-items: center; justify-content: center;
+	transition: opacity 0.4s var(--ease);
+}
+.preloader.is-hidden { opacity: 0; visibility: hidden; }
+.preloader-inner {
+	text-align: center; color: var(--ink-strong);
+}
+.preloader-text {
+	font-family: "Playfair Display", Georgia, serif; font-size: clamp(2rem, 6vw, 3rem); font-weight: 700;
+	letter-spacing: 0.02em; margin-bottom: 12px;
+}
+html.js .reveal { opacity: 1; transform: none; }
+html.js .preloader.is-hidden { display: none; }
+
 /* ------------------------- Reduced motion support ----------------------- */
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
@@ -855,4 +874,1543 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 	.hero-track { transition: none; }
 	.saree-card:hover, .rail-card:hover, .btn:hover { transform: none; }
 	.saree-card:hover .saree-thumb img, .gallery-main:hover img { transform: none; }
+}
+
+
+/* ==========================================================================
+   ADVANCED LUXURY MICRO-INTERACTIONS & ANIMATIONS (Divya's Collection)
+   ========================================================================== */
+
+/* 1. Toggle Squash & Spring Feedback */
+.btn, .icon-btn, .pill, .saree-card, .rail-card {
+	transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+.btn:active, .icon-btn:active, .pill:active, .wish-float:active {
+	transform: scale(0.92) !important;
+	transition: transform 0.08s ease;
+}
+
+/* 2. Hold-to-Delete / Long-Press Progress & Feedback */
+[data-action="remove-line"], [data-action="clear-recent"] {
+	position: relative;
+	overflow: hidden;
+	transition: all 0.2s ease;
+}
+[data-action="remove-line"]::after {
+	content: "";
+	position: absolute;
+	bottom: 0; left: 0; height: 3px; width: 0%;
+	background: var(--accent);
+	transition: width 1s linear;
+}
+[data-action="remove-line"].holding::after {
+	width: 100%;
+}
+
+/* 3. Gliding Active Tab & Indicator */
+.nav-scroll .nav-list, .pill-row, .auth-tabs {
+	position: relative;
+}
+.nav-list a, .pill {
+	position: relative;
+	transition: color 0.25s ease;
+}
+.nav-list a.active::after, .pill.active::after {
+	content: "";
+	position: absolute;
+	bottom: -4px; left: 0; right: 0;
+	height: 2px;
+	background: var(--accent);
+	animation: slide-in 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 4. Menu from Button (Ripple / Scale expansion origin) */
+.drawer-backdrop {
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+.drawer-backdrop.open {
+	opacity: 1;
+}
+.drawer-panel {
+	transform: translateX(100%) scale(0.96);
+	transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.drawer-backdrop.open .drawer-panel {
+	transform: translateX(0) scale(1);
+}
+.guide-backdrop .guide-panel {
+	transform: scale(0.9) translateY(20px);
+	opacity: 0;
+	transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+.guide-backdrop.open .guide-panel {
+	transform: scale(1) translateY(0);
+	opacity: 1;
+}
+
+/* 5. Search Unroll */
+.search-box input {
+	width: 100%;
+	transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.search-box input:focus {
+	box-shadow: 0 0 0 3px rgba(180, 84, 31, 0.15);
+	border-color: var(--accent);
+}
+
+/* 6. Elastic Pull / Overscroll Bounce on Rails & Sliders */
+.rail, .hero-slider, .nav-scroll {
+	overscroll-behavior-inline: contain;
+	scroll-behavior: smooth;
+}
+
+/* 7. Dark Mode Wipe Transition */
+html {
+	transition: background-color 0.5s ease, color 0.5s ease;
+}
+body::view-transition-old(root),
+body::view-transition-new(root) {
+	animation-duration: 0.5s;
+}
+
+/* 8. Swipe Action feedback for mobile cards */
+.saree-card {
+	touch-action: pan-y;
+}
+
+/* 9. Check Mark Draw Animation for Success & Verification */
+@keyframes checkmark-draw {
+	0% { stroke-dashoffset: 24; opacity: 0; }
+	50% { opacity: 1; }
+	100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.checkmark-animated {
+	stroke-dasharray: 24;
+	animation: checkmark-draw 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+/* 10. Liquid Heart Animation for Wishlist Toggle */
+.wish-float {
+	transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease, background-color 0.3s ease;
+}
+.wish-float.active, .wish-float.is-active {
+	color: #e53935 !important;
+	background-color: rgba(229, 57, 53, 0.1) !important;
+	animation: liquid-heart 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes liquid-heart {
+	0% { transform: scale(1); }
+	30% { transform: scale(1.35) rotate(-10deg); }
+	50% { transform: scale(0.85) rotate(10deg); }
+	70% { transform: scale(1.2) rotate(-5deg); }
+	100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 11. Security Firewall Floating Badge / Indicator */
+.security-firewall-badge {
+	position: fixed;
+	bottom: 16px;
+	left: 16px;
+	z-index: 35;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	padding: 6px 12px;
+	border-radius: 20px;
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--ink);
+	box-shadow: var(--shadow-sm);
+	backdrop-filter: blur(8px);
+	transition: all 0.2s ease;
+}
+.security-firewall-badge:hover {
+	border-color: var(--accent);
+	transform: translateY(-2px);
+	box-shadow: var(--shadow-md);
+}
+.security-firewall-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #10b981;
+	box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+	animation: pulse-glow 2s infinite;
+}
+@keyframes pulse-glow {
+	0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+	70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+	100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+
+
+
+/* --------------------------------------------------------------------------
+   MOBILE MENU SIZE & COMPACT FIX
+   -------------------------------------------------------------------------- */
+#mobileNav .drawer-panel {
+	max-width: 320px !important;
+	padding: 16px !important;
+}
+#mobileNav .drawer-head h3 {
+	font-size: 1rem !important;
+}
+#mobileNav .nav-list li a {
+	padding: 8px 12px !important;
+	font-size: 0.9rem !important;
+	border-radius: 6px;
+	transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+#mobileNav .nav-list li a:hover {
+	background-color: var(--tint);
+	padding-left: 16px !important;
+}
+
+/* --------------------------------------------------------------------------
+   MORE HYPER-INTERACTIVE ANIMATIONS ALL OVER THE SITE
+   -------------------------------------------------------------------------- */
+/* Subtle card 3D tilt & hover glow */
+.saree-card {
+	transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.saree-card:hover {
+	transform: translateY(-6px) scale(1.01) !important;
+	box-shadow: 0 16px 32px rgba(18, 14, 11, 0.12);
+	border-color: var(--accent);
+}
+
+/* Image zoom and spotlight */
+.saree-thumb img {
+	transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+.saree-card:hover .saree-thumb img {
+	transform: scale(1.08);
+	filter: saturate(1.05);
+}
+
+/* Pill & badge ripple effects */
+.pill, .badge {
+	transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.pill:hover {
+	transform: translateY(-2px);
+	background-color: var(--accent);
+	color: #fff;
+	border-color: var(--accent);
+}
+
+/* Floating wishlist button pulse */
+.wish-float {
+	transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s ease;
+}
+.wish-float:hover {
+	transform: scale(1.15) rotate(8deg);
+}
+
+/* Trust items icon float */
+.trust-item {
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.trust-item:hover {
+	transform: translateY(-3px);
+}
+.trust-ico {
+	display: inline-block;
+	transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.trust-item:hover .trust-ico {
+	transform: scale(1.25) rotate(-10deg);
+}
+
+/* Button shimmering gradient sweep on hover */
+.btn-primary {
+	position: relative;
+	overflow: hidden;
+}
+.btn-primary::after {
+	content: '';
+	position: absolute;
+	top: -50%; left: -50%; width: 200%; height: 200%;
+	background: linear-gradient(60deg, transparent, rgba(255,255,255,0.2), transparent);
+	transform: rotate(30deg) translateX(-100%);
+	transition: transform 0.6s ease;
+}
+.btn-primary:hover::after {
+	transform: rotate(30deg) translateX(100%);
+}
+
+
+
+@keyframes ripple-effect {
+  0% { transform: scale(0); opacity: 0.35; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+.click-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+  animation: ripple-effect 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
+
+/* ==========================================================================
+   LUXURY PALETTE, PREMIUM GLOWS & HIGH-INTERACTIVITY ANIMATIONS
+   ========================================================================== */
+
+:root {
+	--accent: #b4541f;
+	--accent-gold: #d4af37;
+	--accent-rose: #9c4128;
+	--bg-luxury: #faf7f2;
+	--surface-luxury: #ffffff;
+	--shadow-luxury: 0 20px 40px -15px rgba(180, 84, 31, 0.15);
+	--glow-gold: 0 0 25px rgba(212, 175, 55, 0.25);
+}
+
+html[data-theme="dark"] {
+	--bg: #12100e;
+	--surface: #1a1714;
+	--surface-luxury: #1f1b18;
+	--ink: #f3efe6;
+	--ink-strong: #fff;
+	--muted: #b5aaa0;
+	--line: rgba(243, 239, 230, 0.12);
+	--tint: rgba(243, 239, 230, 0.04);
+	--shadow-luxury: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+}
+
+/* Stunning gradient hero banner enhancement */
+.hero-slider {
+	background: linear-gradient(135deg, #1a1714 0%, #2c1d14 50%, #12100e 100%);
+	border: 1px solid rgba(212, 175, 55, 0.3);
+	box-shadow: var(--shadow-luxury);
+}
+.hero-caption h1 {
+	background: linear-gradient(135deg, #fff 30%, #d4af37 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Premium compact & animated mobile menu */
+.mobile-rich-menu {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px 0;
+	width: 100%;
+}
+.mobile-rich-menu li a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 14px;
+	border-radius: 10px;
+	font-size: 0.92rem;
+	font-weight: 500;
+	color: var(--ink);
+	background: var(--tint);
+	border: 1px solid var(--line);
+	transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.mobile-rich-menu li a .menu-ico {
+	font-size: 1.1rem;
+	margin-right: 10px;
+	transition: transform 0.3s ease;
+}
+.mobile-rich-menu li a .arrow {
+	opacity: 0.5;
+	transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.mobile-rich-menu li a:hover {
+	background: linear-gradient(135deg, var(--accent), var(--accent-rose));
+	color: #fff !important;
+	border-color: transparent;
+	transform: translateX(6px) scale(1.02);
+	box-shadow: 0 8px 20px rgba(180, 84, 31, 0.3);
+}
+.mobile-rich-menu li a:hover .menu-ico {
+	transform: scale(1.2) rotate(10deg);
+}
+.mobile-rich-menu li a:hover .arrow {
+	opacity: 1;
+	transform: translateX(4px);
+}
+
+/* Ultra-interactive Product Cards with Gold Accents */
+.saree-card {
+	background: var(--surface-luxury);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	overflow: hidden;
+	position: relative;
+	box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+	transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.saree-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 14px;
+	border: 2px solid transparent;
+	background: linear-gradient(135deg, var(--accent), var(--accent-gold)) border-box;
+	-webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: destination-out;
+	mask-composite: exclude;
+	opacity: 0;
+	transition: opacity 0.4s ease;
+	pointer-events: none;
+}
+.saree-card:hover {
+	transform: translateY(-8px) scale(1.02);
+	box-shadow: var(--shadow-luxury);
+}
+.saree-card:hover::before {
+	opacity: 1;
+}
+
+/* Trust strip premium gradient background */
+.trust-strip {
+	background: linear-gradient(90deg, var(--tint), var(--surface), var(--tint));
+	border-radius: 14px;
+	border: 1px solid var(--line);
+	padding: 20px;
+	box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+.trust-item:hover {
+	transform: translateY(-4px);
+}
+
+/* Luxury shimmer buttons */
+.btn-primary {
+	background: linear-gradient(135deg, var(--accent) 0%, var(--accent-rose) 100%);
+	box-shadow: 0 6px 20px rgba(180, 84, 31, 0.3);
+	transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.btn-primary:hover {
+	transform: translateY(-3px) scale(1.03);
+	box-shadow: 0 10px 25px rgba(180, 84, 31, 0.45);
+}
+
+
+
+/* --------------------------------------------------------------------------
+   HERO SLIDER SCROLL / NAVIGATION ARROWS
+   -------------------------------------------------------------------------- */
+.hero-slider {
+	position: relative;
+}
+.hero-arrow {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 10;
+	background: rgba(18, 14, 11, 0.6);
+	color: #fff;
+	border: 1px solid rgba(255,255,255,0.2);
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	font-size: 1.2rem;
+	backdrop-filter: blur(4px);
+	transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.hero-arrow:hover {
+	background: var(--accent);
+	transform: translateY(-50%) scale(1.1);
+	box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.hero-arrow-prev { left: 16px; }
+.hero-arrow-next { right: 16px; }
+
+/* Enhanced Hero Dots */
+.hero-dots button {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	border: 1px solid rgba(255,255,255,0.6);
+	background: rgba(255,255,255,0.3);
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.hero-dots button.is-active {
+	width: 28px;
+	border-radius: 6px;
+	background: var(--accent);
+	border-color: var(--accent);
+	box-shadow: 0 0 10px rgba(180,84,31,0.6);
+}
+
+
+
+/* --------------------------------------------------------------------------
+   PROFESSIONAL E-COMMERCE PAYMENT & LIVE VERIFICATION WIDGET
+   -------------------------------------------------------------------------- */
+.pro-upi-box {
+	background: var(--tint);
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	padding: 18px;
+	margin-top: 12px;
+	text-align: center;
+	position: relative;
+	overflow: hidden;
+}
+.pro-upi-box::before {
+	content: "";
+	position: absolute;
+	top: 0; left: 0; right: 0; height: 3px;
+	background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+}
+.upi-timer-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(180, 84, 31, 0.1);
+	color: var(--accent);
+	padding: 4px 12px;
+	border-radius: 20px;
+	font-size: 0.78rem;
+	font-weight: 600;
+	margin-bottom: 12px;
+}
+.auto-verify-status {
+	margin-top: 12px;
+	padding: 10px 14px;
+	border-radius: 8px;
+	font-size: 0.84rem;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	transition: all 0.3s ease;
+}
+.auto-verify-status.checking {
+	background: rgba(212, 175, 55, 0.12);
+	color: #b89728;
+	border: 1px dashed rgba(212, 175, 55, 0.4);
+}
+.auto-verify-status.verified {
+	background: rgba(16, 185, 129, 0.12);
+	color: #047857;
+	border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.spinner-ring {
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentColor;
+	border-top-color: transparent;
+	border-radius: 50%;
+	animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+
+
+/* ==========================================================================
+   VIBRANT LUXURY PALETTE & CINZEL DECORATIVE BRAND FONT WITH COOL ANIMATIONS
+   ========================================================================== */
+
+:root {
+	--accent: #ff5722;
+	--accent-gold: #ffb300;
+	--accent-rose: #e91e63;
+	--accent-purple: #9c27b0;
+	--accent-teal: #00bcd4;
+	--bg-luxury: #fff9f5;
+	--surface-luxury: #ffffff;
+	--shadow-luxury: 0 25px 50px -12px rgba(255, 87, 34, 0.25);
+}
+
+html[data-theme="dark"] {
+	--bg: #0f0e0d;
+	--surface: #181513;
+	--surface-luxury: #221c18;
+	--ink: #fae1dd;
+	--ink-strong: #fff;
+	--muted: #d8a47f;
+	--line: rgba(255, 183, 178, 0.2);
+	--tint: rgba(255, 183, 178, 0.06);
+	--shadow-luxury: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+}
+
+/* Brand Name Font Upgrade: Cinzel Decorative with Vibrant Shimmer */
+.wordmark {
+	font-family: 'Cinzel Decorative', serif !important;
+	font-weight: 900 !important;
+	letter-spacing: 0.04em !important;
+	background: linear-gradient(135deg, #ff5722 0%, #ffb300 50%, #e91e63 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	filter: drop-shadow(0 2px 8px rgba(255, 87, 34, 0.3));
+	transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.brand:hover .wordmark {
+	transform: scale(1.05);
+}
+
+.brand-mark {
+	font-family: 'Cinzel Decorative', serif !important;
+	background: linear-gradient(135deg, #ff5722, #ffb300);
+	color: #fff;
+	border-radius: 12px;
+	box-shadow: 0 8px 20px rgba(255, 87, 34, 0.4);
+	animation: pulse-glow 3s infinite;
+}
+
+/* Cool Hover & Floating Animations Across All Cards & Badges */
+.saree-card {
+	border: 1px solid var(--line);
+	background: var(--surface-luxury);
+	transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.saree-card:hover {
+	transform: translateY(-10px) rotate(0.5deg) scale(1.02);
+	box-shadow: 0 30px 60px -15px rgba(233, 30, 99, 0.25);
+	border-color: var(--accent-rose);
+}
+
+/* Vibrant Tag Badges */
+.tag-badge {
+	background: linear-gradient(135deg, #ff5722, #e91e63);
+	color: #fff;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	box-shadow: 0 4px 12px rgba(233, 30, 99, 0.4);
+	animation: float-badge 3s ease-in-out infinite;
+}
+@keyframes float-badge {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-3px); }
+}
+
+/* Glowing Primary Buttons */
+.btn-primary {
+	background: linear-gradient(135deg, #ff5722 0%, #e91e63 50%, #9c27b0 100%);
+	background-size: 200% auto;
+	box-shadow: 0 8px 25px rgba(255, 87, 34, 0.4);
+	transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.btn-primary:hover {
+	background-position: right center;
+	transform: translateY(-4px) scale(1.04);
+	box-shadow: 0 15px 35px rgba(233, 30, 99, 0.6);
+}
+
+/* Vibrant Category Filter Pills */
+.pill {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.pill:hover, .pill.active {
+	background: linear-gradient(135deg, #ff5722, #ffb300);
+	color: #fff;
+	border-color: transparent;
+	transform: translateY(-3px) scale(1.06);
+	box-shadow: 0 8px 20px rgba(255, 179, 0, 0.4);
+}
+
+
+
+/* ==========================================================================
+   MINIMAL & ROYAL ELEGANCE (Ivory, Deep Charcoal, Muted Gold & Terracotta)
+   ========================================================================== */
+
+:root {
+	--accent: #9A3412; /* Deep Terracotta */
+	--accent-gold: #B49157; /* Muted Royal Gold */
+	--bg: #FAF9F6; /* Warm Ivory */
+	--surface: #FFFFFF;
+	--surface-alt: #F4F1EA;
+	--ink: #1C1917; /* Rich Charcoal */
+	--ink-strong: #0C0A09;
+	--muted: #78716C;
+	--line: rgba(28, 25, 23, 0.08);
+	--line-strong: rgba(28, 25, 23, 0.16);
+	--tint: rgba(154, 52, 18, 0.03);
+	--shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+	--shadow-md: 0 10px 25px -5px rgba(28, 25, 23, 0.06), 0 8px 10px -6px rgba(28, 25, 23, 0.04);
+	--shadow-lg: 0 20px 40px -15px rgba(28, 25, 23, 0.1);
+	--radius-lg: 12px;
+	--radius-md: 8px;
+	--ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-theme="dark"] {
+	--bg: #121110;
+	--surface: #1C1A18;
+	--surface-alt: #242220;
+	--ink: #F5F4F0;
+	--ink-strong: #FFFFFF;
+	--muted: #A8A29E;
+	--line: rgba(245, 244, 240, 0.1);
+	--line-strong: rgba(245, 244, 240, 0.2);
+	--tint: rgba(180, 145, 87, 0.06);
+	--shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+	--shadow-md: 0 10px 25px -5px rgba(0,0,0,0.4);
+	--shadow-lg: 0 20px 40px -15px rgba(0,0,0,0.6);
+}
+
+body {
+	font-family: 'Plus Jakarta Sans', sans-serif;
+	background-color: var(--bg);
+	color: var(--ink);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Royal Serif Typography for Brand & Headings */
+.wordmark {
+	font-family: 'Cormorant Garamond', Georgia, serif !important;
+	font-size: 1.6rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.06em !important;
+	color: var(--ink-strong);
+	text-transform: uppercase;
+}
+.brand-sub {
+	font-family: 'Cormorant Garamond', Georgia, serif !important;
+	font-size: 0.72rem !important;
+	letter-spacing: 0.2em !important;
+	color: var(--accent-gold);
+}
+.brand-mark {
+	font-family: 'Cormorant Garamond', Georgia, serif !important;
+	background: var(--accent-gold);
+	color: #fff;
+	border-radius: 6px;
+}
+h1, h2, h3, h4, .section-head h2, .pdp-title {
+	font-family: 'Cormorant Garamond', Georgia, serif !important;
+	letter-spacing: 0.02em;
+}
+
+/* Minimalist Refined Buttons */
+.btn {
+	font-family: 'Plus Jakarta Sans', sans-serif;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	font-size: 0.76rem;
+	border-radius: var(--radius-md);
+	transition: all 0.3s var(--ease);
+}
+.btn-primary {
+	background: var(--ink-strong);
+	color: var(--surface);
+	border: 1px solid var(--ink-strong);
+}
+.btn-primary:hover {
+	background: var(--accent);
+	border-color: var(--accent);
+	transform: translateY(-2px);
+	box-shadow: var(--shadow-md);
+}
+.btn-outline {
+	border-color: var(--line-strong);
+	color: var(--ink);
+	background: transparent;
+}
+.btn-outline:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+	background: var(--tint);
+}
+
+/* Refined Minimalist Product Cards */
+.saree-card {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.saree-card:hover {
+	transform: translateY(-5px);
+	box-shadow: var(--shadow-lg);
+	border-color: var(--accent-gold);
+}
+.saree-thumb {
+	background: var(--surface-alt);
+}
+.saree-thumb img {
+	transition: transform 0.6s var(--ease);
+}
+.saree-card:hover .saree-thumb img {
+	transform: scale(1.03);
+}
+
+/* Subtle Tag & Badges */
+.tag-badge {
+	background: var(--surface);
+	color: var(--ink-strong);
+	border: 1px solid var(--line-strong);
+	font-family: 'Cormorant Garamond', serif;
+	letter-spacing: 0.1em;
+	font-size: 0.72rem;
+	font-weight: 600;
+	border-radius: 4px;
+	box-shadow: var(--shadow-sm);
+}
+
+/* Hero Banner Royal Elegance */
+.hero-slider {
+	background: var(--surface-alt);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow-md);
+	border-radius: var(--radius-lg);
+}
+.hero-caption h1 {
+	font-family: 'Cormorant Garamond', serif;
+	font-weight: 700;
+	color: var(--ink-strong);
+}
+
+/* Trust Strip & Panels */
+.trust-strip, .panel {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow-sm);
+	border-radius: var(--radius-lg);
+}
+
+/* Filter Pills Minimal */
+.pill {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	color: var(--ink);
+	font-size: 0.82rem;
+	font-weight: 500;
+	border-radius: 20px;
+	transition: all 0.25s var(--ease);
+}
+.pill:hover, .pill.active {
+	background: var(--ink-strong);
+	color: var(--surface);
+	border-color: var(--ink-strong);
+}
+
+/* Compact Mobile Rich Menu Minimal Royal */
+.mobile-rich-menu li a {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	font-size: 0.88rem;
+	font-weight: 500;
+	color: var(--ink);
+	transition: all 0.25s var(--ease);
+}
+.mobile-rich-menu li a:hover {
+	background: var(--surface-alt);
+	color: var(--accent) !important;
+	border-color: var(--accent-gold);
+	transform: translateX(4px);
+	box-shadow: var(--shadow-sm);
+}
+
+
+
+/* ==========================================================================
+   GLOBAL CONSISTENCY & COMPLETE THEME HARMONIZATION (Minimal & Royal)
+   ========================================================================== */
+
+/* Tables, Forms, Inputs, Modals, Admin, Bag & Track Pages Harmonization */
+input, select, textarea {
+	background: var(--surface) !important;
+	color: var(--ink) !important;
+	border: 1px solid var(--line-strong) !important;
+	border-radius: var(--radius-md) !important;
+	font-family: 'Plus Jakarta Sans', sans-serif !important;
+	transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+input:focus, select:focus, textarea:focus {
+	border-color: var(--accent-gold) !important;
+	box-shadow: 0 0 0 3px rgba(180, 145, 87, 0.15) !important;
+	outline: none;
+}
+
+/* Tables in Admin & Guide Panels */
+table, .spec-table {
+	background: var(--surface);
+	color: var(--ink);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+}
+th, td {
+	border-color: var(--line) !important;
+	padding: 12px 16px !important;
+}
+th {
+	background: var(--surface-alt);
+	font-family: 'Cormorant Garamond', serif;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	font-weight: 700;
+}
+
+/* Admin Cards & Dashboard Elements */
+.admin-card, .bag-summary, .bag-item, .track-card, .order-card {
+	background: var(--surface) !important;
+	border: 1px solid var(--line) !important;
+	border-radius: var(--radius-lg) !important;
+	box-shadow: var(--shadow-sm) !important;
+}
+
+/* Footer Harmonization */
+.site-footer {
+	background: var(--surface-alt);
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	padding: 48px 0 24px;
+	margin-top: 64px;
+}
+.site-footer h3, .site-footer h4 {
+	color: var(--ink-strong);
+	font-family: 'Cormorant Garamond', serif;
+}
+
+/* Toast notifications */
+.toast-host .toast, .toast {
+	background: var(--ink-strong) !important;
+	color: var(--surface) !important;
+	border-radius: var(--radius-md) !important;
+	box-shadow: var(--shadow-lg) !important;
+	font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+
+
+/* ==========================================================================
+   LUXURY RICH BOUTIQUE COLOR PALETTE & PRELOADER ANIMATION
+   ========================================================================== */
+
+:root {
+	--accent: #b85d19; /* Rich Burnt Saffron / Terracotta */
+	--accent-gold: #d4af37; /* Royal Gold */
+	--accent-deep: #581c87; /* Royal Purple */
+	--bg: #141210; /* Deep Obsidian Luxury Background */
+	--surface: #1e1a17; /* Rich Charcoal Surface */
+	--surface-alt: #282320;
+	--ink: #fdfbf7; /* Warm Cream Text */
+	--ink-strong: #ffffff;
+	--muted: #c5b8ad;
+	--line: rgba(212, 175, 55, 0.2);
+	--line-strong: rgba(212, 175, 55, 0.4);
+	--tint: rgba(184, 93, 25, 0.08);
+	--shadow-sm: 0 4px 20px rgba(0,0,0,0.4);
+	--shadow-md: 0 15px 35px rgba(0,0,0,0.6);
+	--shadow-lg: 0 25px 50px rgba(0,0,0,0.8);
+}
+
+html[data-theme="light"] {
+	--bg: #fffbf7; /* Warm Champagne Ivory */
+	--surface: #ffffff;
+	--surface-alt: #f7f2eb;
+	--ink: #29231f; /* Deep Espresso Ink */
+	--ink-strong: #14100d;
+	--muted: #796d63;
+	--line: rgba(184, 93, 25, 0.15);
+	--line-strong: rgba(184, 93, 25, 0.3);
+	--tint: rgba(184, 93, 25, 0.04);
+	--shadow-sm: 0 4px 15px rgba(184, 93, 25, 0.06);
+	--shadow-md: 0 12px 30px rgba(184, 93, 25, 0.1);
+	--shadow-lg: 0 20px 40px rgba(184, 93, 25, 0.15);
+}
+
+body {
+	background-color: var(--bg);
+	color: var(--ink);
+}
+
+/* 2-Second Luxury Preloader Animation */
+.preloader {
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	background: #12100e;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.preloader.is-hidden {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+.preloader-inner {
+	text-align: center;
+	animation: preloader-fade-in 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.preloader-text {
+	font-family: "Cormorant Garamond", Georgia, serif;
+	font-size: clamp(2.2rem, 5vw, 3.8rem);
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	background: linear-gradient(135deg, #fff 20%, #d4af37 60%, #b85d19 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	margin-bottom: 16px;
+	filter: drop-shadow(0 4px 15px rgba(212, 175, 55, 0.3));
+}
+.preloader-sub {
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 0.78rem;
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	color: var(--accent-gold);
+	opacity: 0.8;
+	animation: pulse-glow 2s infinite;
+}
+@keyframes preloader-fade-in {
+	0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+	50% { opacity: 1; transform: scale(1) translateY(0); }
+	85% { opacity: 1; transform: scale(1) translateY(0); }
+	100% { opacity: 0; transform: scale(1.05) translateY(-10px); }
+}
+
+
+
+/* --------------------------------------------------------------------------
+   ANIMATED ROYAL LUXURY BACKGROUND GRADIENT
+   -------------------------------------------------------------------------- */
+@keyframes luxury-gradient {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+
+html[data-theme="dark"] body {
+	background: linear-gradient(135deg, #12100e, #1a1512, #211814, #12100e);
+	background-size: 400% 400%;
+	animation: luxury-gradient 18s ease infinite;
+}
+
+html[data-theme="light"] body {
+	background: linear-gradient(135deg, #fffbf7, #f7efe6, #f2eadf, #fffbf7);
+	background-size: 400% 400%;
+	animation: luxury-gradient 18s ease infinite;
+}
+
+/* Harmonized preloader background */
+.preloader {
+	background: #12100e !important;
+}
+
+
+
+/* ==========================================================================
+   CUSTOM OLIVE & SAGE BOUTIQUE PALETTE (#E5E8CE & #789575)
+   ========================================================================== */
+
+:root {
+	--bg: #E5E8CE;
+	--surface: #F2F4E6;
+	--surface-alt: #D9DCBE;
+	--ink: #2C3531;
+	--ink-strong: #171C1A;
+	--muted: #576861;
+	--accent: #5B7059;
+	--accent-gold: #9E824C;
+	--line: rgba(120, 149, 117, 0.25);
+	--line-strong: rgba(120, 149, 117, 0.45);
+	--tint: rgba(120, 149, 117, 0.1);
+}
+
+html[data-theme="dark"] {
+	--bg: #1A211E;
+	--surface: #242B28;
+	--surface-alt: #2F3633;
+	--ink: #E5E8CE;
+	--ink-strong: #FFFFFF;
+	--muted: #A3B39F;
+	--accent: #789575;
+	--accent-gold: #C4A46C;
+	--line: rgba(120, 149, 117, 0.3);
+	--line-strong: rgba(120, 149, 117, 0.5);
+	--tint: rgba(120, 149, 117, 0.15);
+}
+
+@keyframes olive-sage-gradient {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+
+body {
+	background: linear-gradient(135deg, #E5E8CE, #C9D0B2, #A8B8A2, #789575, #E5E8CE);
+	background-size: 400% 400%;
+	animation: olive-sage-gradient 20s ease infinite;
+	color: var(--ink);
+}
+
+html[data-theme="dark"] body {
+	background: linear-gradient(135deg, #1A211E, #222C27, #2D3A35, #789575, #1A211E);
+	background-size: 400% 400%;
+	animation: olive-sage-gradient 20s ease infinite;
+	color: var(--ink);
+}
+
+.preloader {
+	background: #1A211E !important;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   CATALOG PRODUCT CARDS & GRID CONTAINER STYLING (#E5E8CE & #789575)
+   -------------------------------------------------------------------------- */
+#catalogGrid, .product-grid, .rail, .testimonial-grid {
+	background: rgba(229, 232, 206, 0.25);
+	padding: 24px;
+	border-radius: 16px;
+	border: 1px solid rgba(120, 149, 117, 0.3);
+	backdrop-filter: blur(8px);
+}
+
+html[data-theme="dark"] #catalogGrid, 
+html[data-theme="dark"] .product-grid, 
+html[data-theme="dark"] .rail, 
+html[data-theme="dark"] .testimonial-grid {
+	background: rgba(36, 43, 40, 0.6);
+	border: 1px solid rgba(120, 149, 117, 0.35);
+}
+
+.saree-card {
+	background: linear-gradient(145deg, #F2F4E6, #E5E8CE) !important;
+	border: 1px solid rgba(120, 149, 117, 0.4) !important;
+	box-shadow: 0 8px 24px rgba(120, 149, 117, 0.15) !important;
+}
+
+html[data-theme="dark"] .saree-card {
+	background: linear-gradient(145deg, #242B28, #1A211E) !important;
+	border: 1px solid rgba(120, 149, 117, 0.4) !important;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+.saree-card:hover {
+	border-color: #789575 !important;
+	box-shadow: 0 15px 35px rgba(120, 149, 117, 0.3) !important;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   UNIVERSAL DIV, PANEL, HERO & DRAWER HARMONIZATION (#E5E8CE & #789575)
+   -------------------------------------------------------------------------- */
+
+/* Header & Navigation Bar */
+.site-header {
+	background: rgba(229, 232, 206, 0.85) !important;
+	backdrop-filter: blur(12px);
+	border-bottom: 1px solid rgba(120, 149, 117, 0.3) !important;
+}
+html[data-theme="dark"] .site-header {
+	background: rgba(26, 33, 30, 0.85) !important;
+	border-bottom: 1px solid rgba(120, 149, 117, 0.3) !important;
+}
+
+/* Hero Banners & Sliders */
+.hero-slider, .trust-strip, .panel, .admin-card, .bag-summary, .track-card, .order-card {
+	background: linear-gradient(135deg, rgba(242, 244, 230, 0.9), rgba(229, 232, 206, 0.8)) !important;
+	border: 1px solid rgba(120, 149, 117, 0.35) !important;
+	box-shadow: 0 12px 35px rgba(120, 149, 117, 0.12) !important;
+	backdrop-filter: blur(10px);
+}
+html[data-theme="dark"] .hero-slider, 
+html[data-theme="dark"] .trust-strip, 
+html[data-theme="dark"] .panel, 
+html[data-theme="dark"] .admin-card, 
+html[data-theme="dark"] .bag-summary, 
+html[data-theme="dark"] .track-card, 
+html[data-theme="dark"] .order-card {
+	background: linear-gradient(135deg, rgba(36, 43, 40, 0.9), rgba(26, 33, 30, 0.9)) !important;
+	border: 1px solid rgba(120, 149, 117, 0.35) !important;
+	box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Drawers & Modals */
+.drawer-panel, .guide-panel {
+	background: #F2F4E6 !important;
+	border-left: 1px solid rgba(120, 149, 117, 0.3);
+}
+html[data-theme="dark"] .drawer-panel, 
+html[data-theme="dark"] .guide-panel {
+	background: #1A211E !important;
+	border-left: 1px solid rgba(120, 149, 117, 0.3);
+}
+
+/* Footer Harmonization */
+.site-footer {
+	background: rgba(217, 220, 190, 0.6) !important;
+	border-top: 1px solid rgba(120, 149, 117, 0.3) !important;
+}
+html[data-theme="dark"] .site-footer {
+	background: rgba(26, 33, 30, 0.8) !important;
+	border-top: 1px solid rgba(120, 149, 117, 0.3) !important;
+}
+
+/* Buttons and Pills */
+.btn-primary {
+	background: #789575 !important;
+	border-color: #789575 !important;
+	color: #fff !important;
+}
+.btn-primary:hover {
+	background: #5B7059 !important;
+	border-color: #5B7059 !important;
+}
+.pill.active, .pill:hover {
+	background: #789575 !important;
+	color: #fff !important;
+	border-color: #789575 !important;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   CELEBRATION CONFETTI & FLYING COURIER TRUCK ANIMATION FOR ADD-TO-BAG
+   -------------------------------------------------------------------------- */
+
+@keyframes truck-fly {
+	0% { transform: translate(-80px, 40px) scale(0.6); opacity: 0; }
+	20% { opacity: 1; transform: translate(0, 0) scale(1.1); }
+	70% { opacity: 1; transform: translate(150px, -60px) scale(1); }
+	100% { transform: translate(320px, -140px) scale(0.8); opacity: 0; }
+}
+
+@keyframes confetti-burst {
+	0% { transform: translate(0, 0) scale(0); opacity: 1; }
+	50% { opacity: 1; }
+	100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1); opacity: 0; }
+}
+
+.flying-truck-anim {
+	position: fixed;
+	z-index: 999999;
+	pointer-events: none;
+	animation: truck-fly 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+	filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+}
+
+.confetti-particle {
+	position: fixed;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	z-index: 999998;
+	pointer-events: none;
+	animation: confetti-burst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   ATTRACTIVE & SOLID BUY / OUTLINE BUTTONS
+   -------------------------------------------------------------------------- */
+.btn-outline {
+	background: var(--surface-alt) !important;
+	border: 1px solid rgba(120, 149, 117, 0.4) !important;
+	color: var(--ink-strong) !important;
+	font-weight: 600 !important;
+	box-shadow: 0 4px 12px rgba(120, 149, 117, 0.08);
+	transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-outline:hover:not(:disabled) {
+	background: #789575 !important;
+	border-color: #789575 !important;
+	color: #fff !important;
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(120, 149, 117, 0.25);
+}
+
+.btn-primary {
+	background: linear-gradient(135deg, #789575, #5B7059) !important;
+	border: 1px solid #789575 !important;
+	color: #fff !important;
+	font-weight: 600 !important;
+	box-shadow: 0 6px 20px rgba(120, 149, 117, 0.25);
+}
+.btn-primary:hover:not(:disabled) {
+	background: linear-gradient(135deg, #5B7059, #3A4A38) !important;
+	transform: translateY(-2px);
+	box-shadow: 0 10px 25px rgba(120, 149, 117, 0.35);
+}
+
+
+
+/* ==========================================================================
+   ULTIMATE UI/UX POLISH & BOUTIQUE MICRO-INTERACTIONS
+   ========================================================================== */
+
+/* 1. Glassmorphism Floating Quick-Actions Bar / Wishlist Badge */
+.header-actions .icon-btn {
+	position: relative;
+	background: rgba(242, 244, 230, 0.6);
+	border: 1px solid rgba(120, 149, 117, 0.25);
+	border-radius: 50% !important;
+	width: 42px;
+	height: 42px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.header-actions .icon-btn:hover {
+	background: #789575;
+	color: #fff;
+	transform: translateY(-3px) scale(1.08);
+	box-shadow: 0 10px 25px rgba(120, 149, 117, 0.35);
+	border-color: transparent;
+}
+.header-actions .icon-btn.theme-toggle {
+	border-radius: 50% !important;
+}
+
+/* 2. Stunning Product Badge Glow */
+.saree-thumb .tag-badge {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	background: linear-gradient(135deg, #789575, #5B7059);
+	color: #fff;
+	padding: 4px 10px;
+	border-radius: 6px;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	box-shadow: 0 4px 12px rgba(120, 149, 117, 0.3);
+	z-index: 3;
+}
+
+/* 3. Smooth Floating Wishlist Heart */
+.wish-float {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 36px;
+	height: 36px;
+	background: rgba(255, 255, 255, 0.9);
+	border: none;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #2C3531;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+	cursor: pointer;
+	z-index: 3;
+	transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.wish-float:hover {
+	background: #fff;
+	transform: scale(1.15) rotate(10deg);
+	color: #e91e63;
+	box-shadow: 0 6px 18px rgba(233, 30, 99, 0.3);
+}
+
+/* 4. Elegant Section Headings with Botanical Accent */
+.section-head h2 {
+	position: relative;
+	display: inline-block;
+}
+.section-head h2::after {
+	content: "";
+	position: absolute;
+	bottom: -6px;
+	left: 0;
+	width: 40px;
+	height: 2px;
+	background: #789575;
+	border-radius: 2px;
+}
+
+/* 5. Smooth Floating Back-to-Top / Quick Support Helper */
+.floating-support-pill {
+	position: fixed;
+	bottom: 24px;
+	left: 24px;
+	z-index: 30;
+	background: linear-gradient(135deg, #789575, #5B7059);
+	color: #fff;
+	padding: 12px 20px;
+	border-radius: 30px;
+	box-shadow: 0 10px 30px rgba(120, 149, 117, 0.4);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.84rem;
+	font-weight: 600;
+	text-decoration: none;
+	backdrop-filter: blur(8px);
+	transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.floating-support-pill:hover {
+	transform: translateY(-4px) scale(1.05);
+	box-shadow: 0 15px 35px rgba(120, 149, 117, 0.6);
+	color: #fff;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   HEADER ACTIONS OVERLAP FIX
+   -------------------------------------------------------------------------- */
+.header-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: nowrap;
+}
+.header-actions .icon-btn {
+	width: auto !important;
+	height: auto !important;
+	border-radius: 8px !important;
+	padding: 8px 12px !important;
+	background: var(--surface) !important;
+	border: 1px solid rgba(120, 149, 117, 0.3) !important;
+}
+.header-actions .icon-btn:hover {
+	background: #789575 !important;
+	color: #fff !important;
+	transform: translateY(-2px);
+}
+.header-actions .theme-toggle {
+	width: 38px !important;
+	height: 38px !important;
+	padding: 0 !important;
+	border-radius: 50% !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   PRELOADER POLISH & STAGGERED FADE-IN
+   -------------------------------------------------------------------------- */
+.preloader {
+	background: #1A211E !important;
+}
+.preloader-inner {
+	padding: 20px;
+	max-width: 500px;
+	margin: 0 auto;
+	animation: preloader-reveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.preloader-text {
+	font-family: 'Cormorant Garamond', Georgia, serif !important;
+	font-size: clamp(2.4rem, 6vw, 3.6rem) !important;
+	font-weight: 700 !important;
+	background: linear-gradient(135deg, #F2F4E6 20%, #E5E8CE 60%, #9E824C 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	filter: drop-shadow(0 4px 12px rgba(120, 149, 117, 0.4));
+	margin: 0;
+}
+@keyframes preloader-reveal {
+	0% { opacity: 0; transform: translateY(15px) scale(0.96); }
+	35% { opacity: 1; transform: translateY(0) scale(1); }
+	80% { opacity: 1; transform: translateY(0) scale(1); }
+	100% { opacity: 0; transform: translateY(-10px) scale(1.02); visibility: hidden; }
+}
+
+
+
+/* --------------------------------------------------------------------------
+   FOOTER VISIBILITY & BRAND TEXT ENHANCEMENT
+   ========================================================================== */
+
+/* Footer text contrast improvement */
+.site-footer {
+	color: var(--ink) !important;
+	font-size: 0.78rem !important;
+	letter-spacing: 0.04em !important;
+	line-height: 1.5 !important;
+}
+.site-footer a {
+	color: var(--accent-gold) !important;
+	text-decoration: none;
+	border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+.site-footer a:hover {
+	border-bottom-color: var(--accent-gold);
+	text-decoration: underline;
+}
+
+/* Brand name text enhancement */
+.wordmark {
+	color: var(--ink-strong) !important;
+	text-shadow: 0 2px 8px rgba(255, 255, 255, 0.2) !important;
+}
+html[data-theme="dark"] .wordmark {
+	text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   LIGHT THEME CONTRAST & READABILITY OPTIMIZATION
+   -------------------------------------------------------------------------- */
+html[data-theme="light"] {
+	--bg: #F0F4EC;
+	--surface: #FFFFFF;
+	--surface-alt: #E2E8D7;
+	--ink: #1B2420;
+	--ink-strong: #0B100E;
+	--muted: #4A5852;
+	--line: rgba(120, 149, 117, 0.35);
+	--line-strong: rgba(120, 149, 117, 0.6);
+	--tint: rgba(120, 149, 117, 0.08);
+}
+
+html[data-theme="light"] body {
+	background: linear-gradient(135deg, #F0F4EC, #E5EADF, #D8E0CE, #C9D5BE, #F0F4EC);
+	background-size: 400% 400%;
+	animation: olive-sage-gradient 20s ease infinite;
+	color: var(--ink);
+}
+
+/* Ensure footer and secondary text are fully visible in light mode */
+html[data-theme="light"] .site-footer,
+html[data-theme="light"] .site-footer p,
+html[data-theme="light"] .site-footer span,
+html[data-theme="light"] .site-footer a,
+html[data-theme="light"] .muted-small {
+	color: #2D3A35 !important;
+	opacity: 1 !important;
+}
+
+html[data-theme="light"] .site-footer h3,
+html[data-theme="light"] .site-footer h4 {
+	color: #0B100E !important;
+}
+
+/* Cards and panels crisp contrast in light mode */
+html[data-theme="light"] .hero-slider, 
+html[data-theme="light"] .trust-strip, 
+html[data-theme="light"] .panel, 
+html[data-theme="light"] .admin-card, 
+html[data-theme="light"] .bag-summary, 
+html[data-theme="light"] .track-card, 
+html[data-theme="light"] .order-card,
+html[data-theme="light"] .saree-card {
+	background: #FFFFFF !important;
+	border: 1px solid rgba(120, 149, 117, 0.4) !important;
+	box-shadow: 0 10px 30px rgba(120, 149, 117, 0.15) !important;
 }

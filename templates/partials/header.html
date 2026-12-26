@@ -8,7 +8,7 @@
 	<header class="site-header">
 		<div class="wrap bar">
 			<a class="brand" href="/" aria-label="{{ store.name }} home">
-				<span class="brand-mark" aria-hidden="true">D</span>
+				<img src="/static/img/logo.svg" alt="{{ store.name }} logo" class="brand-logo-svg" style="width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(120, 149, 117, 0.3));">
 				<span class="brand-text">
 					<span class="wordmark">{{ store.name }}</span>
 					<span class="brand-sub">{{ store.tagline }}</span>
@@ -29,6 +29,10 @@
 				<button type="button" class="icon-btn theme-toggle" data-action="toggle-theme"
 					aria-label="Switch between light and dark mode" title="Light / dark mode">
 					<span class="theme-icon theme-icon-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg></span><span class="theme-icon theme-icon-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg></span>
+				</button>
+				<button type="button" class="icon-btn mobile-nav-toggle" data-action="open-modal" data-modal="mobileNav"
+					aria-label="Open mobile navigation" style="padding: 8px; border-radius: 50%;">
+					<span class="menu-icon">&#9776;</span>
 				</button>
 				<button type="button" class="icon-btn" data-action="open-modal" data-modal="accountDrawer" aria-label="Account, orders and tracking">
 					&#128100; <span class="btn-label">Orders</span>
@@ -56,4 +60,25 @@
 			</ul>
 		</div>
 		{% endif %}
+		<!-- Mobile navigation drawer -->
+		<div id="mobileNav" class="drawer-backdrop" role="dialog" aria-modal="true">
+			<div class="drawer-panel">
+				<div class="drawer-head">
+					<h3>Menu</h3>
+					<button type="button" class="icon-btn" data-action="close-modal" data-modal="mobileNav"
+						aria-label="Close menu">&#215;</button>
+				</div>
+				<ul class="nav-list mobile-rich-menu">
+					<li><a class="active" data-action="filter" data-filter="fabric" data-value=""><span class="menu-ico">&#127801;</span> All Sarees Collection <span class="arrow">&rarr;</span></a></li>
+					<li><a data-action="filter" data-filter="fabric" data-value="Silk"><span class="menu-ico">&#128142;</span> Pure Kanjeevaram Silk <span class="arrow">&rarr;</span></a></li>
+					<li><a data-action="filter" data-filter="fabric" data-value="Cotton"><span class="menu-ico">&#127793;</span> Handloom Cotton &amp; Linen <span class="arrow">&rarr;</span></a></li>
+					<li><a data-action="filter" data-filter="fabric" data-value="Organza"><span class="menu-ico">&#10024;</span> Organza &amp; Georgette <span class="arrow">&rarr;</span></a></li>
+					<li><a data-action="filter" data-filter="occasion" data-value="Wedding"><span class="menu-ico">&#128141;</span> Bridal &amp; Wedding Edit <span class="arrow">&rarr;</span></a></li>
+					<li><a data-action="filter" data-filter="occasion" data-value="Festive"><span class="menu-ico">&#127881;</span> Festive Wear <span class="arrow">&rarr;</span></a></li>
+					<li><a href="/track"><span class="menu-ico">&#128666;</span> Track Live Order <span class="arrow">&rarr;</span></a></li>
+					<li><a href="#testimonials"><span class="menu-ico">&#11088;</span> Customer Reviews <span class="arrow">&rarr;</span></a></li>
+					<li><a href="https://wa.me/{{ store.whatsapp }}" target="_blank" rel="noopener"><span class="menu-ico">&#128172;</span> WhatsApp Concierge <span class="arrow">&rarr;</span></a></li>
+				</ul>
+			</div>
+		</div>
 	</header>

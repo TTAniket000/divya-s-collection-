@@ -414,9 +414,14 @@ AI_MODEL=gpt-4o-mini</code></pre>
 					<input id="cMax" name="max_discount" type="number" min="1" required placeholder="Max discount &#8377; (e.g. 1500)">
 					<button type="submit" class="btn btn-primary">Save coupon</button>
 				</form>
-				<div class="coupon-list">
-					<strong>Active coupons</strong>
-					{% for c in coupons %}<div>&bull; <code>{{ c.code }}</code>: {{ c.discount_pct }}% off (up to &#8377;{{ c.max_discount|int }})</div>{% endfor %}
+				<div class="coupon-list" style="margin-top: 14px;">
+					<strong>Active coupons (Click to edit)</strong>
+					{% for c in coupons %}
+					<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 8px 12px; background: var(--surface-alt); border-radius: 6px; border: 1px solid var(--line);">
+						<span><code>{{ c.code }}</code> &mdash; {{ c.discount_pct }}% off (up to &#8377;{{ c.max_discount|int }})</span>
+						<button type="button" class="btn btn-outline btn-small" data-action="open-edit-coupon" data-code="{{ c.code }}" data-discount="{{ c.discount_pct }}" data-max="{{ c.max_discount }}">Edit</button>
+					</div>
+					{% endfor %}
 				</div>
 			</div>
 		</div>
@@ -425,6 +430,53 @@ AI_MODEL=gpt-4o-mini</code></pre>
 	</main>
 
 	<script src="/static/js/app.js"></script>
+
+<!-- Edit Coupon Modal -->
+<div id="editCoupon" class="drawer-backdrop" role="dialog" aria-modal="true" data-modal="editCoupon">
+    <div class="drawer-panel" data-stop-close>
+        <div class="drawer-head">
+            <h3>Edit Coupon</h3>
+            <button type="button" class="icon-btn" data-action="close-modal" data-modal="editCoupon" aria-label="Close edit coupon">&#215;</button>
+        </div>
+        <form id="editCouponForm" action="/admin/coupons/edit" method="post" class="stack-form">
+            <input type="hidden" name="code" id="editCouponCode">
+            
+            <div class="field">
+                <label for="editCode">Coupon Code</label>
+                <input id="editCode" name="code" required placeholder="e.g. WELCOME10">
+            </div>
+            <div class="field">
+                <label for="editDiscount">Discount %</label>
+                <input id="editDiscount" name="discount_pct" type="number" min="1" max="90" required placeholder="e.g. 20">
+            </div>
+            <div class="field">
+                <label for="editMax">Maximum Discount</label>
+                <input id="editMax" name="max_discount" type="number" min="1" required placeholder="e.g. 1500">
+            </div>
+            <div class="field">
+                <label for="editStart">Start Date</label>
+                <input id="editStart" name="start_date" type="date" required>
+            </div>
+            <div class="field">
+                <label for="editEnd">End Date</label>
+                <input id="editEnd" name="end_date" type="date" required>
+            </div>
+            <div class="field">
+                <label for="editUses">Max Uses</label>
+                <input id="editUses" name="max_uses" type="number" min="0" placeholder="Unlimited if blank">
+            </div>
+            <div class="field">
+                <label class="checkbox-label"><input type="checkbox" name="active" id="editActive"> Active coupon</label>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="button" class="btn btn-outline" data-action="close-modal" data-modal="editCoupon">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 </body>
 </html>
 

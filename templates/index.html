@@ -7,6 +7,12 @@
     <meta name="google-site-verification" content="VAAi7KeFOrEFfeD1CAOJRtAfuNRpUMGKRrJm0A41BQg" />
 </head>
 <body class="page-home">
+	<!-- Opening preloader -->
+	<div class="preloader">
+		<div class="preloader-inner">
+			<span class="preloader-text">Divya's Collection</span>
+		</div>
+	</div>
 	{% set show_search = true %}
 	{% set show_nav = true %}
 	{% include "partials/header.html" %}
@@ -234,7 +240,11 @@
 	</main>
 
 	{% include "partials/drawers.html" %}
-	{% include "partials/footer.html" %}
+			<!-- Floating WhatsApp / Support Pill -->
+		<a class="floating-support-pill" href="https://wa.me/{{ store.whatsapp }}?text=Hello%20Divya%27s%20Collection%2C%20I%20need%20help%20with%20saree%20styling." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+			<span>&#128172;</span> <span>Chat with Stylist</span>
+		</a>
+		{% include "partials/footer.html" %}
 
 	<script>
 	/* Links like /?fabric=Silk (breadcrumb, footer, ads) preselect a filter.
