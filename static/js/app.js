@@ -1949,14 +1949,7 @@
 
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Inject security firewall active indicator badge
-  if (!document.querySelector(".security-firewall-badge")) {
-    const badge = document.createElement("div");
-    badge.className = "security-firewall-badge";
-    badge.innerHTML = '<span class="security-firewall-dot"></span><span>Secure Firewall Active</span>';
-    badge.title = "Divya's Collection Enterprise Security Firewall & WAF enabled";
-    document.body.appendChild(badge);
-  }
+// Firewall badge moved to footer
 
   // Enhanced liquid heart & touch feedback on wish buttons
   document.querySelectorAll('[data-action="toggle-wish"]').forEach(btn => {

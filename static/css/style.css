@@ -2414,3 +2414,269 @@ html[data-theme="light"] .saree-card {
 	border: 1px solid rgba(120, 149, 117, 0.4) !important;
 	box-shadow: 0 10px 30px rgba(120, 149, 117, 0.15) !important;
 }
+
+
+
+/* --------------------------------------------------------------------------
+   SECURITY FIREWALL BADGE - COMPACT & PLACED IN FOOTER
+   -------------------------------------------------------------------------- */
+.security-firewall-badge {
+	position: static !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+	background: var(--surface) !important;
+	border: 1px solid var(--line) !important;
+	padding: 4px 10px !important;
+	border-radius: 14px !important;
+	font-size: 0.68rem !important;
+	font-weight: 500 !important;
+	color: var(--ink) !important;
+	box-shadow: none !important;
+	margin-top: 12px;
+	backdrop-filter: none !important;
+	transition: all 0.2s ease;
+}
+.security-firewall-badge:hover {
+	border-color: var(--accent-gold);
+	transform: none !important;
+}
+.security-firewall-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #10b981;
+	box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+	animation: pulse-glow 2s infinite;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   STUNNING BOUTIQUE FOOTER STYLING
+   -------------------------------------------------------------------------- */
+.site-footer {
+	background: linear-gradient(135deg, rgba(217, 220, 190, 0.7), rgba(240, 244, 236, 0.9)) !important;
+	border-top: 1px solid rgba(120, 149, 117, 0.35) !important;
+	padding: 60px 0 30px !important;
+	margin-top: 80px !important;
+	color: #2D3A35 !important;
+}
+
+html[data-theme="dark"] .site-footer {
+	background: linear-gradient(135deg, rgba(26, 33, 30, 0.95), rgba(18, 24, 21, 0.98)) !important;
+	border-top: 1px solid rgba(120, 149, 117, 0.3) !important;
+	color: #E5E8CE !important;
+}
+
+.footer-grid {
+	display: grid;
+	grid-template-columns: 1.4fr 1fr 1fr 1fr;
+	gap: 36px;
+	margin-bottom: 40px;
+}
+
+.footer-brand .footer-wordmark {
+	font-family: 'Cormorant Garamond', Georgia, serif;
+	font-size: 1.6rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	color: var(--ink-strong);
+	margin-bottom: 8px;
+}
+
+.site-footer h4 {
+	font-family: 'Cormorant Garamond', Georgia, serif;
+	font-size: 1.1rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: var(--ink-strong);
+	margin-bottom: 16px;
+	position: relative;
+}
+.site-footer h4::after {
+	content: "";
+	position: absolute;
+	bottom: -6px;
+	left: 0;
+	width: 28px;
+	height: 2px;
+	background: #789575;
+	border-radius: 2px;
+}
+
+.footer-links-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	gap: 8px;
+}
+
+.footer-links-list li a {
+	color: var(--ink);
+	text-decoration: none;
+	transition: all 0.2s ease;
+	display: inline-block;
+}
+.footer-links-list li a:hover {
+	color: #789575;
+	transform: translateX(4px);
+}
+
+.footer-bottom {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-top: 24px;
+	border-top: 1px solid rgba(120, 149, 117, 0.2);
+	font-size: 0.76rem;
+	opacity: 0.9;
+}
+
+.admin-entry {
+	color: var(--accent-gold);
+	text-decoration: none;
+	font-weight: 600;
+	transition: opacity 0.2s ease;
+}
+.admin-entry:hover {
+	opacity: 1;
+	text-decoration: underline;
+}
+
+@media (max-width: 980px) {
+	.footer-grid {
+		grid-template-columns: 1fr 1fr;
+		gap: 28px;
+	}
+}
+@media (max-width: 640px) {
+	.footer-grid {
+		grid-template-columns: 1fr;
+		gap: 24px;
+	}
+	.footer-bottom {
+		flex-direction: column;
+		gap: 10px;
+		text-align: center;
+	}
+}
+
+
+
+/* --------------------------------------------------------------------------
+   ULTIMATE MOBILE & PHONE RESPONSIVENESS OPTIMIZATION
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+	/* General container padding */
+	.wrap {
+		padding-inline: 16px !important;
+	}
+	
+	/* Header adjustments */
+	.site-header .bar {
+		padding-block: 10px;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	.brand {
+		flex: 1 1 auto;
+	}
+	.wordmark {
+		font-size: 1.35rem !important;
+	}
+	.header-actions {
+		gap: 6px;
+	}
+	.header-actions .icon-btn {
+		padding: 6px 10px !important;
+		font-size: 0.76rem !important;
+	}
+	.search-box {
+		width: 100%;
+		order: 3;
+		margin-top: 4px;
+	}
+
+	/* Hero slider optimization */
+	.hero-slide {
+		height: 280px !important;
+	}
+	.hero-caption {
+		left: 16px;
+		right: 16px;
+		bottom: 20px;
+	}
+	.hero-caption h1 {
+		font-size: 1.6rem !important;
+		line-height: 1.2;
+	}
+	.hero-caption p {
+		display: none; /* hide long subtitle on small mobile */
+	}
+
+	/* Product grids */
+	.product-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 10px !important;
+	}
+	.saree-card {
+		border-radius: 10px;
+	}
+	.saree-body {
+		padding: 10px !important;
+	}
+	.saree-title {
+		font-size: 0.86rem !important;
+		line-height: 1.25;
+	}
+	.price-now {
+		font-size: 0.95rem !important;
+	}
+	.card-actions {
+		grid-template-columns: 1fr !important;
+		gap: 6px !important;
+	}
+	.card-actions .btn {
+		padding: 7px 10px !important;
+		font-size: 0.72rem !important;
+	}
+
+	/* Trust strip stack */
+	.trust-strip {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+		padding: 14px;
+	}
+	.trust-item {
+		font-size: 0.75rem;
+	}
+
+	/* Drawers full width on mobile */
+	.drawer-panel {
+		max-width: 100% !important;
+		padding: 16px !important;
+	}
+
+	/* Footer mobile layout */
+	.footer-grid {
+		grid-template-columns: 1fr !important;
+		gap: 24px !important;
+		text-align: left;
+	}
+	.site-footer {
+		padding: 40px 0 20px !important;
+		margin-top: 40px !important;
+	}
+}
+
+@media (max-width: 420px) {
+	.product-grid {
+		grid-template-columns: 1fr !important; /* Single column on very small phones */
+	}
+	.trust-strip {
+		grid-template-columns: 1fr;
+	}
+}

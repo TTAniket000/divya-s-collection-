@@ -4,36 +4,42 @@
 				<div class="footer-wordmark">{{ store.name }}</div>
 				<p>{{ store.tagline }} &mdash; authentic handwoven and designer sarees, curated one saree at a time and sent direct from the loom to your wardrobe.</p>
 				<p class="footer-signature">Since 2024 &middot; Yavatmal, Maharashtra</p>
+				<div class="security-firewall-badge" title="Active Enterprise WAF & Security Shield">
+					<span class="security-firewall-dot"></span>
+					<span>Protected by DivyaWAF v2.5</span>
+				</div>
 			</div>
 			<div>
 				<h4>Customer support</h4>
-				<p><span class="footer-key">Call / WhatsApp</span>
+				<p><span class="footer-key">Call / WhatsApp</span><br>
 					<a href="tel:{{ store.phone }}">{{ store.phone }}</a> &middot;
 					<a href="https://wa.me/{{ store.whatsapp }}" target="_blank" rel="noopener">chat</a></p>
-				<p><span class="footer-key">Email</span>
+				<p><span class="footer-key">Email</span><br>
 					<a href="mailto:{{ store.email }}">{{ store.email }}</a></p>
-				<p><span class="footer-key">Official UPI</span>
+				<p><span class="footer-key">Official UPI</span><br>
 					<strong>{{ store.upi_id }}</strong></p>
-				<p>Mon&ndash;Sat, 10 AM &ndash; 8 PM IST</p>
+				<p class="muted-small">Mon&ndash;Sat, 10 AM &ndash; 8 PM IST</p>
 			</div>
 			<div>
 				<h4>Shop &amp; help</h4>
-				<a href="/">All sarees</a>
-				<a href="/bag">Your bag</a>
-				<a href="/track">Track your order</a>
-				<a data-action="open-guide" href="#fabricGuide" class="js-guide-link">Fabric &amp; size guide</a>
-				<a href="#testimonials">Customer reviews</a>
+				<ul class="footer-links-list">
+					<li><a href="/">All sarees collection</a></li>
+					<li><a href="/bag">Your shopping bag</a></li>
+					<li><a href="/track">Track your order</a></li>
+					<li><a data-action="open-guide" href="#fabricGuide" class="js-guide-link">Fabric &amp; size guide</a></li>
+					<li><a href="#testimonials">Customer reviews</a></li>
+				</ul>
 			</div>
 			<div>
-				<h4>About the shop</h4>
-				<p class="footer-about">Every saree is checked by hand before it is packed: no stains, no pulled threads, correct fall and pico.</p>
-				<p>7-day easy return &amp; exchange<br>Free insured shipping<br>Cash on delivery available</p>
+				<h4>About the boutique</h4>
+				<p class="footer-about">Every saree is inspected by hand before packing: zero defects, correct fall and pico done.</p>
+				<p class="footer-highlights">&#10004; 7-day easy returns<br>&#10004; Free insured shipping<br>&#10004; Cash on delivery available</p>
 			</div>
 		</div>
 
 		<div class="wrap footer-bottom">
 			<span>&copy; {{ year }} {{ store.name }}. All rights reserved.</span>
-			<span class="footer-note">Prices include GST &middot; Made in India</span>
+			<span class="footer-note">Prices include GST &middot; Handcrafted in India</span>
 			<a class="admin-entry" href="/admin" rel="nofollow" title="Store owner area">Owner login</a>
 		</div>
 	</footer>
