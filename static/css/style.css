@@ -3668,3 +3668,85 @@ html[data-theme="dark"] .site-header.is-scrolled {
         padding-top: 0;
     }
 }
+
+
+
+/* --------------------------------------------------------------------------
+   PRODUCT DETAIL PAGE (PDP) & AUTHENTICITY SECTION REFINEMENT
+   -------------------------------------------------------------------------- */
+
+/* Center PDP layout on desktop */
+.pdp-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 48px;
+	margin: 24px auto;
+	max-width: 1200px;
+	align-items: start;
+}
+
+.pdp-gallery {
+	position: sticky;
+	top: 96px;
+}
+
+.pdp-info {
+	padding-left: 12px;
+}
+
+/* Buy Now Button - making it solid and attractive like bag button */
+.pdp-actions .btn-outline[data-redirect="bag"] {
+	background: #789575 !important;
+	color: #fff !important;
+	border-color: #789575 !important;
+	font-weight: 700 !important;
+	box-shadow: 0 6px 16px rgba(120, 149, 117, 0.25);
+}
+.pdp-actions .btn-outline[data-redirect="bag"]:hover {
+	background: #5B7059 !important;
+	transform: translateY(-2px);
+}
+
+/* Compact Authenticity Grid */
+.auth-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr) !important;
+	gap: 16px !important;
+	margin-top: 16px !important;
+}
+
+.auth-card {
+	padding: 16px 12px !important; /* Compact padding */
+	border-radius: 12px !important;
+}
+
+.auth-icon {
+	font-size: 1.6rem !important; /* Smaller icons */
+	margin-bottom: 10px !important;
+}
+
+.auth-card h3 {
+	font-size: 0.95rem !important; /* Smaller titles */
+	margin-bottom: 6px !important;
+}
+
+.auth-card p {
+	font-size: 0.72rem !important; /* Smaller text */
+	line-height: 1.4 !important;
+}
+
+@media (max-width: 1024px) {
+	.auth-grid {
+		grid-template-columns: repeat(2, 1fr) !important;
+	}
+}
+
+@media (max-width: 640px) {
+	.pdp-grid {
+		grid-template-columns: 1fr;
+		gap: 24px;
+	}
+	.pdp-info {
+		padding-left: 0;
+	}
+}
