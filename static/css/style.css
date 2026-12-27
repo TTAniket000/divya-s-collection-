@@ -2680,3 +2680,68 @@ html[data-theme="dark"] .site-footer {
 		grid-template-columns: 1fr;
 	}
 }
+
+
+
+/* --------------------------------------------------------------------------
+   ANIMATED PROMO TICKER & LEADING E-COMMERCE PRODUCT GRID (4-COLUMN)
+   -------------------------------------------------------------------------- */
+
+/* Animated Ticker */
+.live-promo-ticker {
+	background: linear-gradient(90deg, #789575, #5B7059, #9E824C, #789575);
+	background-size: 300% 300%;
+	animation: olive-sage-gradient 12s ease infinite;
+	color: #fff;
+	padding: 8px 0;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	overflow: hidden;
+	white-space: nowrap;
+	box-shadow: 0 2px 10px rgba(120, 149, 117, 0.2);
+	margin-bottom: 16px;
+}
+.ticker-track {
+	display: inline-block;
+	white-space: nowrap;
+	animation: ticker-scroll 28s linear infinite;
+}
+.ticker-track span {
+	padding-right: 60px;
+}
+@keyframes ticker-scroll {
+	0% { transform: translateX(0); }
+	100% { transform: translateX(-50%); }
+}
+
+/* Leading E-commerce Product Grid: 4-Column Professional Desktop Layout */
+.product-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	gap: 20px !important;
+}
+
+@media (max-width: 1200px) {
+	.product-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.product-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 12px !important;
+	}
+	.live-promo-ticker {
+		font-size: 0.72rem;
+		padding: 6px 0;
+	}
+}
+
+@media (max-width: 420px) {
+	.product-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 8px !important;
+	}
+}

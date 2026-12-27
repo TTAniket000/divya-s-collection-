@@ -17,6 +17,15 @@
 	{% set show_nav = true %}
 	{% include "partials/header.html" %}
 
+		<!-- Animated Live Promo Banner -->
+		<div class="live-promo-ticker">
+			<div class="ticker-track">
+				<span>&#10024; Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express delivery across Maharashtra &middot; Cash on Delivery Available &middot; Authentic Handloom &amp; Kanjeevaram Sarees &#10024;</span>
+				<span>&#10024; Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express delivery across Maharashtra &middot; Cash on Delivery Available &middot; Authentic Handloom &amp; Kanjeevaram Sarees &#10024;</span>
+			</div>
+		</div>
+
+
 	{% macro saree_card(p, order) %}
 	<article class="saree-card reveal"
 		data-search="{{ (p.title ~ ' ' ~ (p.fabric or '') ~ ' ' ~ (p.color or '') ~ ' ' ~ (p.occasion or '') ~ ' ' ~ (p.work_type or '') ~ ' ' ~ (p.description or ''))|lower|e }}"
