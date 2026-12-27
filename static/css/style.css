@@ -3852,3 +3852,35 @@ html[data-theme="dark"] .site-header.is-scrolled {
         height: 28px !important;
     }
 }
+
+
+
+/* --------------------------------------------------------------------------
+   MOBILE NAVBAR & PILLS OVERLAP FIX
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .site-header {
+        position: relative !important;
+    }
+    
+    .nav-scroll {
+        position: relative !important;
+        width: 100% !important;
+        margin-top: 0 !important;
+        padding-top: 4px !important;
+        padding-bottom: 8px !important;
+    }
+
+    .nav-list {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 6px !important;
+        padding-inline: 8px !important;
+        scrollbar-width: none;
+    }
+
+    .nav-list::-webkit-scrollbar {
+        display: none;
+    }
+}
