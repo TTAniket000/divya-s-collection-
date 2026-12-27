@@ -2093,3 +2093,13 @@ def get_sitemap(request: Request):
     xml_content += '</urlset>'
     
     return Response(content=xml_content, media_type="application/xml")
+
+
+
+@app.get("/download-app")
+def download_app_page(request: Request):
+    return templates.TemplateResponse("download.html", {
+        "request": request,
+        "store": STORE_CONFIG,
+        "page_title": f"Download Android App — {STORE_CONFIG['name']}"
+    })
