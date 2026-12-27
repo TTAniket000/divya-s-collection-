@@ -3801,3 +3801,54 @@ html[data-theme="dark"] .site-header.is-scrolled {
         order: 2;
     }
 }
+
+
+
+/* --------------------------------------------------------------------------
+   ABSOLUTE MOBILE HEADER FIX (Brand Left, Actions Right, No Wrap)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .site-header .bar {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        padding: 4px 8px !important;
+        gap: 4px !important;
+    }
+    
+    .brand {
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        flex: 0 1 auto !important;
+        margin-right: auto !important;
+    }
+    
+    .wordmark {
+        font-size: 0.9rem !important;
+        white-space: nowrap !important;
+    }
+    
+    .header-actions {
+        display: flex !important;
+        align-items: center !important;
+        gap: 3px !important;
+        flex: 0 0 auto !important;
+        order: 99 !important;
+        margin-left: 0 !important;
+    }
+    
+    .header-actions .icon-btn {
+        padding: 4px 6px !important;
+        font-size: 0.68rem !important;
+        min-height: 28px !important;
+        min-width: 28px !important;
+    }
+    
+    .theme-toggle {
+        width: 28px !important;
+        height: 28px !important;
+    }
+}
