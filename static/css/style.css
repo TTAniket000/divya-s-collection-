@@ -4034,3 +4034,42 @@ html[data-theme="dark"] .site-header.is-scrolled {
     0%, 100% { transform: scale(1); opacity: 1; }
     50% { transform: scale(1.02); opacity: 0.95; }
 }
+
+
+
+/* --------------------------------------------------------------------------
+   ULTIMATE SMOOTH BOUTIQUE (Hardware Accelerated Transitions)
+   -------------------------------------------------------------------------- */
+* {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+}
+
+/* Enable hardware acceleration for smooth movement */
+.site-header, .drawer-panel, .saree-card, .btn, .pill {
+    will-change: transform, opacity;
+}
+
+/* Smooth fade for content appearing */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html.js .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Beautiful micro-interaction on inputs */
+input:focus, textarea:focus, select:focus {
+    transform: scale(1.01);
+    border-color: #789575 !important;
+}
+
+/* Liquid button transition */
+.btn {
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.2s ease, 
+                background 0.3s ease !important;
+}
