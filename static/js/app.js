@@ -726,7 +726,32 @@
   function setFilter(name, value) {
     const map = { fabric: "fFabric", occasion: "fOccasion", work: "fWork", price: "fPrice", rating: "fRating", sort: "fSort" };
     const el = document.getElementById(map[name]);
-    if (el) el.value = String(value);
+    if (!el) return;
+
+    // Direct match check
+    let found = false;
+    for (let i = 0; i < el.options.length; i++) {
+      if (el.options[i].value === value) {
+        el.selectedIndex = i;
+        found = true;
+        break;
+      }
+    }
+
+    // Partial/Case-insensitive fallback
+    if (!found && value) {
+      const valLower = String(value).toLowerCase();
+      for (let i = 0; i < el.options.length; i++) {
+        if (el.options[i].value.toLowerCase().includes(valLower)) {
+          el.selectedIndex = i;
+          found = true;
+          break;
+        }
+      }
+    }
+    
+    if (!value) el.selectedIndex = 0;
+
     filterCatalog();
   }
 
@@ -1023,7 +1048,7 @@
 
     const subtotal = cartSubtotal();
     const discount = couponDiscount();
-    const total = Math.max(0, subtotal - discount);
+    const total = Math.max(0, subtotal - discount + 49); // Added 49 safe-pack fee
     setText("bagSubtotal", money(subtotal));
     setText("bagDiscount", "-" + money(discount));
     setText("bagTotal", money(total));
@@ -2102,3 +2127,132 @@ document.addEventListener("click", (e) => {
     openModal("editCoupon");
   }
 });
+
+
+
+// Persistence: Load wishlist and cart from localStorage on boot
+function initPersistence() {
+  const savedWish = localStorage.getItem("dc_wishlist");
+  if (savedWish) {
+    try {
+      const items = JSON.parse(savedWish);
+      // We assume wishlist global array exists or we populate it
+      if (window.wishlist !== undefined) window.wishlist = items;
+      updateWishCount();
+    } catch(e) {}
+  }
+}
+
+// Hook into toggleWish to save to localStorage
+const originalToggleWish = window.toggleWish;
+window.toggleWish = function(payload) {
+  if (typeof originalToggleWish === 'function') originalToggleWish(payload);
+  // After toggle, save to localStorage
+  setTimeout(() => {
+    if (window.wishlist) {
+      localStorage.setItem("dc_wishlist", JSON.stringify(window.wishlist));
+    }
+  }, 100);
+}
+
+
+
+// Cookie helpers (Expires in 30 days)
+function setCookie(name, value, days = 30) {
+  const date = new Date();
+  date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+  const expires = "; expires=" + date.toUTCString();
+  document.cookie = name + "=" + encodeURIComponent(JSON.stringify(value)) + expires + "; path=/; SameSite=Lax";
+}
+
+function getCookie(name) {
+  const nameEQ = name + "=";
+  const ca = document.cookie.split(';');
+  for (let i = 0; i < ca.length; i++) {
+    let c = ca[i];
+    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+    if (c.indexOf(nameEQ) === 0) {
+      try {
+        return JSON.parse(decodeURIComponent(c.substring(nameEQ.length, c.length)));
+      } catch(e) {
+        return null;
+      }
+    }
+  }
+  return null;
+}
+
+// Cookie Consent Banner Controller
+function initCookieConsent() {
+  const consent = getCookie("dc_cookie_consent");
+  if (!consent) {
+    showCookieBanner();
+  } else if (consent === "granted") {
+    loadSavedDataFromCookies();
+  }
+}
+
+function showCookieBanner() {
+  if (document.getElementById("cookieConsentBanner")) return;
+  
+  const banner = document.createElement("div");
+  banner.id = "cookieConsentBanner";
+  banner.className = "cookie-consent-banner";
+  banner.innerHTML = `
+    <div class="cookie-banner-content">
+      <div class="cookie-banner-text">
+        <strong>&#127881; Enhance Your Experience</strong>
+        <p>We use essential cookies to remember your favorite sarees, wishlist, and shopping bag on this device.</p>
+      </div>
+      <div class="cookie-banner-actions">
+        <button type="button" class="btn btn-primary btn-small" id="acceptCookiesBtn">Allow Cookies</button>
+        <button type="button" class="btn btn-outline btn-small" id="declineCookiesBtn">Decline</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(banner);
+
+  document.getElementById("acceptCookiesBtn").addEventListener("click", () => {
+    setCookie("dc_cookie_consent", "granted", 365);
+    banner.classList.add("is-hidden");
+    saveDataToCookies();
+    setTimeout(() => banner.remove(), 400);
+  });
+
+  document.getElementById("declineCookiesBtn").addEventListener("click", () => {
+    setCookie("dc_cookie_consent", "declined", 30);
+    banner.classList.add("is-hidden");
+    setTimeout(() => banner.remove(), 400);
+  });
+}
+
+function saveDataToCookies() {
+  if (getCookie("dc_cookie_consent") !== "granted") return;
+  if (window.wishlist) setCookie("dc_wishlist", window.wishlist);
+  if (window.cart) setCookie("dc_cart", window.cart);
+}
+
+function loadSavedDataFromCookies() {
+  const savedWish = getCookie("dc_wishlist");
+  if (savedWish && window.wishlist !== undefined) {
+    window.wishlist = savedWish;
+    if (typeof updateWishCount === "function") updateWishCount();
+  }
+  
+  const savedCart = getCookie("dc_cart");
+  if (savedCart && window.cart !== undefined) {
+    window.cart = savedCart;
+    if (typeof updateCartCount === "function") updateCartCount();
+  }
+}
+
+// Hook cookie consent into initialization
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(initCookieConsent, 1000);
+});
+
+
+
+
+
+

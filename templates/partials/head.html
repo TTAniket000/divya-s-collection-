@@ -6,22 +6,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page_title }}</title>
-<meta name="description" content="{{ page_desc }}">
-<meta name="keywords" content="Kanjivaram silk sarees, Banarasi sarees, Paithani sarees, designer drapes, handloom cotton, online saree shopping India">
-<meta name="author" content="{{ store.name }}">
-
-<!-- OpenGraph / Social Sharing SEO -->
-<meta property="og:title" content="{{ page_title }}">
-<meta property="og:description" content="{{ page_desc }}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="{{ store.name }}">
-<meta property="og:locale" content="en_IN">
-
-<!-- Twitter Card SEO -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page_title }}">
-<meta name="twitter:description" content="{{ page_desc }}">
+<title>{{ page_title or store.name }}</title>
+<meta name="description" content="{{ page_desc or store.tagline }}">
+<meta property="og:title" content="{{ page_title or store.name }}">
+<meta property="og:description" content="{{ page_desc or store.tagline }}">
+<meta property="og:image" content="{{ og_image or '/static/img/og-default.jpg' }}">
+<meta name="twitter:title" content="{{ page_title or store.name }}">
+<meta name="twitter:description" content="{{ page_desc or store.tagline }}">
+<meta name="twitter:image" content="{{ og_image or '/static/img/og-default.jpg' }}">
 
 <meta name="application-name" content="{{ store.name }}">
 <meta name="apple-mobile-web-app-title" content="{{ store.name }}">

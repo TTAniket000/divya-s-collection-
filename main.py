@@ -2024,3 +2024,26 @@ async def verify_upi_payment(upi_ref: str = Form(...)):
             "verified": False, 
             "message": "Invalid UPI Transaction Reference / UTR number."
         }
+
+
+
+# ==========================================================================
+#  POLICY & LEGAL PAGES
+# ==========================================================================
+@app.get("/policy/{topic}")
+def get_policy_page(request: Request, topic: str):
+    titles = {
+        "terms": "Terms & Conditions",
+        "privacy": "Privacy Policy",
+        "returns": "Refund & Return Policy",
+        "shipping": "Shipping Policy",
+        "contact": "Contact Us & Grievance"
+    }
+    title = titles.get(topic, "Policy Information")
+    return templates.TemplateResponse("policy.html", {
+        "request": request,
+        "store": STORE_CONFIG,
+        "page_title": f"{title} — {STORE_CONFIG['name']}",
+        "topic": topic,
+        "title": title
+    })

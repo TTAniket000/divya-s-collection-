@@ -17,16 +17,15 @@
 	{% set show_nav = true %}
 	{% include "partials/header.html" %}
 
-		<!-- Animated Live Promo Banner -->
+		<!-- Compact Animated Live Promo Banner -->
 		<div class="live-promo-ticker">
 			<div class="ticker-track">
-				<span>&#10024; Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express delivery across Maharashtra &middot; Cash on Delivery Available &middot; Authentic Handloom &amp; Kanjeevaram Sarees &#10024;</span>
-				<span>&#10024; Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express delivery across Maharashtra &middot; Cash on Delivery Available &middot; Authentic Handloom &amp; Kanjeevaram Sarees &#10024;</span>
+				<span>&#10024; Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express delivery across Maharashtra &middot; COD Available &#10024;</span>
+				<span>&#10024; Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express delivery across Maharashtra &middot; COD Available &#10024;</span>
 			</div>
 		</div>
 
-
-	{% macro saree_card(p, order) %}
+{% macro saree_card(p, order) %}
 	<article class="saree-card reveal"
 		data-search="{{ (p.title ~ ' ' ~ (p.fabric or '') ~ ' ' ~ (p.color or '') ~ ' ' ~ (p.occasion or '') ~ ' ' ~ (p.work_type or '') ~ ' ' ~ (p.description or ''))|lower|e }}"
 		data-price="{{ p.price|int }}"
@@ -38,7 +37,11 @@
 		data-order="{{ order }}">
 		<a href="/saree/{{ p.id }}" class="saree-thumb">
 			<span class="tag-badge">{{ (p.tags or 'New Arrival').split(',')[0] }}</span>
-			{% if p.stock and p.stock <= 3 %}<span class="stock-flag">Only {{ p.stock }} left</span>{% endif %}
+				{% if (p.stock or 0) > 0 and (p.stock or 0) <= 3 %}
+				<div class="scarcity-pill hot">🔥 Only {{ p.stock }} left</div>
+				{% elif (p.stock or 0) > 0 %}
+				<div class="scarcity-pill viewing">👁️ {{ range(3, 8)|random }} viewing</div>
+				{% endif %}
 			<img src="{{ p.primary_image }}" alt="{{ p.title }}" loading="lazy">
 		</a>
 		<button type="button" class="wish-float" data-action="toggle-wish" data-wish-id="{{ p.id }}"
@@ -54,12 +57,12 @@
 				<span class="price-off">{{ p.discount_pct }}% OFF</span>
 			</div>
 			<div class="card-actions">
-				<button type="button" class="btn btn-primary" data-action="add-to-cart" data-open="drawer"
-					data-id="{{ p.id }}" data-title="{{ p.title|e }}" data-price="{{ p.price }}"
-					data-image="{{ p.primary_image }}" data-color="{{ p.color|e }}" {% if (p.stock or 0) <= 0 %}disabled{% endif %}>
-					{% if (p.stock or 0) > 0 %}Add to bag{% else %}Sold out{% endif %}</button>
-				<a class="btn btn-outline" href="/saree/{{ p.id }}">View</a>
-			</div>
+					<button type="button" class="btn btn-primary" data-action="add-to-cart" data-open="drawer"
+						data-id="{{ p.id }}" data-title="{{ p.title|e }}" data-price="{{ p.price }}"
+						data-image="{{ p.primary_image }}" data-color="{{ p.color|e }}" {% if (p.stock or 0) <= 0 %}disabled{% endif %}>
+						{% if (p.stock or 0) > 0 %}Add to bag{% else %}Sold out{% endif %}</button>
+					<a class="btn btn-whatsapp-buy" href="https://wa.me/{{ store.whatsapp }}?text=I%20want%20to%20buy%20this%20saree:%20{{ p.title|urlencode }}%20Price:%20INR%20{{ p.price }}" target="_blank" rel="noopener" title="1-Click Buy on WhatsApp">&#128172; Buy</a>
+				</div>
 		</div>
 	</article>
 	{% endmacro %}
@@ -116,14 +119,7 @@
 
 		<!-- Catalogue -->
 		
-		<!-- Animated Announcement Ribbon -->
-		<div class="promo-announcement-ribbon">
-			<div class="ribbon-content">
-				<span class="ribbon-sparkle">&#10024;</span>
-				<span>Special Offer: Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express shipping &amp; COD across Maharashtra</span>
-				<span class="ribbon-sparkle">&#10024;</span>
-			</div>
-		</div>
+		<!-- Animated Announcement Ribbon --/div>
 
 
 		<section id="catalogSection">
@@ -132,7 +128,8 @@
 				<span class="muted-small" id="catalogCount">{{ products|length }} {{ "saree" if products|length == 1 else "sarees" }}</span>
 			</div>
 
-			<div class="filter-bar">
+
+				<div class="filter-bar">
 				<label class="sr-only" for="fFabric">Fabric</label>
 				<select id="fFabric">
 					<option value="">All fabrics</option>
