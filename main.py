@@ -1,3 +1,4 @@
+from fastapi.responses import PlainTextResponse, Response
 """
 Divya's Collection - FastAPI storefront.
 
