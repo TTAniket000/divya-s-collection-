@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% include "partials/head.html" %}
+</head>
+<body class="page-download">
+    {% include "partials/header.html" %}
+    <main class="wrap" style="padding: 60px 20px; text-align: center; max-width: 600px; margin: 0 auto;">
+        <div class="panel" style="background: var(--surface); padding: 40px; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow-md);">
+            <div style="font-size: 3rem; margin-bottom: 16px;">📱</div>
+            <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; margin-bottom: 12px; color: var(--ink-strong);">Download Divya's Collection App</h1>
+            <p class="muted-small" style="margin-bottom: 24px; font-size: 0.95rem;">Experience lightning-fast saree shopping, instant WhatsApp 1-click buy, and live order tracking right from your Android device.</p>
+            
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <a class="btn btn-primary btn-lg" href="/static/downloads/divyas-collection.apk" download style="background: #789575; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">📥 Download Android APK (Direct)</a>
+                <a class="btn btn-outline btn-lg" href="https://play.google.com/store/apps/details?id=com.divyascollection.store" target="_blank" rel="noopener" style="padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">✨ Get it on Google Play</a>
+            </div>
+        </div>
+    </main>
+    {% include "partials/footer.html" %}
+</body>
+</html>

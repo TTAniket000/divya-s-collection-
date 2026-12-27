@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	{% include "partials/head.html" %}
+</head>
+<body class="page-policy">
+	{% include "partials/header.html" %}
+
+	<main class="wrap" style="padding-block: 40px; max-width: 900px; margin: 0 auto;">
+		<div class="panel" style="padding: 36px; background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--line);">
+			<h1 style="font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; margin-bottom: 16px; color: var(--ink-strong);">{{ title }}</h1>
+			<p class="muted-small" style="margin-bottom: 24px;">Last updated: December 27, 2026 &middot; {{ store.name }}</p>
+
+			{% if topic == 'terms' %}
+			<div class="policy-body">
+				<p>Welcome to {{ store.name }}. By accessing or using our website, you agree to comply with and be bound by the following terms and conditions of use.</p>
+				<h3>1. General Conditions</h3>
+				<p>We reserve the right to refuse service to anyone for any reason at any time. Prices for our products are subject to change without notice.</p>
+				<h3>2. Products and Services</h3>
+				<p>We have made every effort to display as accurately as possible the colors and images of our sarees. We cannot guarantee that your computer monitor's display of any color will be accurate.</p>
+			</div>
+			{% elif topic == 'privacy' %}
+			<div class="policy-body">
+				<p>Your privacy is critically important to us. It is {{ store.name }}'s policy to respect your privacy regarding any information we may collect while operating our website.</p>
+				<h3>Information We Collect</h3>
+				<p>We collect personal information that you provide to us such as name, address, contact information, passwords and security data, and payment information.</p>
+			</div>
+			{% elif topic == 'returns' %}
+			<div class="policy-body">
+				<p>We offer a hassle-free <strong>7-day return and exchange policy</strong> on all unstitched and unused sarees in their original packaging.</p>
+				<h3>Return Eligibility</h3>
+				<p>To be eligible for a return, your item must be in the same condition that you received it, unworn or unused, with tags, and in its original packaging.</p>
+			</div>
+			{% elif topic == 'shipping' %}
+			<div class="policy-body">
+				<p>We offer <strong>Free Insured Express Shipping</strong> across Maharashtra on all orders.</p>
+				<h3>Delivery Timelines</h3>
+				<p>Standard delivery takes 2 to 4 business days depending on your location. Every shipment is fully insured against damage or loss in transit.</p>
+			</div>
+			{% else %}
+			<div class="policy-body">
+				<p>Have questions, concerns, or need order assistance? Reach out directly to our customer support desk:</p>
+				<p><strong>Phone / WhatsApp:</strong> {{ store.phone }}</p>
+				<p><strong>Email:</strong> {{ store.email }}</p>
+				<p><strong>Boutique Address:</strong> Yavatmal, Maharashtra, India</p>
+			</div>
+			{% endif %}
+
+			<div style="margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line);">
+				<a class="btn btn-outline" href="/">&larr; Return to Shop</a>
+			</div>
+		</div>
+	</main>
+
+	{% include "partials/footer.html" %}
+</body>
+</html>
