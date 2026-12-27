@@ -2047,3 +2047,48 @@ def get_policy_page(request: Request, topic: str):
         "topic": topic,
         "title": title
     })
+
+
+
+# ==========================================================================
+#  SEO: SITEMAP & ROBOTS.TXT
+# ==========================================================================
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def get_robots_txt():
+    return "User-agent: *\nAllow: /\nSitemap: https://divya-s-collection.onrender.com/sitemap.xml"
+
+@app.get("/sitemap.xml")
+def get_sitemap(request: Request):
+    base_url = "https://divya-s-collection.onrender.com"
+    now = datetime.now().strftime("%Y-%m-%d")
+    
+    # Core static pages
+    urls = [
+        {"loc": f"{base_url}/", "changefreq": "daily", "priority": "1.0"},
+        {"loc": f"{base_url}/track", "changefreq": "monthly", "priority": "0.5"},
+        {"loc": f"{base_url}/bag", "changefreq": "monthly", "priority": "0.7"},
+        {"loc": f"{base_url}/policy/terms", "changefreq": "monthly", "priority": "0.3"},
+        {"loc": f"{base_url}/policy/privacy", "changefreq": "monthly", "priority": "0.3"},
+        {"loc": f"{base_url}/policy/returns", "changefreq": "monthly", "priority": "0.3"},
+        {"loc": f"{base_url}/policy/shipping", "changefreq": "monthly", "priority": "0.3"},
+    ]
+    
+    # Dynamic Product pages from DB
+    conn = get_db()
+    products = conn.execute("SELECT id FROM products").fetchall()
+    conn.close()
+    
+    for p in products:
+        urls.append({
+            "loc": f"{base_url}/saree/{p['id']}",
+            "changefreq": "weekly",
+            "priority": "0.9"
+        })
+        
+    xml_content = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    xml_content += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for u in urls:
+        xml_content += f'  <url>\n    <loc>{u["loc"]}</loc>\n    <lastmod>{now}</lastmod>\n    <changefreq>{u["changefreq"]}</changefreq>\n    <priority>{u["priority"]}</priority>\n  </url>\n'
+    xml_content += '</urlset>'
+    
+    return Response(content=xml_content, media_type="application/xml")
