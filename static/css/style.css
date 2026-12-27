@@ -3570,3 +3570,101 @@ html[data-theme="dark"] .site-header.is-scrolled {
 		font-size: 0.75rem !important;
 	}
 }
+
+
+
+/* --------------------------------------------------------------------------
+   AUTHENTICITY & TRUST SECTION STYLING
+   -------------------------------------------------------------------------- */
+.authenticity-section {
+	margin-top: 48px;
+	padding: 40px 0;
+}
+
+.auth-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 24px;
+	margin-top: 24px;
+}
+
+.auth-card {
+	background: var(--surface) !important;
+	border: 1px solid var(--line) !important;
+	padding: 28px 24px;
+	border-radius: 16px;
+	text-align: center;
+	transition: all 0.4s var(--ease);
+	box-shadow: var(--shadow-sm);
+}
+
+.auth-card:hover {
+	transform: translateY(-8px);
+	border-color: #789575 !important;
+	box-shadow: var(--shadow-md);
+}
+
+.auth-icon {
+	font-size: 2.2rem;
+	margin-bottom: 16px;
+	display: inline-block;
+	transition: transform 0.4s var(--ease);
+}
+
+.auth-card:hover .auth-icon {
+	transform: scale(1.2) rotate(8deg);
+}
+
+.auth-card h3 {
+	font-family: 'Cormorant Garamond', Georgia, serif;
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--ink-strong);
+	margin-bottom: 12px;
+}
+
+.auth-card p {
+	font-size: 0.84rem;
+	line-height: 1.6;
+	color: var(--muted);
+	margin: 0;
+}
+
+@media (max-width: 1024px) {
+	.auth-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.auth-grid {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+	.auth-card {
+		padding: 24px 20px;
+	}
+}
+
+
+
+/* --------------------------------------------------------------------------
+   SOLID MOBILE NAVBAR (NON-STICKY ON PHONE)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+	.site-header {
+		position: absolute !important; /* Move with the page instead of floating */
+		top: 0;
+		width: 100%;
+	}
+	
+	.nav-scroll {
+		position: relative !important; /* Move with the page */
+		top: 0 !important;
+	}
+    
+    /* Ensure the main content doesn't jump since absolute removes space */
+    body {
+        padding-top: 0;
+    }
+}
