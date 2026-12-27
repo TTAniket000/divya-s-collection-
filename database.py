@@ -141,15 +141,6 @@ def _migrate(cursor):
 
 
 def init_db():
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS wishlist (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            phone TEXT,
-            product_id INTEGER,
-            created_at TEXT,
-            UNIQUE(phone, product_id)
-        )
-    """)
     conn = get_db()
     try:
         c = conn.cursor()
@@ -179,7 +170,7 @@ def init_db():
                )'''
         )
 
-        # ---------- Product Media (Front, Pallu, Border, Blouse, Extra, Video) ----------
+        # ---------- Product Media ----------
         c.execute(
             '''CREATE TABLE IF NOT EXISTS product_media (
                    id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -281,8 +272,19 @@ def init_db():
                    created_at TEXT
                )'''
         )
+        
+        # ---------- Wishlist ----------
+        c.execute("""
+            CREATE TABLE IF NOT EXISTS wishlist (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                phone TEXT,
+                product_id INTEGER,
+                created_at TEXT,
+                UNIQUE(phone, product_id)
+            )
+        """)
 
-        # ---------- Repair a database created by an older version ----------
+        # ---------- Repair & Indexing ----------
         _migrate(c)
         _repair_remote_media(c)
         _rename_legacy_skus(c)
@@ -292,17 +294,6 @@ def init_db():
             c.execute("CREATE INDEX IF NOT EXISTS idx_review_product ON reviews(product_id)")
             c.execute("CREATE INDEX IF NOT EXISTS idx_orders_phone ON orders(phone)")
             c.execute("CREATE INDEX IF NOT EXISTS idx_address_phone ON addresses(phone)")
-            
-            # Wishlist table for cross-device persistence
-            c.execute("""
-                CREATE TABLE IF NOT EXISTS wishlist (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    phone TEXT,
-                    product_id INTEGER,
-                    created_at TEXT,
-                    UNIQUE(phone, product_id)
-                )
-            """)
         except sqlite3.OperationalError:
             pass
 
@@ -314,13 +305,11 @@ def init_db():
         else:
             ensure_banners(conn)
 
-        # Make sure the two starter coupons always exist, even on an older db.
         for code, pct, cap in (("WELCOME10", 10, 1000), ("FESTIVE15", 15, 2000)):
             c.execute(
                 "INSERT OR IGNORE INTO coupons (code, discount_pct, max_discount, active) VALUES (?, ?, ?, 1)",
                 (code, pct, cap),
             )
-        
     finally:
         conn.close()
 
