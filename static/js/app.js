@@ -2256,3 +2256,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+
+
+
+// Robust click listener for all filter pills / category buttons
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest('[data-action="filter"]');
+  if (trigger) {
+    e.preventDefault();
+    const filterName = trigger.getAttribute("data-filter");
+    const filterVal = trigger.getAttribute("data-value");
+    
+    // Update active pill styling
+    const parentList = trigger.closest(".nav-list");
+    if (parentList) {
+      parentList.querySelectorAll("a, button").forEach(el => el.classList.remove("active"));
+      trigger.classList.add("active");
+    }
+    
+    if (typeof setFilter === "function") {
+      setFilter(filterName, filterVal);
+    }
+    
+    const catalog = document.getElementById("catalogSection");
+    if (catalog) {
+      catalog.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+});

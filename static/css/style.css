@@ -3750,3 +3750,54 @@ html[data-theme="dark"] .site-header.is-scrolled {
 		padding-left: 0;
 	}
 }
+
+
+
+/* --------------------------------------------------------------------------
+   STRICTLY STOPPED PROMO TICKER ANIMATION (STATIC & CENTERED)
+   -------------------------------------------------------------------------- */
+.ticker-track {
+	animation: none !important;
+	transform: none !important;
+	display: block !important;
+	text-align: center !important;
+	white-space: normal !important;
+}
+
+.ticker-track span:nth-child(2) {
+	display: none !important; /* Hide duplicate duplicate marquee span */
+}
+
+.live-promo-ticker {
+	overflow: visible !important;
+	white-space: normal !important;
+	text-align: center !important;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   FIXED MOBILE HEADER LAYOUT: Brand Left, Actions Right
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .site-header .bar {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 12px !important;
+    }
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 6px !important;
+        flex: 1 1 auto;
+    }
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px !important;
+        flex: 0 0 auto;
+        order: 2;
+    }
+}
