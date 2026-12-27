@@ -4,9 +4,15 @@
 	{% set page_title = store.name ~ " — " ~ store.tagline %}
 	{% set page_desc = "Handpicked Kanjivaram, Banarasi, Paithani, organza and handloom cotton sarees with free insured delivery and cash on delivery across India." %}
 	{% include "partials/head.html" %}
+	<link rel="canonical" href="{{ request.url_for('index') }}"/>
     <meta name="google-site-verification" content="VAAi7KeFOrEFfeD1CAOJRtAfuNRpUMGKRrJm0A41BQg" />
 </head>
 <body class="page-home">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5XXFSCCS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 	<!-- Opening preloader -->
 	<div class="preloader">
 		<div class="preloader-inner">
@@ -43,7 +49,7 @@
 				{% elif (p.stock or 0) > 0 %}
 				<div class="scarcity-pill viewing">👁️ {{ range(3, 8)|random }} viewing</div>
 				{% endif %}
-			<img src="{{ p.primary_image }}" alt="{{ p.title }}" loading="lazy">
+			<img src="{{ p.primary_image }}" alt="{{ p.title }}" loading="lazy" width="600" height="800">
 		</a>
 		<button type="button" class="wish-float" data-action="toggle-wish" data-wish-id="{{ p.id }}"
 			data-id="{{ p.id }}" data-title="{{ p.title|e }}" data-price="{{ p.price }}"
@@ -225,7 +231,7 @@
 			<div class="rail">
 				{% for p in new_arrivals %}
 				<a class="rail-card" href="/saree/{{ p.id }}">
-					<span class="rail-thumb"><img src="{{ p.primary_image }}" alt="{{ p.title }}" loading="lazy"></span>
+					<span class="rail-thumb"><img src="{{ p.primary_image }}" alt="{{ p.title }}" loading="lazy" width="600" height="800"></span>
 					<span class="rail-title">{{ p.title }}</span>
 					<span class="rail-price">&#8377;{{ "%.0f"|format(p.price) }} <em>{{ p.discount_pct }}% off</em></span>
 				</a>

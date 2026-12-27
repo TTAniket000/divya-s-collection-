@@ -141,6 +141,15 @@ def _migrate(cursor):
 
 
 def init_db():
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS wishlist (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            phone TEXT,
+            product_id INTEGER,
+            created_at TEXT,
+            UNIQUE(phone, product_id)
+        )
+    """)
     conn = get_db()
     try:
         c = conn.cursor()
@@ -283,6 +292,17 @@ def init_db():
             c.execute("CREATE INDEX IF NOT EXISTS idx_review_product ON reviews(product_id)")
             c.execute("CREATE INDEX IF NOT EXISTS idx_orders_phone ON orders(phone)")
             c.execute("CREATE INDEX IF NOT EXISTS idx_address_phone ON addresses(phone)")
+            
+            # Wishlist table for cross-device persistence
+            c.execute("""
+                CREATE TABLE IF NOT EXISTS wishlist (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    phone TEXT,
+                    product_id INTEGER,
+                    created_at TEXT,
+                    UNIQUE(phone, product_id)
+                )
+            """)
         except sqlite3.OperationalError:
             pass
 
@@ -300,7 +320,7 @@ def init_db():
                 "INSERT OR IGNORE INTO coupons (code, discount_pct, max_discount, active) VALUES (?, ?, ?, 1)",
                 (code, pct, cap),
             )
-        conn.commit()
+        
     finally:
         conn.close()
 
@@ -327,7 +347,10 @@ def ensure_banners(conn):
             "INSERT INTO banners (title, subtitle, image_url, link_filter) VALUES (?, ?, ?, ?)",
             DEMO_BANNERS,
         )
-        conn.commit()
+        
+
+
+    conn.commit()
 
 
 def seed_data(conn):
@@ -414,6 +437,9 @@ def seed_data(conn):
                        1, 14, 1, ?)''',
             (pid, now),
         )
+
+    
+
 
     conn.commit()
 

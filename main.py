@@ -79,7 +79,7 @@ async def security_firewall_middleware(request: Request, call_next):
     response.headers["X-Frame-Options"] = "DENY"
     return response
 
-app.add_middleware(SessionMiddleware, secret_key="divyas-collection-super-secret-key-change-me")
+app.add_middleware(SessionMiddleware, secret_key=os.getenv("SESSION_SECRET"))
 
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
@@ -127,7 +127,7 @@ STORE_CONFIG = {
     "email": "anikettambe15@gmail.com",
     "upi_id": "anikettambe105@okhdfcbank",
     # Simple PIN for the owner dashboard (change it here).
-    "admin_pin": "146450",
+    "admin_pin": os.getenv("ADMIN_PIN"),
     "google_client_id": "874874764428-ogik41246vru0l5ololrjpd7kn2fg8nr.apps.googleusercontent.com",
 }
 
@@ -2103,3 +2103,51 @@ def download_app_page(request: Request):
         "store": STORE_CONFIG,
         "page_title": f"Download Android App — {STORE_CONFIG['name']}"
     })
+
+
+
+@app.middleware("http")
+async def add_cache_control(request: Request, call_next):
+    response = await call_next(request)
+    # Cache static files for 7 days
+    if request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "public, max-age=604800, immutable"
+    return response
+
+
+
+# ==========================================================================
+#  WISHLIST PERSISTENCE API
+# ==========================================================================
+@app.get("/api/wishlist/sync")
+def get_server_wishlist(request: Request):
+    user_phone = request.session.get("customer_phone")
+    if not user_phone:
+        return []
+    conn = get_db()
+    items = conn.execute(
+        "SELECT p.* FROM wishlist w JOIN products p ON w.product_id = p.id WHERE w.phone = ?",
+        (user_phone,)
+    ).fetchall()
+    conn.close()
+    return [dict(i) for i in items]
+
+@app.post("/api/wishlist/sync")
+async def sync_server_wishlist(request: Request):
+    user_phone = request.session.get("customer_phone")
+    if not user_phone:
+        return {"success": False, "message": "Not logged in"}
+    data = await request.json()
+    product_ids = data.get("product_ids", [])
+    
+    conn = get_db()
+    conn.execute("DELETE FROM wishlist WHERE phone = ?", (user_phone,))
+    for pid in product_ids:
+        try:
+            conn.execute("INSERT OR IGNORE INTO wishlist (phone, product_id, created_at) VALUES (?, ?, ?)",
+                         (user_phone, int(pid), datetime.now().strftime("%Y-%m-%d")))
+        except Exception:
+            pass
+    conn.commit()
+    conn.close()
+    return {"success": True}

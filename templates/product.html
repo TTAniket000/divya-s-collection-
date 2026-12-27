@@ -4,6 +4,7 @@
 	{% set page_title = product.title ~ " — " ~ store.name %}
 	{% set page_desc = (product.description or product.title)[:150] %}
 	{% include "partials/head.html" %}
+	<link rel="canonical" href="https://divya-s-collection.onrender.com/saree/{{ product.id }}"/>
 	<!-- Product Rich Snippets (Schema.org JSON-LD for Google SEO) -->
 	<script type="application/ld+json">
 	{
