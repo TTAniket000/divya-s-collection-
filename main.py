@@ -132,7 +132,7 @@ STORE_CONFIG = {
     "email": "anikettambe15@gmail.com",
     "upi_id": "anikettambe105@okhdfcbank",
     # Simple PIN for the owner dashboard (change it here).
-    "admin_pin": os.getenv("ADMIN_PIN"),
+    "admin_pin": os.getenv("ADMIN_PIN", "146450"),
     "google_client_id": "874874764428-ogik41246vru0l5ololrjpd7kn2fg8nr.apps.googleusercontent.com",
 }
 
