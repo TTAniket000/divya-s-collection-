@@ -3967,3 +3967,70 @@ html[data-theme="dark"] .site-header.is-scrolled {
 	z-index: 1 !important; /* Low z-index so it scrolls behind sticky header/pills */
 	pointer-events: auto;
 }
+
+
+
+/* --------------------------------------------------------------------------
+   FINAL STICKY LAYER & GLITCH ELIMINATION
+   -------------------------------------------------------------------------- */
+.site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    will-change: transform;
+}
+
+.nav-scroll {
+    position: sticky !important;
+    top: 64px !important; /* Forces the nav to stay right below the header */
+    z-index: 999 !important;
+    background: var(--bg) !important;
+    padding-block: 8px !important;
+    border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 768px) {
+    .nav-scroll {
+        top: 44px !important; /* Adjust for mobile header height */
+    }
+}
+
+/* Remove any weird ticker z-index collisions */
+.live-promo-ticker {
+    position: relative !important;
+    z-index: 1 !important;
+    margin-top: 10px !important;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   SAFE, GLITCH-FREE PROMO TICKER ANIMATION
+   -------------------------------------------------------------------------- */
+.live-promo-ticker {
+    position: relative !important;
+    z-index: 5 !important; /* Over main body, but below sticky nav (which is z-index 999) */
+    background: linear-gradient(90deg, #789575, #5B7059, #9E824C, #789575);
+    background-size: 300% 300%;
+    animation: olive-sage-gradient 12s ease infinite;
+    color: #fff;
+    padding: 6px 12px !important;
+    font-size: 0.75rem !important;
+    font-weight: 500;
+    text-align: center;
+    border-radius: 8px;
+    margin: 12px 0 20px 0 !important;
+    box-shadow: 0 4px 12px rgba(120, 149, 117, 0.15);
+    overflow: hidden;
+}
+
+.ticker-track {
+    display: inline-block;
+    white-space: nowrap;
+    animation: gentle-pulse 3s ease-in-out infinite !important;
+}
+
+@keyframes gentle-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.02); opacity: 0.95; }
+}
