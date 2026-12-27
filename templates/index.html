@@ -10,7 +10,13 @@
 	<!-- Opening preloader -->
 	<div class="preloader">
 		<div class="preloader-inner">
-			<span class="preloader-text">Divya's Collection</span>
+			<div class="preloader-emblem" style="font-size: 2rem; margin-bottom: 8px; color: #9E824C;">&#10024;</div>
+			<div class="preloader-text">Divya's Collection</div>
+			<div class="preloader-sub" style="font-size: 0.82rem; letter-spacing: 0.25em; text-transform: uppercase; color: #789575; margin-top: 6px;">Handcrafted Kanjeevaram, Silk &amp; Heirloom Sarees</div>
+			<div class="preloader-desc" style="font-size: 0.76rem; letter-spacing: 0.1em; color: var(--muted); margin-top: 8px;">Free Insured Delivery &middot; Cash on Delivery &middot; Maharashtra Only</div>
+			<div class="preloader-bar-wrap">
+				<div class="preloader-bar-fill"></div>
+			</div>
 		</div>
 	</div>
 	{% set show_search = true %}
@@ -18,12 +24,7 @@
 	{% include "partials/header.html" %}
 
 		<!-- Compact Animated Live Promo Banner -->
-		<div class="live-promo-ticker">
-			<div class="ticker-track">
-				<span>&#10024; Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express delivery across Maharashtra &middot; COD Available &#10024;</span>
-				<span>&#10024; Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express delivery across Maharashtra &middot; COD Available &#10024;</span>
-			</div>
-		</div>
+		
 
 {% macro saree_card(p, order) %}
 	<article class="saree-card reveal"
@@ -122,7 +123,14 @@
 		<!-- Animated Announcement Ribbon --/div>
 
 
-		<section id="catalogSection">
+		<div class="live-promo-ticker">
+			<div class="ticker-track">
+				<span>&#10024; Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express delivery across Maharashtra &middot; COD Available &#10024;</span>
+				<span>&#10024; Use code <strong>WELCOME10</strong> for 10% OFF &middot; Free express delivery across Maharashtra &middot; COD Available &#10024;</span>
+			</div>
+		</div>
+
+			<section id="catalogSection">
 			<div class="section-head">
 				<h2>The collection</h2>
 				<span class="muted-small" id="catalogCount">{{ products|length }} {{ "saree" if products|length == 1 else "sarees" }}</span>
@@ -186,7 +194,7 @@
 			</div>
 		</section>
 
-		<!-- Bestsellers -->
+		<-- Bestsellers -->
 		{% if bestsellers %}
 		<section class="rail-section">
 			<div class="section-head">

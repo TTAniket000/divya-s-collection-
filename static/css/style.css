@@ -3884,3 +3884,86 @@ html[data-theme="dark"] .site-header.is-scrolled {
         display: none;
     }
 }
+
+
+
+/* --------------------------------------------------------------------------
+   PRELOADER LOADING BAR ANIMATION
+   -------------------------------------------------------------------------- */
+.preloader-bar-wrap {
+	width: 200px;
+	height: 3px;
+	background: rgba(120, 149, 117, 0.2);
+	border-radius: 4px;
+	margin: 20px auto 0 auto;
+	overflow: hidden;
+}
+
+.preloader-bar-fill {
+	width: 0%;
+	height: 100%;
+	background: linear-gradient(90deg, #789575, #9E824C);
+	border-radius: 4px;
+	animation: preloader-load 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes preloader-load {
+	0% { width: 0%; }
+	50% { width: 70%; }
+	100% { width: 100%; }
+}
+
+
+
+/* --------------------------------------------------------------------------
+   HEADER BRAND & ACTIONS COLLISION FIX
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .site-header .bar {
+        display: grid !important;
+        grid-template-columns: 1fr auto !important; /* Forces brand to take all available space on left */
+        align-items: center;
+        gap: 8px !important;
+        padding-inline: 8px !important;
+    }
+    
+    .brand {
+        overflow: hidden; /* prevents name from pushing too far right */
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    
+    .brand-text {
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+    }
+    
+    .wordmark {
+        font-size: 0.95rem !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis; /* ellipses if brand name is too long */
+        display: block;
+    }
+    
+    .header-actions {
+        grid-column: 2;
+        display: flex !important;
+        align-items: center;
+        gap: 4px !important;
+        flex-shrink: 0; /* Ensures buttons never shrink or get crushed */
+    }
+}
+
+
+
+/* --------------------------------------------------------------------------
+   PROMO TICKER BEHIND ALL STICKY DIVS FIX
+   -------------------------------------------------------------------------- */
+.live-promo-ticker {
+	position: relative !important;
+	z-index: 1 !important; /* Low z-index so it scrolls behind sticky header/pills */
+	pointer-events: auto;
+}
