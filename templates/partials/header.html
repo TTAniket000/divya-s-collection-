@@ -1,7 +1,13 @@
 <header class="site-header">
 		<div class="wrap bar">
 			<a class="brand" href="/" aria-label="{{ store.name }} home">
-				<img src="/static/img/logo.svg" alt="{{ store.name }} logo" class="brand-logo-svg" style="width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(120, 149, 117, 0.3));">
+								<svg class="brand-logo-svg" viewBox="0 0 120 120" width="36" height="36" style="filter: drop-shadow(0 2px 4px rgba(120, 149, 117, 0.3)); flex-shrink: 0;">
+					<circle cx="60" cy="60" r="54" fill="none" stroke="#789575" stroke-width="1.5" stroke-dasharray="6 3" opacity="0.6"/>
+					<circle cx="60" cy="60" r="48" fill="#F2F4E6" stroke="#9E824C" stroke-width="1.5"/>
+					<path d="M38 45 C50 35, 70 35, 82 45 C75 60, 65 75, 60 90 C55 75, 45 60, 38 45 Z" fill="#789575" opacity="0.9"/>
+					<path d="M45 42 C54 38, 66 38, 75 42 C68 55, 62 70, 60 82 C58 70, 52 55, 45 42 Z" fill="#E5E8CE" opacity="0.85"/>
+					<text x="60" y="66" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" font-weight="700" fill="#2C3531" text-anchor="middle">D</text>
+				</svg>
 				<span class="brand-text">
 					<span class="wordmark">{{ store.name }}</span>
 					<span class="brand-sub">{{ store.tagline }}</span>

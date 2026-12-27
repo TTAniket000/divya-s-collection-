@@ -2745,3 +2745,90 @@ html[data-theme="dark"] .site-footer {
 		gap: 8px !important;
 	}
 }
+
+
+
+/* --------------------------------------------------------------------------
+   COMPACT MOBILE NAVBAR & COMPACT PRODUCT CARDS
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+	.site-header .bar {
+		padding-block: 6px !important;
+		gap: 6px !important;
+	}
+	.brand {
+		gap: 8px !important;
+	}
+	.wordmark {
+		font-size: 1.15rem !important;
+	}
+	.brand-sub {
+		font-size: 0.6rem !important;
+		letter-spacing: 0.1em !important;
+	}
+	.header-actions {
+		gap: 4px !important;
+	}
+	.header-actions .icon-btn {
+		padding: 5px 8px !important;
+		font-size: 0.72rem !important;
+	}
+	.header-actions .theme-toggle {
+		width: 32px !important;
+		height: 32px !important;
+	}
+	.search-box {
+		margin-top: 2px;
+	}
+	.search-box input {
+		padding: 7px 10px 7px 34px !important;
+		font-size: 0.85rem !important;
+	}
+
+	/* Compact Product Cards on Mobile */
+	.product-grid {
+		gap: 8px !important;
+	}
+	.saree-thumb {
+		aspect-ratio: 1 / 1.15 !important; /* Slightly more compact height */
+	}
+	.saree-body {
+		padding: 8px !important;
+		gap: 4px !important;
+	}
+	.saree-meta {
+		font-size: 0.7rem !important;
+		margin-bottom: 2px !important;
+	}
+	.saree-title {
+		font-size: 0.8rem !important;
+		line-height: 1.2 !important;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.price-row {
+		margin-top: 2px !important;
+		gap: 4px !important;
+		align-items: baseline !important;
+	}
+	.price-now {
+		font-size: 0.88rem !important;
+	}
+	.price-mrp {
+		font-size: 0.74rem !important;
+	}
+	.price-off {
+		font-size: 0.68rem !important;
+	}
+	.card-actions {
+		margin-top: 4px !important;
+		gap: 4px !important;
+	}
+	.card-actions .btn {
+		padding: 5px 8px !important;
+		font-size: 0.68rem !important;
+		border-radius: 6px !important;
+	}
+}
