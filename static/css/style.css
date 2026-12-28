@@ -390,7 +390,8 @@ html[data-theme="dark"] .btn-primary { color: #21160F; }
 .price-now { font-weight: 700; font-size: 1.1rem; color: var(--ink-strong); }
 .price-mrp { text-decoration: line-through; color: var(--muted); font-size: 0.84rem; }
 .price-off { color: var(--green); font-weight: 700; font-size: 0.8rem; }
-.card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
+.card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; align-items: center; }
+.card-actions .btn { min-width: 0; }
 
 .empty-state {
 	text-align: center; padding: 34px 20px; border: 1px dashed var(--line-strong);
@@ -4050,10 +4051,11 @@ html[data-theme="dark"] .site-header.is-scrolled {
     will-change: transform, opacity;
 }
 
-/* Smooth fade for content appearing */
-.reveal {
-    opacity: 0;
-    transform: translateY(20px);
+/* Smooth fade for content appearing — visible by default so buttons/cards
+   never stay invisible on mobile when the JS reveal hand-off is slow. */
+html.js .reveal {
+    opacity: 1;
+    transform: none;
     transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 html.js .reveal.active {
@@ -4069,7 +4071,36 @@ input:focus, textarea:focus, select:focus {
 
 /* Liquid button transition */
 .btn {
-    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
-                box-shadow 0.2s ease, 
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                box-shadow 0.2s ease,
                 background 0.3s ease !important;
+}
+
+/* =========================================================================
+   MOBILE BUY BUTTONS — stack full-width, always visible, ≥44px touch target
+   ========================================================================= */
+@media (max-width: 768px) {
+    .card-actions {
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+        margin-top: 10px !important;
+    }
+    .card-actions .btn,
+    .card-actions .btn-whatsapp-buy {
+        width: 100% !important;
+        flex: none !important;
+        padding: 12px 16px !important;
+        font-size: 0.9rem !important;
+        min-height: 48px !important;
+        box-sizing: border-box;
+    }
+    .pdp-actions .btn.btn-primary,
+    .pdp-actions .btn.btn-outline.btn-lg {
+        width: 100% !important;
+        flex: none !important;
+        padding: 12px 16px !important;
+        font-size: 0.9rem !important;
+        min-height: 48px !important;
+        box-sizing: border-box;
+    }
 }
