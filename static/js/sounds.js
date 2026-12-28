@@ -76,9 +76,37 @@ document.addEventListener("click", (e) => {
     const target = e.target.closest(".btn, .pill, .wish-float, .thumb-btn, .icon-btn");
     if (!target) return;
 
-    if (target.getAttribute("data-action") === "add-to-cart" || target.getAttribute("type") === "submit") {
+    if (target.getAttribute("data-action") === "add-to-cart") {
+        SoundManager.playTruck();
+    } else if (target.getAttribute("type") === "submit") {
         SoundManager.playSuccess();
     } else {
         SoundManager.playPop();
     }
 });
+
+// Play a truck engine / honk sound effect on Add to Bag
+SoundManager.playTruck = function() {
+    try {
+        this.init();
+        const now = this.audioCtx.currentTime;
+        const osc = this.audioCtx.createOscillator();
+        const gain = this.audioCtx.createGain();
+
+        // Simulate a short truck engine rumble or horn
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(60, now); 
+        osc.frequency.linearRampToValueAtTime(120, now + 0.3);
+
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+
+        osc.connect(gain);
+        gain.connect(this.audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.5);
+    } catch (e) {
+        console.log("Truck audio error:", e);
+    }
+};
