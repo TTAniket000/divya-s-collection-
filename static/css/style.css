@@ -4111,3 +4111,28 @@ input:focus, textarea:focus, select:focus {
         box-sizing: border-box;
     }
 }
+
+
+
+/* --------------------------------------------------------------------------
+   MOBILE PRODUCT PAGE SCROLL & IMAGE STICKING FIX
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+    .pdp-gallery {
+        position: relative !important; /* Forces image to scroll with page */
+        top: 0 !important;
+        width: 100% !important;
+        margin-bottom: 20px;
+    }
+    
+    .pdp-grid {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    /* Disable hover zoom on mobile to prevent scroll hijacking */
+    .gallery-main[data-zoom] {
+        cursor: default !important;
+        pointer-events: auto !important;
+    }
+}
