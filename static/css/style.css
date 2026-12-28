@@ -4728,123 +4728,26 @@ input:focus, textarea:focus, select:focus {
 
 
 
-/* --------------------------------------------------------------------------
-   FIXED PRODUCT DETAIL PAGE LAYOUT (No Overlaps, Proper Flow)
-   -------------------------------------------------------------------------- */
-.pdp-grid {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 40px !important;
-    margin: 40px auto !important;
-    max-width: 1200px !important;
-    align-items: start !important;
-    position: static !important; /* Ensure normal flow */
-}
-
-.pdp-gallery {
-    position: static !important; /* Disable sticky to prevent overlaying */
-    top: auto !important;
-    width: 100% !important;
-}
-
-.gallery-main {
-    position: relative !important;
-    aspect-ratio: 4 / 5 !important;
-    border-radius: var(--radius-lg) !important;
-    overflow: hidden !important;
-    background: var(--tint) !important;
-}
-
-.pdp-info {
-    position: static !important; /* Prevent info pulling up and overlapping */
-    padding: 0 !important;
-    margin-top: 0 !important;
-    box-shadow: none !important;
-}
-
-/* Ensure mobile overrides don't conflict */
+/* =========================================================================
+   DEFINITIVE MOBILE GALLERY FIX (NO STICKY)
+   ========================================================================= */
 @media (max-width: 768px) {
     .pdp-grid {
-        grid-template-columns: 1fr !important;
-        gap: 24px !important;
-        margin: 20px auto !important;
-    }
-    .pdp-actions {
-        position: static !important; /* Button bar now flows with content */
-        margin-top: 20px !important;
-    }
-}
-
-
-
-/* --------------------------------------------------------------------------
-   FINAL MOBILE PDP: NO HORIZONTAL OVERFLOW & COMPACT IMAGES
-   -------------------------------------------------------------------------- */
-@media (max-width: 768px) {
-    /* Stop horizontal overflow */
-    body, html {
-        overflow-x: hidden !important;
-        width: 100% !important;
-    }
-
-    .pdp-grid {
-        width: 100% !important;
-        padding: 0 10px !important;
-        box-sizing: border-box !important;
-    }
-
-    /* Make images smaller and contained */
-    .pdp-gallery {
-        padding: 0 !important;
-        width: 100% !important;
-        max-width: 320px !important; /* Smaller image container */
-        margin: 0 auto 20px auto !important; /* Center the image */
-    }
-
-    .gallery-main {
-        aspect-ratio: 1 / 1.2 !important;
-        border-radius: 12px !important;
-    }
-}
-
-
-
-/* --------------------------------------------------------------------------
-   RESET & FIX: Mobile Product Image Overlap & Size
-   -------------------------------------------------------------------------- */
-@media (max-width: 768px) {
-    .pdp-grid {
-        width: 100vw !important;
-        max-width: 100vw !important;
         display: flex !important;
         flex-direction: column !important;
-        overflow: hidden !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
     }
-
     .pdp-gallery {
+        position: relative !important;
+        top: 0 !important;
         width: 100% !important;
-        max-width: 100% !important;
-        padding: 0 16px !important;
-        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
-
     .gallery-main {
-        width: 100% !important;
-        aspect-ratio: 1 / 1 !important; /* Square for consistency */
-        height: auto !important;
-        max-height: 300px !important; /* Cap the image height explicitly */
-        margin: 0 auto !important;
-        object-fit: contain !important; /* Don't stretch */
-    }
-    
-    .gallery-main img {
-        object-fit: contain !important;
-        background: var(--surface-alt);
-    }
-
-    .pdp-info {
-        width: 100% !important;
-        padding: 20px 16px !important;
-        box-sizing: border-box !important;
+        aspect-ratio: 1 / 1.2 !important;
+        border-radius: 0 !important;
+        max-height: 400px !important;
     }
 }
