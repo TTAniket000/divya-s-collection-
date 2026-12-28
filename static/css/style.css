@@ -4806,3 +4806,45 @@ input:focus, textarea:focus, select:focus {
         border-radius: 12px !important;
     }
 }
+
+
+
+/* --------------------------------------------------------------------------
+   RESET & FIX: Mobile Product Image Overlap & Size
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .pdp-grid {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+
+    .pdp-gallery {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    .gallery-main {
+        width: 100% !important;
+        aspect-ratio: 1 / 1 !important; /* Square for consistency */
+        height: auto !important;
+        max-height: 300px !important; /* Cap the image height explicitly */
+        margin: 0 auto !important;
+        object-fit: contain !important; /* Don't stretch */
+    }
+    
+    .gallery-main img {
+        object-fit: contain !important;
+        background: var(--surface-alt);
+    }
+
+    .pdp-info {
+        width: 100% !important;
+        padding: 20px 16px !important;
+        box-sizing: border-box !important;
+    }
+}
