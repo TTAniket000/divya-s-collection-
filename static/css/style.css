@@ -4774,3 +4774,35 @@ input:focus, textarea:focus, select:focus {
         margin-top: 20px !important;
     }
 }
+
+
+
+/* --------------------------------------------------------------------------
+   FINAL MOBILE PDP: NO HORIZONTAL OVERFLOW & COMPACT IMAGES
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    /* Stop horizontal overflow */
+    body, html {
+        overflow-x: hidden !important;
+        width: 100% !important;
+    }
+
+    .pdp-grid {
+        width: 100% !important;
+        padding: 0 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Make images smaller and contained */
+    .pdp-gallery {
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 320px !important; /* Smaller image container */
+        margin: 0 auto 20px auto !important; /* Center the image */
+    }
+
+    .gallery-main {
+        aspect-ratio: 1 / 1.2 !important;
+        border-radius: 12px !important;
+    }
+}
