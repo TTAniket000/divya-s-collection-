@@ -1923,7 +1923,9 @@
       filterCatalog();
     });
     document.querySelectorAll("[data-zoom]").forEach(function (box) {
-      box.addEventListener("mousemove", zoomImage);
+      if (window.innerWidth > 768) {
+        box.addEventListener("mousemove", zoomImage);
+      }
     });
     if (document.getElementById("searchInput")) filterCatalog();
     if (document.getElementById("authFormsBox")) loadCustomerSession();

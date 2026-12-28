@@ -4586,12 +4586,12 @@ input:focus, textarea:focus, select:focus {
         pointer-events: auto !important;
     }
 
-    /* STOPS ALL HOVER ON MOBILE IMAGES */
-    .gallery-main:hover img, 
-    .saree-thumb:hover img, 
-    .gallery-main[data-zoom]:hover img {
+    /* STOPS ALL HOVER ON MOBILE IMAGES AND PREVENTS ZOOM */
+    .gallery-main img,
+    .gallery-main:hover img {
         transform: none !important;
         transition: none !important;
+        cursor: default !important;
     }
 
     .thumb-strip {
