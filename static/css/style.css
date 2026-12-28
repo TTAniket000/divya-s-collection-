@@ -4312,3 +4312,416 @@ input:focus, textarea:focus, select:focus {
         font-size: 0.75rem !important;
     }
 }
+
+
+
+/* ==========================================================================
+   MOBILE-ONLY COMPLETE REDESIGN (ZERO-BASED REWRITE)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* 1. Base Reset for Mobile */
+    :root {
+        --mobile-header: 56px;
+        --mobile-gap: 12px;
+        --radius: 12px;
+    }
+
+    body {
+        font-size: 14px;
+        background: #F8FAF9 !important; /* Clean soft off-white */
+    }
+
+    .wrap {
+        max-width: 100% !important;
+        padding-inline: var(--mobile-gap) !important;
+    }
+
+    /* 2. Brand-New Mobile Header */
+    .site-header {
+        position: relative !important;
+        height: var(--mobile-header) !important;
+        background: #FFFFFF !important;
+        border-bottom: 1px solid #E2E8D7 !important;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.02) !important;
+        display: flex !important;
+        align-items: center !important;
+        padding: 0 !important;
+    }
+
+    .site-header .bar {
+        display: grid !important;
+        grid-template-columns: auto 1fr auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        align-items: center !important;
+        gap: 10px !important;
+        padding: 0 12px !important;
+    }
+
+    .brand {
+        grid-column: 1;
+        gap: 8px !important;
+    }
+
+    .brand-logo-svg {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    .wordmark {
+        font-size: 1.05rem !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.01em !important;
+        color: #1B2420 !important;
+    }
+
+    .brand-sub, .search-box {
+        display: none !important;
+    }
+
+    .header-actions {
+        grid-column: 3;
+        display: flex !important;
+        gap: 6px !important;
+        align-items: center !important;
+    }
+
+    .header-actions .icon-btn {
+        background: #F2F4E6 !important;
+        border: none !important;
+        border-radius: 50% !important;
+        width: 36px !important;
+        height: 36px !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1.1rem !important;
+        color: #2C3531 !important;
+    }
+
+    /* 3. Horizontal Pill Categories (Native App Look) */
+    .nav-scroll {
+        background: #FFFFFF !important;
+        padding: 10px 0 !important;
+        margin-bottom: 4px !important;
+        border-bottom: 1px solid #E2E8D7 !important;
+    }
+
+    .nav-list {
+        padding: 0 12px !important;
+        gap: 8px !important;
+    }
+
+    .nav-list li a.pill {
+        padding: 6px 14px !important;
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+        border-radius: 20px !important;
+        background: #F2F4E6 !important;
+        border: 1px solid #E2E8D7 !important;
+        color: #576861 !important;
+    }
+
+    .nav-list li a.pill.active {
+        background: #789575 !important;
+        color: #FFFFFF !important;
+        border-color: #789575 !important;
+    }
+
+    /* 4. Compact Grid-Based Saree Cards */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        padding: 10px !important;
+        background: transparent !important;
+    }
+
+    .saree-card {
+        background: #FFFFFF !important;
+        border-radius: var(--radius) !important;
+        border: 1px solid #E2E8D7 !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.03) !important;
+        transition: none !important;
+    }
+
+    .saree-thumb {
+        border-radius: var(--radius) var(--radius) 0 0 !important;
+    }
+
+    .saree-body {
+        padding: 10px !important;
+    }
+
+    .saree-title {
+        font-size: 0.82rem !important;
+        line-height: 1.3 !important;
+        height: 2.6em !important;
+        margin-bottom: 6px !important;
+        color: #1A211E !important;
+    }
+
+    .price-row {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+    }
+
+    .price-now {
+        font-size: 0.95rem !important;
+        font-weight: 800 !important;
+        color: #789575 !important;
+    }
+
+    .price-mrp {
+        font-size: 0.72rem !important;
+        color: #A3B39F !important;
+        text-decoration: line-through;
+    }
+
+    .card-actions {
+        display: none !important; /* Move buy action inside product page to keep grid clean */
+    }
+
+    /* 5. Mobile Product Page (High Conversion Layout) */
+    .page-product .site-header {
+        position: fixed !important;
+        top: 0; left: 0; width: 100%;
+        z-index: 100;
+    }
+
+    .page-product main {
+        padding-top: var(--mobile-header) !important;
+    }
+
+    .pdp-gallery {
+        margin: 0 -12px !important; /* Full width images */
+    }
+
+    .gallery-main {
+        aspect-ratio: 1 / 1.25 !important;
+        border-radius: 0 !important;
+    }
+
+    .pdp-info {
+        background: #FFFFFF !important;
+        margin-top: -30px !important;
+        border-radius: 30px 30px 0 0 !important;
+        padding: 24px 20px !important;
+        z-index: 10;
+        position: relative;
+        box-shadow: 0 -10px 40px rgba(0,0,0,0.06);
+    }
+
+    .pdp-title {
+        font-size: 1.4rem !important;
+        margin-bottom: 12px !important;
+    }
+
+    .pdp-actions {
+        position: fixed !important;
+        bottom: 0; left: 0; width: 100%;
+        background: #FFFFFF !important;
+        padding: 12px 20px !important;
+        border-top: 1px solid #E2E8D7 !important;
+        z-index: 1000;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+    }
+
+    .pdp-actions .btn-lg {
+        padding: 14px !important;
+        font-size: 0.9rem !important;
+        border-radius: 8px !important;
+        height: auto !important;
+    }
+
+    /* 6. Mobile Trust & Footer */
+    .auth-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr !important;
+        text-align: center !important;
+    }
+
+    .footer-bottom {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+}
+
+
+
+/* ==========================================================================
+   ULTIMATE MOBILE PRODUCT VIEW OVERHAUL (Phone Only)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* 1. Global Page Fixes */
+    .page-product {
+        padding-bottom: 90px !important; /* Space for sticky buttons */
+    }
+    
+    .page-product .site-header {
+        position: fixed !important;
+        top: 0;
+        z-index: 1001 !important;
+    }
+
+    /* 2. Image Gallery Overhaul */
+    .pdp-gallery {
+        position: relative !important;
+        margin: 0 -12px !important; /* Edge to edge */
+        width: calc(100% + 24px) !important;
+        top: 0 !important;
+        z-index: 1 !important;
+    }
+
+    .gallery-main {
+        aspect-ratio: 3 / 4 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        cursor: default !important;
+        pointer-events: auto !important;
+    }
+
+    /* STOPS ALL HOVER ON MOBILE IMAGES */
+    .gallery-main:hover img, 
+    .saree-thumb:hover img, 
+    .gallery-main[data-zoom]:hover img {
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .thumb-strip {
+        padding: 12px !important;
+        gap: 10px !important;
+        background: #fff !important;
+        margin-top: 0 !important;
+        border-bottom: 1px solid #E2E8D7 !important;
+    }
+
+    .thumb-btn {
+        width: 60px !important;
+        height: 80px !important;
+        border-radius: 6px !important;
+        border: 1.5px solid transparent !important;
+    }
+
+    .thumb-btn.active {
+        border-color: #789575 !important;
+    }
+
+    /* 3. Info Panel Design */
+    .pdp-info {
+        background: #fff !important;
+        margin-top: -24px !important; /* Modern pull-up effect */
+        border-radius: 28px 28px 0 0 !important;
+        padding: 28px 16px !important;
+        position: relative !important;
+        z-index: 2 !important;
+        box-shadow: 0 -12px 30px rgba(0,0,0,0.04) !important;
+    }
+
+    .pdp-eyebrow {
+        font-size: 0.65rem !important;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 8px !important;
+    }
+
+    .pdp-title {
+        font-size: 1.4rem !important;
+        font-weight: 700 !important;
+        color: #1A211E !important;
+        margin-bottom: 14px !important;
+    }
+
+    .pdp-rating-row {
+        margin-bottom: 20px !important;
+    }
+
+    .pdp-price-row {
+        background: #F8FAF9 !important;
+        padding: 14px !important;
+        border-radius: 12px !important;
+        border: 1px solid #E2E8D7 !important;
+        margin-bottom: 24px !important;
+    }
+
+    .pdp-price {
+        font-size: 1.5rem !important;
+        color: #789575 !important;
+    }
+
+    .variant-block {
+        margin-bottom: 24px !important;
+    }
+
+    .pill-row {
+        gap: 8px !important;
+    }
+
+    /* 4. Action Buttons Reconstruction */
+    .pdp-actions {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important; /* Side by side */
+        gap: 12px !important;
+        padding: 16px 20px env(safe-area-inset-bottom) !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px) !important;
+        border-top: 1px solid #E2E8D7 !important;
+        z-index: 1002 !important;
+        box-shadow: 0 -8px 25px rgba(0,0,0,0.06) !important;
+    }
+
+    .pdp-actions .btn-lg {
+        height: 52px !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+        font-size: 0.95rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 !important;
+    }
+
+    /* Primary solid buttons for high conversion */
+    .pdp-actions .btn-primary {
+        background: #1B2420 !important; /* Dark royal black */
+        color: #fff !important;
+        border: none !important;
+    }
+
+    .pdp-actions .btn-outline[data-redirect="bag"] {
+        background: #789575 !important; /* Solid Sage */
+        color: #fff !important;
+        border: none !important;
+    }
+
+    /* Hide smaller action buttons to focus on buying */
+    .btn-icon, .btn-share {
+        display: none !important;
+    }
+
+    .enquiry-btn {
+        width: 100% !important;
+        border-radius: 10px !important;
+        padding: 14px !important;
+        margin-top: 8px !important;
+        background: #25D366 !important;
+        color: #fff !important;
+        border: none !important;
+    }
+
+    /* 5. Specification Table Mobile Fix */
+    .spec-table {
+        margin-top: 24px !important;
+        font-size: 0.82rem !important;
+    }
+}
