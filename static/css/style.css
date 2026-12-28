@@ -159,7 +159,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .promo-call:hover { opacity: 1; }
 
 .site-header {
-	position: sticky; top: 0; z-index: 99998;
+	position: relative; top: 0; z-index: 99998;
 	background: var(--header-bg);
 	backdrop-filter: saturate(140%) blur(12px);
 	border-bottom: 1px solid var(--line);
@@ -484,7 +484,7 @@ html[data-theme="dark"] .btn-primary { color: #21160F; }
 .breadcrumb span { opacity: 0.6; }
 .breadcrumb a:hover { color: var(--accent); }
 .pdp-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; margin-top: 18px; }
-.pdp-gallery { position: sticky; top: 96px; align-self: start; }
+.pdp-gallery { position: relative; top: 0; align-self: start; }
 .gallery-main {
 	position: relative; aspect-ratio: 3 / 4; border-radius: var(--radius-lg);
 	overflow: hidden; background: var(--tint); cursor: zoom-in; box-shadow: var(--shadow-md);
@@ -560,7 +560,7 @@ html[data-theme="dark"] .rating-pill { color: #10281B; }
 .bag-main, .bag-aside { display: grid; gap: 18px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px; }
 .panel-title { margin: 0 0 12px; font-size: 1rem; }
-.sticky-panel { position: sticky; top: 96px; }
+.sticky-panel { position: relative; top: 0; }
 .pay-select { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-soft); color: var(--ink); }
 .pay-panel { border: 1px solid var(--accent); border-radius: 12px; padding: 14px; background: var(--surface-2); }
 .pay-panel-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; }
@@ -2904,7 +2904,7 @@ html[data-theme="dark"] .site-footer {
 @media (max-width: 768px) {
 	/* 1. Ultra-compact Navbar & Header */
 	.site-header {
-		position: sticky;
+		position: relative;
 		top: 0;
 		z-index: 200;
 	}
@@ -3487,7 +3487,7 @@ html[data-theme="dark"] .site-header.is-scrolled {
    NAVBAR & TICKER SCROLL GLITCH FIX
    -------------------------------------------------------------------------- */
 .site-header {
-	position: sticky !important;
+	position: relative !important;
 	top: 0;
 	z-index: 99999;
 	width: 100%;
@@ -3501,7 +3501,7 @@ html[data-theme="dark"] .site-header.is-scrolled {
 }
 
 .nav-scroll {
-	position: sticky;
+	position: relative;
 	top: 64px; /* Matches header height to stick below it */
 	z-index: 99998;
 	background: var(--surface);
@@ -3693,7 +3693,7 @@ html[data-theme="dark"] .site-header.is-scrolled {
 /* On desktop, keep the gallery visible while scrolling the info column */
 @media (min-width: 1024px) {
 	.pdp-gallery {
-		position: sticky;
+		position: relative;
 		top: 96px;
 	}
 }
@@ -3982,14 +3982,14 @@ html[data-theme="dark"] .site-header.is-scrolled {
    FINAL STICKY LAYER & GLITCH ELIMINATION
    -------------------------------------------------------------------------- */
 .site-header {
-    position: sticky !important;
+    position: relative !important;
     top: 0 !important;
     z-index: 1000 !important;
     will-change: transform;
 }
 
 .nav-scroll {
-    position: sticky !important;
+    position: relative !important;
     top: 64px !important; /* Forces the nav to stay right below the header */
     z-index: 999 !important;
     background: var(--bg) !important;
@@ -4262,7 +4262,7 @@ input:focus, textarea:focus, select:focus {
         padding: 20px 16px !important;
         background: #fff !important;
         border-radius: 24px 24px 0 0 !important;
-        margin-top: -24px !important; /* Lift over the image */
+        margin-top: 0 !important; /* Lift over the image */
         position: relative;
         z-index: 10;
         box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
@@ -4504,7 +4504,7 @@ input:focus, textarea:focus, select:focus {
 
     .pdp-info {
         background: #FFFFFF !important;
-        margin-top: -30px !important;
+        margin-top: 0 !important;
         border-radius: 30px 30px 0 0 !important;
         padding: 24px 20px !important;
         z-index: 10;
@@ -4616,7 +4616,7 @@ input:focus, textarea:focus, select:focus {
     /* 3. Info Panel Design */
     .pdp-info {
         background: #fff !important;
-        margin-top: -24px !important; /* Modern pull-up effect */
+        margin-top: 0 !important; /* Modern pull-up effect */
         border-radius: 28px 28px 0 0 !important;
         padding: 28px 16px !important;
         position: relative !important;
@@ -4729,7 +4729,7 @@ input:focus, textarea:focus, select:focus {
 
 
 /* =========================================================================
-   DEFINITIVE MOBILE GALLERY FIX (NO STICKY)
+   DEFINITIVE MOBILE GALLERY FIX (NO STICKY, NO OVERLAP)
    ========================================================================= */
 @media (max-width: 768px) {
     .pdp-grid {
@@ -4737,6 +4737,7 @@ input:focus, textarea:focus, select:focus {
         flex-direction: column !important;
         width: 100% !important;
         overflow-x: hidden !important;
+        gap: 0 !important;
     }
     .pdp-gallery {
         position: relative !important;
@@ -4744,10 +4745,34 @@ input:focus, textarea:focus, select:focus {
         width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
+        z-index: 1 !important;
     }
     .gallery-main {
-        aspect-ratio: 1 / 1.2 !important;
+        aspect-ratio: 4 / 5 !important;
         border-radius: 0 !important;
-        max-height: 400px !important;
+        max-height: 50vh !important;
+        width: 100% !important;
+        overflow: hidden !important;
+    }
+    .gallery-main img {
+        object-fit: cover !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+    .pdp-info {
+        position: relative !important;
+        margin-top: 0 !important;
+        padding: 20px 16px !important;
+        background: var(--bg) !important;
+        z-index: 2 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+    .variant-block {
+        margin-top: 20px !important;
+        padding-top: 10px !important;
+    }
+    .pill-row {
+        margin-bottom: 20px !important;
     }
 }
