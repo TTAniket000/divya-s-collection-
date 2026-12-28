@@ -3687,8 +3687,15 @@ html[data-theme="dark"] .site-header.is-scrolled {
 }
 
 .pdp-gallery {
-	position: sticky;
-	top: 96px;
+	align-self: start;
+}
+
+/* On desktop, keep the gallery visible while scrolling the info column */
+@media (min-width: 1024px) {
+	.pdp-gallery {
+		position: sticky;
+		top: 96px;
+	}
 }
 
 .pdp-info {
