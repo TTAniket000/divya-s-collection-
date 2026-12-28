@@ -4240,3 +4240,68 @@ body, .site-header, .panel, .saree-card, .btn, input, select, textarea, .site-fo
     width: 60px !important;
     border-radius: 4px !important;
 }
+
+/* ==========================================================================
+   ULTIMATE BOUTIQUE ENHANCEMENTS: GLOW, FLOATING PARTICLES & ENTRY ANIMATIONS
+   ========================================================================== */
+
+/* 1. Staggered Fade-in Entry Animations for Cards and Sections */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.saree-card, .trust-item, .review-card, .panel {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 2. Floating Glow Pulse on Wishlist & Action Buttons */
+@keyframes goldPulse {
+    0% { box-shadow: 0 0 0 0 rgba(191, 149, 63, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(191, 149, 63, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(191, 149, 63, 0); }
+}
+
+.btn-primary, .wish-float.is-wished {
+    animation: goldPulse 3s infinite;
+}
+
+/* 3. Smooth Image Zoom & Pan on Hover for Catalog Cards */
+.saree-thumb img {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease !important;
+}
+.saree-card:hover .saree-thumb img {
+    transform: scale(1.08) rotate(0.5deg) !important;
+    filter: saturate(1.1) contrast(1.05);
+}
+
+/* 4. Glassmorphism Floating Quick Support / WhatsApp Pill */
+.floating-whatsapp-pill {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 99999;
+    background: linear-gradient(135deg, #25D366, #1EBE58);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: float-pill 3s ease-in-out infinite;
+}
+.floating-whatsapp-pill:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 15px 35px rgba(37, 211, 102, 0.6);
+    color: #fff;
+}
+@keyframes float-pill {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}

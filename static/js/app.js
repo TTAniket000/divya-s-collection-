@@ -2308,3 +2308,232 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+/* ==========================================================================
+   FEATURE 1: FULL-SCREEN IMAGE LIGHTBOX FOR MOBILE & DESKTOP
+   ========================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+    // Create lightbox container if not exists
+    if (!document.getElementById("sareeLightbox")) {
+        const lb = document.createElement("div");
+        lb.id = "sareeLightbox";
+        lb.className = "saree-lightbox-backdrop";
+        lb.innerHTML = `
+            <div class="lightbox-content">
+                <button type="button" class="lightbox-close">&times;</button>
+                <img id="lightboxImg" src="" alt="Enlarged Saree View">
+                <p class="lightbox-caption">Pinch or scroll to inspect weave & zari work</p>
+            </div>
+        `;
+        document.body.appendChild(lb);
+
+        // Styles
+        const style = document.createElement("style");
+        style.innerHTML = `
+            .saree-lightbox-backdrop {
+                position: fixed; inset: 0; z-index: 999999;
+                background: rgba(10, 8, 7, 0.92);
+                backdrop-filter: blur(12px);
+                display: none; align-items: center; justify-content: center;
+                padding: 20px; opacity: 0; transition: opacity 0.3s ease;
+            }
+            .saree-lightbox-backdrop.open { display: flex; opacity: 1; }
+            .lightbox-content {
+                position: relative; max-width: 90vw; max-height: 90vh;
+                display: flex; flex-direction: column; align-items: center;
+            }
+            .lightbox-content img {
+                max-width: 100%; max-height: 78vh; object-fit: contain;
+                border-radius: 12px; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+                border: 1px solid rgba(191, 149, 63, 0.4);
+            }
+            .lightbox-close {
+                position: absolute; top: -45px; right: 0;
+                background: none; border: none; color: #fff; font-size: 2.2rem;
+                cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center;
+            }
+            .lightbox-caption {
+                color: #C5B8AD; font-size: 0.82rem; margin-top: 14px; letter-spacing: 0.05em;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Event listeners
+        const closeLb = () => lb.classList.remove("open");
+        lb.querySelector(".lightbox-close").addEventListener("click", closeLb);
+        lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+
+        document.addEventListener("click", (e) => {
+            const img = e.target.closest("#activeGalleryImg, .mobile-main-img, .saree-thumb img");
+            if (img && img.src) {
+                const lbImg = document.getElementById("lightboxImg");
+                lbImg.src = img.src;
+                lb.classList.add("open");
+            }
+        });
+    }
+});
+
+/* ==========================================================================
+   FEATURE 2 & 3: FESTIVAL COUNTDOWN BANNER & QUICK CHECKOUT AUTOFILL
+   ========================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+    // --- FEATURE 3: Festival / Wedding Season Countdown Banner ---
+    if (!document.getElementById("festivalCountdownBanner")) {
+        const banner = document.createElement("div");
+        banner.id = "festivalCountdownBanner";
+        banner.className = "festival-countdown-banner";
+        banner.innerHTML = `
+            <div class="countdown-content">
+                <span>✨ <strong>Wedding & Festive Edit:</strong> Extra 10% off with code <strong>FESTIVE10</strong></span>
+                <span id="countdownTimer" class="countdown-timer">Ends in 05h : 42m : 18s</span>
+            </div>
+        `;
+        // Insert right at the top of the body
+        document.body.insertBefore(banner, document.body.firstChild);
+
+        // Styles
+        const style = document.createElement("style");
+        style.innerHTML = `
+            .festival-countdown-banner {
+                background: linear-gradient(90deg, #1A1714, #B49157, #1A1714);
+                background-size: 200% auto;
+                animation: gold-shimmer 6s linear infinite;
+                color: #FAF9F6; text-align: center; padding: 8px 16px;
+                font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em;
+                position: relative; z-index: 100000;
+                border-bottom: 1px solid rgba(180, 145, 87, 0.4);
+            }
+            .countdown-content {
+                display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap;
+            }
+            .countdown-timer {
+                background: rgba(255,255,255,0.15); padding: 2px 8px; border-radius: 4px;
+                font-family: monospace; font-size: 0.8rem; color: #FCF6BA;
+            }
+            @keyframes gold-shimmer {
+                to { background-position: 200% center; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Countdown timer logic (rolls over 6 hours)
+        let totalSeconds = 6 * 3600 + 42 * 60 + 18;
+        setInterval(() => {
+            if (totalSeconds > 0) totalSeconds--;
+            const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+            const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            const s = String(totalSeconds % 60).padStart(2, '0');
+            const timerEl = document.getElementById("countdownTimer");
+            if (timerEl) timerEl.textContent = `Ends in ${h}h : ${m}m : ${s}s`;
+        }, 1000);
+    }
+
+    // --- FEATURE 2: Saved Addresses & Quick Autofill Enhancements ---
+    const autofillBtn = document.createElement("button");
+    autofillBtn.type = "button";
+    autofillBtn.className = "btn btn-outline btn-small";
+    autofillBtn.style.margin = "8px 0";
+    autofillBtn.innerHTML = "⚡ Quick Autofill Last Address";
+    
+    // Find address forms on bag/checkout
+    const addressBlock = document.querySelector(".address-book") || document.querySelector(".bag-aside");
+    if (addressBlock && !document.getElementById("quickAutofillBtn")) {
+        autofillBtn.id = "quickAutofillBtn";
+        addressBlock.prepend(autofillBtn);
+
+        autofillBtn.addEventListener("click", () => {
+            const lastAddr = localStorage.getItem("dc_last_address") || localStorage.getItem("hs_last_address");
+            if (lastAddr) {
+                try {
+                    const data = JSON.parse(lastAddr);
+                    const nameInput = document.querySelector('[name="customer_name"]');
+                    const phoneInput = document.querySelector('[name="phone"]');
+                    const addrInput = document.querySelector('[name="address"]');
+                    const pinInput = document.querySelector('[name="pincode"]');
+
+                    if (nameInput && data.name) nameInput.value = data.name;
+                    if (phoneInput && data.phone) phoneInput.value = data.phone;
+                    if (addrInput && data.address) addrInput.value = data.address;
+                    if (pinInput && data.pincode) pinInput.value = data.pincode;
+
+                    if (window.HS && window.HS.toast) {
+                        window.HS.toast("Address autofilled successfully!", "success");
+                    }
+                } catch(e) {
+                    alert("No saved address found.");
+                }
+            } else {
+                alert("No saved address found yet. Your address will be saved automatically upon your first order!");
+            }
+        });
+    }
+});
+
+/* ==========================================================================
+   FEATURE 3 (Abandoned Bag Welcome Back Modal) & 
+   FEATURE 4 (WhatsApp Family Share with Custom Message)
+   ========================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+    // --- FEATURE 3: Abandoned Bag / Welcome Back Reminder ---
+    const cart = readJSON("hs_cart", []);
+    if (cart.length > 0 && !sessionStorage.getItem("dc_welcome_shown")) {
+        sessionStorage.setItem("dc_welcome_shown", "1");
+        setTimeout(() => {
+            const modal = document.createElement("div");
+            modal.className = "drawer-backdrop open";
+            modal.innerHTML = `
+                <div class="drawer-panel" style="max-width:400px; height:auto; margin:auto; border-radius:16px; padding:24px; text-align:center;">
+                    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; margin-bottom:8px;">✨ Still thinking about it?</h3>
+                    <p style="font-size:0.86rem; color:var(--muted); margin-bottom:16px;">You have <strong>${cart.length} gorgeous saree(s)</strong> waiting in your bag. Free insured shipping is reserved for you today!</p>
+                    <div style="display:grid; gap:10px;">
+                        <a href="/bag" class="btn btn-primary" style="width:100%;">View My Bag & Checkout</a>
+                        <button type="button" class="btn btn-outline btn-small" onclick="this.closest('.drawer-backdrop').remove()">Continue Browsing</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }, 3000);
+    }
+
+    // --- FEATURE 4: WhatsApp Family Share with Custom Message ---
+    const pdpActions = document.querySelector(".pdp-actions") || document.querySelector(".mobile-bottom-bar");
+    if (pdpActions && !document.getElementById("whatsappFamilyShareBtn")) {
+        const shareBtn = document.createElement("button");
+        shareBtn.type = "button";
+        shareBtn.id = "whatsappFamilyShareBtn";
+        shareBtn.className = "btn btn-outline";
+        shareBtn.style.gridColumn = "1 / -1";
+        shareBtn.style.borderColor = "#25D366";
+        shareBtn.style.color = "#25D366";
+        shareBtn.innerHTML = "💬 Ask Family on WhatsApp for Review";
+        
+        shareBtn.addEventListener("click", () => {
+            const title = document.querySelector(".pdp-title, .mobile-title")?.textContent.trim() || "this saree";
+            const price = document.querySelector(".pdp-price, .mobile-price-now")?.textContent.trim() || "";
+            const customMsg = prompt("Add a custom message for your family/friends:", "Hey! What do you think of this gorgeous saree? Should I get it?");
+            if (customMsg === null) return; // cancelled
+
+            const text = `${customMsg}\n\n*${title}* - ${price}\nCheck it out here: ${window.location.href}`;
+            window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+        });
+
+        pdpActions.appendChild(shareBtn);
+    }
+});
+
+/* ==========================================================================
+   FLOATING WHATSAPP CONCIERGE PILL
+   ========================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+    if (!document.getElementById("floatingWhatsappConcierge")) {
+        const pill = document.createElement("a");
+        pill.id = "floatingWhatsappConcierge";
+        pill.className = "floating-whatsapp-pill";
+        pill.href = "https://wa.me/?text=" + encodeURIComponent("Hi Divya's Collection, I need help styling a saree for an upcoming occasion!");
+        pill.target = "_blank";
+        pill.rel = "noopener";
+        pill.innerHTML = "💬 Live Styling Help";
+        document.body.appendChild(pill);
+    }
+});
