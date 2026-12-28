@@ -49,8 +49,8 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 # Cloudinary configuration (overridable via Render environment variables)
 cloudinary.config(
     cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME", "mjdhtx24"),
-    api_key=os.getenv("673319683454648", ""),
-    api_secret=os.getenv("fcI3k_b0xp8145rmNxKaj9_pbPE", ""),
+    api_key=os.getenv("CLOUDINARY_API_KEY"),
+    api_secret=os.getenv("CLOUDINARY_API_SECRET"),
     secure=True,
 )
 
