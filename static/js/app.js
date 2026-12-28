@@ -1923,7 +1923,7 @@
       filterCatalog();
     });
     document.querySelectorAll("[data-zoom]").forEach(function (box) {
-      if (window.innerWidth > 768) {
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
         box.addEventListener("mousemove", zoomImage);
       }
     });

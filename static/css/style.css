@@ -3693,7 +3693,7 @@ html[data-theme="dark"] .site-header.is-scrolled {
 /* On desktop, keep the gallery visible while scrolling the info column */
 @media (min-width: 1024px) {
 	.pdp-gallery {
-		position: relative;
+		position: sticky;
 		top: 96px;
 	}
 }
@@ -4729,50 +4729,97 @@ input:focus, textarea:focus, select:focus {
 
 
 /* =========================================================================
-   DEFINITIVE MOBILE GALLERY FIX (NO STICKY, NO OVERLAP)
+   MOBILE PRODUCT GALLERY AND CONTROLS
    ========================================================================= */
 @media (max-width: 768px) {
+    .page-product { padding-bottom: 24px !important; }
+
     .pdp-grid {
         display: flex !important;
         flex-direction: column !important;
         width: 100% !important;
-        overflow-x: hidden !important;
-        gap: 0 !important;
+        gap: 16px !important;
+        overflow: visible !important;
     }
+
     .pdp-gallery {
-        position: relative !important;
-        top: 0 !important;
+        position: static !important;
+        top: auto !important;
         width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
-        z-index: 1 !important;
+        z-index: auto !important;
     }
+
     .gallery-main {
-        aspect-ratio: 4 / 5 !important;
-        border-radius: 0 !important;
-        max-height: 50vh !important;
         width: 100% !important;
+        height: min(62vh, 560px) !important;
+        height: min(62svh, 560px) !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
         overflow: hidden !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+        cursor: default !important;
+        touch-action: pan-y !important;
     }
-    .gallery-main img {
-        object-fit: cover !important;
+
+    .gallery-main img,
+    .gallery-main video {
+        display: block !important;
         width: 100% !important;
         height: 100% !important;
+        object-fit: contain !important;
+        transform: none !important;
+        transition: none !important;
     }
+
+    .thumb-strip {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        margin-top: 10px !important;
+    }
+
+    .gallery-hint { margin: 8px 0 0 !important; text-decoration: none !important; }
+
     .pdp-info {
-        position: relative !important;
-        margin-top: 0 !important;
-        padding: 20px 16px !important;
-        background: var(--bg) !important;
-        z-index: 2 !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 16px 0 !important;
         border-radius: 0 !important;
         box-shadow: none !important;
+        z-index: auto !important;
     }
-    .variant-block {
-        margin-top: 20px !important;
-        padding-top: 10px !important;
+
+    .pdp-actions {
+        position: static !important;
+        inset: auto !important;
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+        margin: 16px 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        z-index: auto !important;
     }
-    .pill-row {
-        margin-bottom: 20px !important;
+
+    .pdp-actions .btn-lg,
+    .pdp-actions .btn {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 48px !important;
+        margin: 0 !important;
+    }
+
+    .pdp-info .enquiry-btn {
+        display: flex !important;
+        width: 100% !important;
+        margin: 8px 0 16px !important;
     }
 }
