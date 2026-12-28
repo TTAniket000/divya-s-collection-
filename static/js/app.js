@@ -82,7 +82,16 @@
 
   function toggleTheme() {
     const next = currentTheme() === "dark" ? "light" : "dark";
-    setTheme(next);
+
+    // Add circular reveal animation if supported
+    if (document.startViewTransition) {
+      document.startViewTransition(() => {
+        setTheme(next);
+      });
+    } else {
+      setTheme(next);
+    }
+
     toast(next === "dark" ? "Dark mode on" : "Light mode on");
   }
 
