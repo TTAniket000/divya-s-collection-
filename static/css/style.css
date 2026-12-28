@@ -4142,3 +4142,101 @@ body, .site-header, .panel, .saree-card, .btn, input, select, textarea, .site-fo
 .rating-big { font-size: 1.5rem !important; }
 .reviews-top .panel { padding: 12px !important; }
 .review-list { gap: 8px !important; }
+
+/* ==========================================================================
+   ULTIMATE BOUTIQUE ENHANCEMENTS (Glassmorphism, Shimmer, Floating Badges)
+   ========================================================================== */
+.saree-card {
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.saree-card:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12) !important;
+}
+
+/* Shimmer effect on primary CTA buttons */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: linear-gradient(60deg, transparent, rgba(255,255,255,0.25), transparent);
+    transform: rotate(30deg) translateX(-100%);
+    transition: transform 0.7s ease;
+}
+.btn-primary:hover::after {
+    transform: rotate(30deg) translateX(100%);
+}
+
+/* Floating Trust Badges */
+.trust-strip {
+    border-radius: 16px !important;
+    background: linear-gradient(135deg, var(--surface), var(--tint)) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04) !important;
+}
+
+/* ==========================================================================
+   ULTRA-PREMIUM GOLD & OBSIDIAN BOUTIQUE POLISH
+   ========================================================================== */
+:root {
+    --gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+    --gold-border: rgba(191, 149, 63, 0.35);
+    --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.15), 0 0 0 1px var(--gold-border);
+}
+
+/* Gold Shimmer Accent Header & Brand */
+.wordmark {
+    background: var(--gold-gradient) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.brand-mark {
+    background: var(--gold-gradient) !important;
+    color: #1A1A1A !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 15px rgba(191, 149, 63, 0.4) !important;
+}
+
+/* Premium Card Borders & Gold Glow */
+.saree-card {
+    border: 1px solid var(--gold-border) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06) !important;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.saree-card:hover {
+    border-color: #BF953F !important;
+    transform: translateY(-8px) scale(1.01) !important;
+    box-shadow: var(--shadow-premium) !important;
+}
+
+/* Luxury Primary Buttons */
+.btn-primary {
+    background: var(--gold-gradient) !important;
+    color: #1A1A1A !important;
+    font-weight: 700 !important;
+    border: none !important;
+    box-shadow: 0 8px 25px rgba(191, 149, 63, 0.35) !important;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.02) !important;
+    box-shadow: 0 12px 30px rgba(191, 149, 63, 0.5) !important;
+}
+
+/* Premium Section Title Divider */
+.section-head h2::after {
+    background: var(--gold-gradient) !important;
+    height: 3px !important;
+    width: 60px !important;
+    border-radius: 4px !important;
+}
