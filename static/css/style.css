@@ -4725,3 +4725,52 @@ input:focus, textarea:focus, select:focus {
         font-size: 0.82rem !important;
     }
 }
+
+
+
+/* --------------------------------------------------------------------------
+   FIXED PRODUCT DETAIL PAGE LAYOUT (No Overlaps, Proper Flow)
+   -------------------------------------------------------------------------- */
+.pdp-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 40px !important;
+    margin: 40px auto !important;
+    max-width: 1200px !important;
+    align-items: start !important;
+    position: static !important; /* Ensure normal flow */
+}
+
+.pdp-gallery {
+    position: static !important; /* Disable sticky to prevent overlaying */
+    top: auto !important;
+    width: 100% !important;
+}
+
+.gallery-main {
+    position: relative !important;
+    aspect-ratio: 4 / 5 !important;
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
+    background: var(--tint) !important;
+}
+
+.pdp-info {
+    position: static !important; /* Prevent info pulling up and overlapping */
+    padding: 0 !important;
+    margin-top: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Ensure mobile overrides don't conflict */
+@media (max-width: 768px) {
+    .pdp-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        margin: 20px auto !important;
+    }
+    .pdp-actions {
+        position: static !important; /* Button bar now flows with content */
+        margin-top: 20px !important;
+    }
+}
