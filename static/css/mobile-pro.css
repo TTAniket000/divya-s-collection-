@@ -1,0 +1,353 @@
+/* =========================================================================
+   DIVYA'S COLLECTION — Professional Mobile Enhancements
+   Touch gestures, glassmorphism, smooth animations, zero-glitch responsive
+   ========================================================================= */
+
+/* 1. TOUCH-OPTIMIZED INTERACTIONS */
+* {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Smooth inertial scrolling for mobile carousels */
+.touch-scroll {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.touch-scroll::-webkit-scrollbar { display: none; }
+.touch-scroll > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+/* 2. HARDWARE-ACCELERATED ANIMATIONS */
+.gpu-accelerated {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gpu-accelerated { transition: none !important; animation: none !important; }
+}
+
+/* 3. MOBILE BOTTOM NAVIGATION (App-like experience) */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  display: none; /* Hidden on desktop */
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  backdrop-filter: saturate(180%) blur(20px);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (max-width: 768px) {
+  .mobile-bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); }
+  body { padding-bottom: 88px; }
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px 4px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.65rem;
+  font-weight: 500;
+  gap: 2px;
+  transition: color 0.2s ease, transform 0.15s ease;
+  min-height: 60px;
+}
+.nav-item svg { width: 22px; height: 22px; stroke-width: 2; }
+.nav-item.active { color: var(--accent); }
+.nav-item:active { transform: scale(0.95); }
+.nav-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 16px;
+  height: 16px;
+  background: var(--red);
+  color: white;
+  font-size: 0.55rem;
+  font-weight: 700;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* 4. PROFESSIONAL GLASSMORPHISM CARDS */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid rgba(224, 216, 205, 0.6);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 2px 8px rgba(36, 31, 27, 0.04),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-theme="dark"] .glass-card {
+  background: rgba(30, 26, 23, 0.85);
+  border: 1px solid rgba(70, 60, 51, 0.6);
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.3),
+    0 0 0 1px rgba(255,255,255,0.05) inset;
+}
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 32px rgba(36, 31, 27, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+/* 5. SWIPEABLE PRODUCT GALLERY (Mobile) */
+.swipe-gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.swipe-gallery::-webkit-scrollbar { display: none; }
+.swipe-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+.swipe-slide img {
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.swipe-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.swipe-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: all 0.2s ease;
+}
+.swipe-dot.active {
+  background: var(--accent);
+  transform: scale(1.3);
+}
+
+/* 6. TOUCH-FRIENDLY FORM ELEMENTS */
+.touch-input {
+  min-height: 48px;
+  padding: 12px 16px;
+  font-size: 1rem; /* Prevents zoom on iOS */
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.touch-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  outline: none;
+}
+.touch-btn {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+.touch-btn:active { transform: scale(0.98); }
+.touch-btn-primary {
+  background: var(--accent);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 14px rgba(180, 84, 31, 0.3);
+}
+.touch-btn-primary:hover { box-shadow: 0 6px 20px rgba(180, 84, 31, 0.4); }
+
+/* 7. SMOOTH THEME TRANSITION */
+html {
+  transition:
+    background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+body, .site-header, .site-footer, .card, .panel, .btn, input, select, textarea,
+.saree-card, .glass-card, .mobile-bottom-nav, .nav-item {
+  transition:
+    background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 8. STAGGERED ENTRY ANIMATIONS */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stagger-in > * {
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.stagger-in > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-in > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-in > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-in > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-in > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-in > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-in > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-in > *:nth-child(8) { animation-delay: 0.4s; }
+.stagger-in > *:nth-child(9) { animation-delay: 0.45s; }
+.stagger-in > *:nth-child(10) { animation-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-in > * { animation: none; opacity: 1; }
+}
+
+/* 9. PROFESSIONAL PRODUCT CARD (Unified Mobile/Desktop) */
+.pro-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pro-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-soft);
+}
+.pro-media {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+.pro-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pro-card:hover .pro-media img { transform: scale(1.05); }
+.pro-badges { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
+.pro-badge { padding: 4px 10px; font-size: 0.65rem; font-weight: 700; border-radius: 999px; background: var(--ink); color: var(--bg); }
+.pro-badge.sale { background: var(--red); }
+.pro-badge.new { background: var(--green); }
+.pro-wish { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); border: none; display: grid; place-items: center; cursor: pointer; transition: all 0.2s ease; box-shadow: var(--shadow-sm); }
+.pro-wish:hover { background: var(--ink); color: var(--bg); transform: scale(1.1); }
+.pro-wish.active { background: var(--red); color: white; }
+.pro-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+.pro-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; }
+.pro-title { font-family: "Playfair Display", Georgia, serif; font-size: 1rem; font-weight: 600; color: var(--ink-strong); margin: 0 0 8px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pro-price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+.pro-price-now { font-size: 1.15rem; font-weight: 800; color: var(--ink-strong); }
+.pro-price-mrp { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
+.pro-price-off { font-size: 0.75rem; font-weight: 700; color: var(--green); background: var(--ok-bg); padding: 2px 8px; border-radius: 999px; }
+.pro-actions { display: flex; gap: 8px; margin-top: auto; }
+.pro-btn { flex: 1; }
+.pro-btn-wa { width: 44px; }
+
+/* 10. RESPONSIVE GRID SYSTEM */
+.pro-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+@media (max-width: 1024px) { .pro-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+@media (max-width: 640px) {
+  .pro-grid { grid-template-columns: 1fr; gap: 16px; }
+  .pro-card { border-radius: var(--radius-md); }
+  .pro-media { aspect-ratio: 3/4; }
+}
+
+/* 11. DRAWER PANELS (Mobile Modals) */
+.drawer-backdrop {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(20, 17, 15, 0.5);
+  backdrop-filter: blur(4px);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.drawer-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+.drawer-panel {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 10001;
+  background: var(--surface);
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+  box-shadow: 0 -4px 30px rgba(0,0,0,0.15);
+  max-height: 85vh;
+  display: flex; flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.drawer-backdrop.open .drawer-panel { transform: translateY(0); }
+.drawer-handle { width: 40px; height: 4px; background: var(--line); border-radius: 2px; margin: 12px auto 8px; }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 0 20px 12px; border-bottom: 1px solid var(--line); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; -webkit-overflow-scrolling: touch; }
+
+/* 12. LOADING SKELETONS */
+.skeleton { background: linear-gradient(90deg, var(--line) 25%, var(--bg-soft) 50%, var(--line) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-sm); }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.skeleton-img { aspect-ratio: 3/4; width: 100%; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.skeleton-text { height: 1rem; margin: 8px 0; }
+.skeleton-title { height: 1.5rem; width: 70%; }
+.skeleton-price { height: 1.25rem; width: 40%; }
+
+/* 13. TOAST NOTIFICATIONS */
+.toast-container { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 20000; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+@media (max-width: 768px) { .toast-container { bottom: 100px; left: 16px; right: 16px; transform: none; } }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--toast-bg); color: var(--promo-fg); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); min-width: 280px; max-width: 90vw; animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes toastIn { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.toast.success { background: var(--ok-ink); color: var(--ok-bg); }
+.toast.error { background: var(--err-ink); color: var(--err-bg); }
+.toast-close { margin-left: auto; background: none; border: none; color: inherit; opacity: 0.6; cursor: pointer; padding: 4px; }
+.toast-close:hover { opacity: 1; }
+
+/* 14. ACCESSIBILITY & FOCUS */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (hover: none) { :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } }
+.skip-link { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 24px; border-radius: var(--radius-md); z-index: 20001; }
+.skip-link:focus { top: 16px; }
+
+/* 15. PRINT STYLES */
+@media print { .site-header, .site-footer, .mobile-bottom-nav, .drawer-backdrop, .toast-container, .pro-wish, .pro-actions { display: none !important; } .pro-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; } }
+
+/* 16. HIGH CONTRAST MODE */
+@media (prefers-contrast: high) {
+  .pro-card { border-width: 2px; }
+  .touch-btn { border: 2px solid currentColor; }
+  .pro-badge { border: 1px solid currentColor; }
+}
+
+/* 17. REDUCED DATA (for slow connections) */
+@media (prefers-reduced-data: reduce) {
+  .pro-media img { content-visibility: auto; }
+  .hero-slide img { content-visibility: auto; }
+}

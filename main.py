@@ -65,7 +65,11 @@ async def lifespan(app: FastAPI):
     yield
 
 
+from middleware import SecurityMiddleware, CSRFMiddleware, generate_csrf_token
 app = FastAPI(title="Divya's Collection Store", lifespan=lifespan)
+app.add_middleware(SecurityMiddleware)
+app.add_middleware(CSRFMiddleware)
+app.add_middleware(SessionMiddleware, secret_key=os.getenv("SESSION_SECRET"))
 
 
 @app.middleware("http")
@@ -83,8 +87,6 @@ async def security_firewall_middleware(request: Request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     return response
-
-app.add_middleware(SessionMiddleware, secret_key=os.getenv("SESSION_SECRET"))
 
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
@@ -284,6 +286,7 @@ def store_context(request: Request, **extra):
         "year": datetime.now().year,
         "all_statuses": ALL_ORDER_STATUSES,
         "tracking_path": TRACKING_PATH,
+        "csrf_token": request.session.setdefault("csrf_token", __import__("secrets").token_urlsafe(32)),
     }
     ctx.update(extra)
     return ctx

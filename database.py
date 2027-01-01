@@ -31,11 +31,18 @@ import sqlite3
 from datetime import datetime
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_NAME = os.environ.get("SAREES_DB") or os.path.join(BASE_DIR, "sarees_shop.db")
+# Check for a DATABASE_URL for Postgres, otherwise default to local SQLite
+DATABASE_URL = os.environ.get("DATABASE_URL")
 
+# Helper to get the correct path
+def get_db_path():
+    return os.environ.get("SAREES_DB") or os.path.join(BASE_DIR, "sarees_shop.db")
 
 def get_db():
-    conn = sqlite3.connect(DB_NAME, check_same_thread=False)
+    # If we are in production, ensure the db path is outside the code root if possible
+    # or ensure it's not being wiped.
+    db_path = get_db_path()
+    conn = sqlite3.connect(db_path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
